@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>킵 레코딩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친절한 촬영 수업 노트 — 보고, 이름을 알고, 현장에서 바로 쓴다
+   IDEA: 같은 배우·같은 세트로 찍은 샷 표본 도감 (촬영 모니터 위의 스펙시먼 시트)
+   PICTURE: 카드마다 REC 표시가 있는 카메라 모니터 — 지금은 자리만, 이미지는 Magnific으로 채운다
+   COLOUR and TYPE: 앵두 빨강 띠 + 흰 바탕 + 잎 초록 포인트, REC 빨강 한 점 / Pretendard·Noto Sans KR
+   LAYOUT: 앵두 헤더 → 탭 → 필터 바 → 표본 그리드 → 숫자·용어 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16090b);--ink:light-dark(#2a1014,#fbeef0);--mut:light-dark(#8f5a61,#cfa3a9);--card:light-dark(#fff1f3,#28121a);--line:light-dark(#f8d2d8,#45202a);--band:light-dark(#ff8593,#7d1426);--bandink:light-dark(#3d0a14,#fff0f2);--leaf:light-dark(#4f8a26,#8fcf62);--plate:light-dark(#fff8f9,#30141c);--gray:light-dark(#f8f8f8,#191919);--rec:#ff2d3d;--mon:#170d10;--cherry:#d7193a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+header{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero .sub{font-size:18px;font-weight:700;opacity:.85;margin-top:10px}
+.hero p{font-size:17px;max-width:30em;margin:18px 0 0;opacity:.95}
+.nums{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.nums b{display:block;font-size:32px;font-weight:800}.nums span{font-size:14px;opacity:.85}
+.plate{all:unset;cursor:pointer;position:relative;justify-self:center;width:100%;max-width:480px;border-radius:22px;box-shadow:0 22px 48px -14px rgba(61,10,20,.42),0 6px 16px -6px rgba(61,10,20,.22)}
+.plate .scr{border-radius:22px}
+#hero{border-radius:22px;overflow:hidden;background:#1f0d12}
+.tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 18px;font-size:15px;font-weight:800;white-space:nowrap}
+.tag i{font-style:normal;font-weight:400;opacity:.7;margin-left:6px}
+
+/* 모니터 (이미지 자리) */
+.mon{background:var(--mon);border-radius:14px;padding:5.5% 4% 4%;display:flex;flex-direction:column;gap:4%;aspect-ratio:1;justify-content:center;color:#e9ddd2;container-type:inline-size}
+.mtop,.mbot{display:flex;align-items:center;justify-content:space-between;font-size:3.6cqw;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.mtop .r{display:flex;align-items:center;gap:1.4cqw}.mtop .r::before{content:"";width:2.8cqw;height:2.8cqw;border-radius:50%;background:var(--rec)}
+.mtop .ab{background:var(--cherry);color:#fff;border-radius:99px;padding:.4cqw 2.6cqw;font-weight:800}
+.mbot{color:#b08f96;font-weight:600;gap:2cqw}
+.scr{position:relative;aspect-ratio:16/9;border-radius:14px;container-type:inline-size;overflow:hidden;background:linear-gradient(160deg,#3d1820,#1f0d12 60%,#2e1219)}
+.scr .gd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.55))}
+.gd line,.gd polyline,.gd rect,.gd path{fill:none;stroke:#ff4458;stroke-width:2.2px;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.gd .d{stroke-dasharray:6 5;stroke-width:1.6px;stroke:#fff;opacity:.85}
+.gd .o{fill:#ff4458;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.gd .hd{fill:#ff4458;stroke:none}
+.gd text{fill:#fff;font-size:5px;font-weight:800;paint-order:stroke;stroke:#ff4458;stroke-width:1.6px;stroke-linejoin:round}
+.dfw{position:relative}
+.gdbtn{position:absolute;top:10px;left:10px;border:0;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;background:rgba(23,13,16,.72);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.gdbtn b{color:#ff8593;margin-left:2px}
+.gdbtn[aria-pressed=false] b{color:#bbb}
+.dfw.nog .gd{display:none}
+.seg{position:absolute;top:10px;left:10px;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(23,13,16,.72);backdrop-filter:blur(6px)}
+.seg button{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;background:transparent;color:#e8cfd3;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ff8593;color:#2a1014}
+.scr img,.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scr .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;align-content:center;gap:1cqw}
+.scr .ph b{font-size:15cqw;font-weight:900;letter-spacing:-.03em;color:#ff8593;line-height:1}
+.scr .ph span{font-size:4cqw;color:#b08f96;font-weight:600}
+
+
+.tabs{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabs .wrap{display:flex;align-items:center;gap:0;width:100%;overflow-x:auto;scrollbar-width:none}
+.tab{all:unset;cursor:pointer;padding:18px 6px 14px;margin-right:22px;font-size:20px;font-weight:800;border-bottom:4px solid transparent;color:var(--mut);white-space:nowrap}
+.tab small{font-size:14px;font-weight:600;margin-left:6px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--band)}
+.tabs .search{margin-left:auto;flex:0 1 280px;padding:8px 0}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px);z-index:5}
+@media(min-width:900px){.tabs{position:sticky;top:0;z-index:6;background:var(--bg)}.bar{position:sticky;top:var(--tabh,0px)}}
+.bar .wrap{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{font:16px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.search{margin-left:auto;flex:1 1 200px;max-width:280px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1000px;margin:0 auto}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:22px;padding:14px 14px 18px;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}.card:focus-visible{outline:3px solid var(--leaf)}
+.card .cat{font-size:13px;color:var(--leaf);font-weight:600;margin-top:10px}
+.card b{font-size:18px;line-height:1.3}
+.card .en{font-size:13px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:60px 0}
+.note{font-size:13px;color:var(--mut);margin:22px auto 0;max-width:1000px}
+.tintro{color:var(--mut);margin:0 auto 24px;max-width:1000px}
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:28px;flex-wrap:wrap}.pager button{font:700 15px inherit;font-family:inherit;min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}.pager button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pager button:disabled{opacity:.35;cursor:default}.pager span{color:var(--mut)}.pinfo{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+
+.refs{max-width:1000px;margin:0 auto}
+.refs h3{font-size:20px;margin:34px 0 4px}.refs h3:first-child{margin-top:0}
+.refs .sdesc{color:var(--mut);font-size:14.5px;margin:0 0 14px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sz{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;position:relative;transition:transform .15s}
+.sz:hover{transform:translateY(-2px)}.sz:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sz .pv{height:64px;display:flex;align-items:flex-end;margin-bottom:10px}
+.sz b{font-size:17px}.sz .v{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.sz .m{color:var(--mut);font-size:13px}
+.sz .ok{position:absolute;top:12px;right:14px;font-size:12px;font-weight:600;color:var(--leaf);opacity:0;transition:opacity .2s}.sz.done .ok{opacity:1}
+.snote{background:var(--gray);border-radius:16px;padding:16px 18px;margin-top:20px;font-size:15px;line-height:1.6}.snote b{color:var(--leaf)}
+.sw{width:56px;height:56px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.terms div{background:var(--gray);border-radius:16px;padding:16px 18px 18px}
+.terms b{font-size:18px}.terms span{color:var(--mut);font-size:14px;margin-left:8px}
+.terms p{margin:6px 0 0;font-size:15.5px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.foot{border-top:0;padding-top:8px;padding-bottom:clamp(24px,3vw,40px)}
+.fcard{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;background:var(--card);border-radius:22px;padding:22px 26px}
+.fbrand{display:flex;align-items:center;gap:14px}
+.fmark{flex:none;width:40px;height:40px;display:block}
+.fname{display:block;color:var(--ink);font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.fsub{display:block;font-size:13px;font-weight:500;line-height:1.5}
+.fsd{position:relative}
+.fsd summary{list-style:none;cursor:pointer;user-select:none}
+.fsd summary::-webkit-details-marker{display:none}
+.fseries{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.fseries i{width:8px;height:8px;border-radius:50%;background:var(--cherry)}
+.fchev{width:10px;height:6px;margin-left:2px;transition:transform .2s}
+.fsd[open] .fchev{transform:rotate(180deg)}
+.fsd[open] .fseries{border-color:var(--cherry)}
+.fmenu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:200px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(120,15,35,.16);display:flex;flex-direction:column;gap:2px;z-index:5}
+.fmenu a,.fcur{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:11px;text-decoration:none;color:var(--ink)}
+.fmenu a:hover,.fmenu a:focus-visible{background:var(--card);outline:none}
+.fmenu b{font-size:14px;font-weight:700}
+.fmenu a span,.fcur span{font-size:12px;font-weight:500;color:var(--mut)}
+.fcur b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cherry);margin-left:6px;vertical-align:middle}
+@media(max-width:600px){.fcard{flex-direction:column;align-items:flex-start;padding:20px;border-radius:18px}.fmenu{right:auto;left:0}}
+
+
+.dlg{position:fixed;inset:0;background:rgba(20,8,6,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.sheet{position:relative;background:var(--bg);border-radius:28px;width:min(1000px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px}
+.dfig{align-self:start;display:flex;flex-direction:column;gap:14px}
+.dfig .scr{border-radius:20px}
+.plot{background:var(--card);border-radius:18px;padding:14px 16px;font-size:14.5px}
+.plot b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;z-index:3}
+.dinfo h2{font-size:clamp(28px,3.4vw,40px);padding-right:44px}
+.dinfo .en{color:var(--mut);margin:6px 0 14px}
+.abrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.abg{background:var(--cherry);color:#fff;font-weight:800;border-radius:10px;padding:4px 12px;font-size:16px}
+.lbl{font-size:13px;color:var(--mut);font-weight:600;margin:18px 0 6px}
+.how{padding-left:20px;margin:0}.how li{margin:4px 0}
+.tip{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:18px;font-size:15px}.tip b{color:var(--leaf)}
+.mini{font:600 14px inherit;font-family:inherit;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.nav{display:flex;gap:8px;margin-top:22px}.nav .chip{flex:1;justify-content:center}
+.term{all:unset;cursor:pointer;border-bottom:1.5px dashed var(--leaf);font-weight:700}
+.tpop{position:absolute;z-index:4;max-width:300px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.25)}.tpop span{opacity:.7;margin-left:6px;font-size:12px}.tpop p{margin:4px 0 0}
+
+.csheet{grid-template-columns:minmax(0,1fr);width:min(1180px,100%);gap:18px}
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-right:52px}
+.chead h2{font-size:clamp(22px,2.6vw,30px);margin:0}
+.ctools{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.ctools .seg,.ctools .gdbtn{position:static;backdrop-filter:none}
+.ccols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.ccols.nog .gd{display:none}
+.ccol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.csel{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background-color:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 38px 10px 14px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer;width:100%}
+.ccol .scr{border-radius:18px}
+.ccol h3{font-size:clamp(20px,2.2vw,26px);margin:4px 0 0;line-height:1.25}
+.ccol .en{color:var(--mut);font-size:14px}
+.ccol .crow{display:flex;align-items:center;gap:8px}
+.ccol p{margin:0}
+.ccol .lbl{margin:8px 0 2px}
+.cmpb{border-color:var(--cherry);color:var(--cherry)}
+.cnone{position:absolute;left:10px;bottom:10px;background:rgba(23,13,16,.72);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:5px 10px;z-index:1}
+@media(max-width:600px){.ccols{gap:10px}.ccol{gap:6px}.csel{font-size:13px;padding:8px 26px 8px 10px;border-radius:10px;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px}.ccol .scr{border-radius:12px}.ccol h3{font-size:17px}.ccol .crow{flex-wrap:wrap;gap:4px}.ccol .en{font-size:12px}.ccol p,.ccol .plot{font-size:13.5px}.cnone{left:6px;bottom:6px;font-size:10.5px;padding:3px 7px}.chead h2{font-size:20px}}
+@media(max-width:1000px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.plate{max-width:360px;margin-bottom:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sheet{grid-template-columns:minmax(0,1fr);padding:20px}.search{max-width:none;margin-left:0}}
+@media(max-width:600px){
+ .hero h1{font-size:40px}.hero p{font-size:15px}.nums{gap:22px}.nums b{font-size:26px}
+ .tab{font-size:17px;margin-right:18px;padding:14px 4px 11px}
+ .bar{padding:10px 16px}#cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}
+ .chip{flex:none;min-height:40px;padding:0 14px;font-size:14px}.search{flex-basis:100%}
+ .card{padding:9px 9px 13px;border-radius:18px}.card b{font-size:15px}.card .en{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.terms{grid-template-columns:minmax(0,1fr)}
+ .dlg{padding:0;align-items:end}.sheet{border-radius:22px 22px 0 0;max-height:94dvh;padding:18px 18px 0;gap:14px}
+ .dinfo h2{font-size:26px}.nav{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(12px + env(safe-area-inset-bottom));z-index:2}
+}
+@media(prefers-reduced-motion:reduce){.card,.sz{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>킵 레코딩</h1><div class="sub">Keep Record-ing · 카메라 구도·조명 용어 도감</div>
+      <p>샷 크기부터 카메라 무빙, 인물 조명까지 촬영 현장에서 쓰는 말을 같은 배우, 같은 세트로 찍은 화면으로 비교해 보세요. 카드를 누르면 콘티 표기와 찍는 순서가 나와요.</p>
+      <div class="nums" id="nums"></div>
+    </div>
+    <button class="plate" id="plate" aria-label="지금 보이는 항목 자세히 보기"><div id="hero"></div></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="분류">
+  <div class="wrap" id="tabs"></div>
+</nav>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="grp" id="cats" aria-label="세부 분류"></div>
+    <div class="search"><input class="field" id="q" type="search" placeholder="용어로 찾기 (예: 클로즈업)" aria-label="검색"></div>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <div id="refv" hidden><p class="tintro">촬영 설정을 정할 때 자주 찾는 숫자예요. 카드를 누르면 값이 복사돼요.</p><div class="refs" id="refs"></div><p class="empty" id="rempty" hidden>찾는 항목이 없어요.</p></div>
+    <div id="termv" hidden><p class="tintro">설명에 자주 나오는 말이에요. 상세 창에서 점선 밑줄이 있는 말을 누르면 그 자리에서 뜻을 볼 수 있어요.</p><div class="terms" id="terms"></div><p class="empty" id="tempty" hidden>찾는 용어가 없어요.</p></div>
+    <div id="mainv">
+      <div class="grid" id="grid"></div>
+      <nav class="pager" id="pager" aria-label="페이지"></nav><p class="pinfo" id="pinfo"></p>
+      <p class="empty" id="empty" hidden>찾는 항목이 없어요. 다른 말로 검색해 보세요.</p>
+      <p class="note">이해를 돕기 위해 AI로 생성한 인물을 사용하였습니다.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="band foot"><div class="wrap"><div class="fcard"><div class="fbrand"><svg class="fmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-2 6-6 11-9.5 15M20 6c1 6 3.5 11 8 14" fill="none" stroke="#4f8a26" stroke-width="2" stroke-linecap="round"/><path d="M20 6c3-3 8-3 11 0-3 3-8 3-11 0z" fill="#6fae3a"/><circle cx="11" cy="27" r="7.5" fill="#d7193a"/><circle cx="28" cy="26" r="7.5" fill="#e8304d"/><ellipse cx="8.6" cy="24.4" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 8.6 24.4)"/><ellipse cx="25.6" cy="23.4" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 25.6 23.4)"/></svg><div><b class="fname">킵 레코딩</b><span class="fsub">Keep Record-ing · 카메라 구도·조명 용어 도감</span></div></div><details class="fsd"><summary class="fseries"><i aria-hidden="true"></i>킵 고잉 시리즈<svg class="fchev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fmenu" role="menu"><a role="menuitem" href="https://claude.ai/artifact/Xcsm1HtNSnvs5sgBbGoS29" target="_blank" rel="noopener"><b>킵 디자잉</b><span>새 창으로 열기 ↗</span></a><div class="fcur" aria-current="page"><b>킵 레코딩</b><span>지금 보고 있는 도감</span></div></div></details></div></div></footer>
+
+<div class="dlg" id="dlg" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT">
+    <button class="x" id="dx" aria-label="닫기">×</button>
+    <div class="tpop" id="tpop" hidden role="tooltip"><b id="tpn"></b><span id="tpe"></span><p id="tpd"></p></div>
+    <div class="dfig"><div class="dfw"><div id="dfig"></div><div class="seg" id="dbts" hidden role="group" aria-label="영상 보기"><button type="button" data-v="0" aria-pressed="true">결과 화면</button><button type="button" data-v="1" aria-pressed="false">촬영 현장</button></div><button class="gdbtn" id="dgd" type="button" aria-pressed="true" hidden>안내선 <b>ON</b></button></div><div class="plot" id="dset" hidden><b>배치</b><span id="dsett"></span></div></div>
+    <div class="dinfo">
+      <div class="lbl" id="dcat" style="margin-top:0;color:var(--leaf)"></div>
+      <h2 id="dT"></h2>
+      <div class="en" id="dE"></div>
+      <div class="abrow"><span class="abg" id="dAb"></span><button class="mini" id="dcp">콘티 표기 복사</button><button class="mini cmpb" id="dcmp">⇆ 비교하기</button></div>
+      <p id="dD" style="margin:0"></p>
+      <div class="lbl">언제 쓰나요</div><p id="dU" style="margin:0"></p>
+      <div class="lbl">찍는 법</div><ol class="how" id="dH"></ol>
+      <div class="tip" id="dTip"></div>
+      <div class="nav"><button class="chip" id="dprev">← 이전</button><button class="chip" id="dnext">다음 →</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="dlg" id="cmpd" hidden>
+  <div class="sheet csheet" role="dialog" aria-modal="true" aria-labelledby="cT">
+    <button class="x" id="cx" aria-label="닫기">×</button>
+    <div class="chead"><h2 id="cT">비교 보기</h2><div class="ctools"><div class="seg" id="cseg" hidden role="group" aria-label="보기 전환"><button type="button" data-v="0" aria-pressed="true">결과</button><button type="button" data-v="1" aria-pressed="false">배치</button></div><button class="gdbtn" id="cgd" type="button" aria-pressed="true" hidden>안내선 <b>ON</b></button></div></div>
+    <div class="ccols" id="ccols"><div class="ccol" id="cc0"></div><div class="ccol" id="cc1"></div></div>
+    <div class="nav"><button class="chip" id="cback">← 상세로 돌아가기</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* 이미지가 준비된 항목 id를 여기에 넣으면 img/<id>.jpg (무빙은 img/<id>.mp4) 를 불러와요. */
+const HAS=new Set(['els','ls','fs','mls','ms','mcu','cu','ecu','est','two','ots','pov','ins','srs','eye','high','low','bird','worm','dutch','thirds','center','spiral','lead','vp','frame','headroom','leadroom','neg','layers','diag','rule180','wide','normal','tele','shallow','deep','pan','tilt','roll','whip','dolly','truck','ped','crane','arc','follow','drone','zoom','dzoom','rack','handheld','reveal','three','key','fill','back','bgl','rembrandt','loop','butterfly','split','broad','short','clamshell','highkey','lowkey','silhouette','under','top','noir','hard','soft','window','practical','teal','goldhr','gel','moon']);
+const BTS=new Set(['dolly','truck','ped','crane','arc','follow']);
+const SETS=new Set(['three','key','fill','back','bgl','rembrandt','loop','butterfly','split','broad','short','clamshell','highkey','lowkey','silhouette','under','top','noir','hard','soft','window','practical','teal','goldhr','gel','moon']);
+const GUIDE={"thirds": "<line x1=\"53.3\" y1=\"0\" x2=\"53.3\" y2=\"90\" class=\"d\"/><line x1=\"106.7\" y1=\"0\" x2=\"106.7\" y2=\"90\" class=\"d\"/><line x1=\"0\" y1=\"30\" x2=\"160\" y2=\"30\" class=\"d\"/><line x1=\"0\" y1=\"60\" x2=\"160\" y2=\"60\" class=\"d\"/><circle class=\"o\" cx=\"106.7\" cy=\"30\" r=\"2.2\"/>", "center": "<line x1=\"80\" y1=\"0\" x2=\"80\" y2=\"90\" class=\"d\"/><line x1=\"0\" y1=\"45\" x2=\"160\" y2=\"45\" class=\"d\"/><circle class=\"o\" cx=\"80\" cy=\"45\" r=\"2.2\"/>", "spiral": "<polyline points=\"101.1,55.5 101.1,55.5 101.1,55.6 101.0,55.6 101.0,55.6 101.0,55.7 101.0,55.7 101.0,55.7 101.0,55.8 101.0,55.8 100.9,55.8 100.9,55.9 100.9,55.9 100.9,55.9 100.9,56.0 100.8,56.0 100.8,56.0 100.8,56.0 100.8,56.1 100.7,56.1 100.7,56.1 100.7,56.2 100.6,56.2 100.6,56.2 100.6,56.3 100.5,56.3 100.5,56.3 100.4,56.3 100.4,56.4 100.4,56.4 100.3,56.4 100.3,56.4 100.2,56.4 100.2,56.5 100.1,56.5 100.1,56.5 100.0,56.5 100.0,56.5 99.9,56.5 99.9,56.5 99.8,56.6 99.8,56.6 99.7,56.6 99.7,56.6 99.6,56.6 99.6,56.6 99.5,56.6 99.4,56.6 99.4,56.6 99.3,56.6 99.3,56.6 99.2,56.6 99.1,56.6 99.1,56.6 99.0,56.5 99.0,56.5 98.9,56.5 98.8,56.5 98.8,56.5 98.7,56.5 98.7,56.4 98.6,56.4 98.5,56.4 98.5,56.4 98.4,56.3 98.4,56.3 98.3,56.3 98.2,56.2 98.2,56.2 98.1,56.2 98.1,56.1 98.0,56.1 98.0,56.0 97.9,56.0 97.9,55.9 97.8,55.9 97.8,55.8 97.7,55.8 97.7,55.7 97.6,55.7 97.6,55.6 97.5,55.5 97.5,55.5 97.5,55.4 97.4,55.4 97.4,55.3 97.4,55.2 97.3,55.1 97.3,55.1 97.3,55.0 97.3,54.9 97.2,54.9 97.2,54.8 97.2,54.7 97.2,54.6 97.2,54.5 97.2,54.5 97.2,54.4 97.2,54.3 97.2,54.2 97.2,54.1 97.2,54.0 97.2,54.0 97.2,53.9 97.2,53.8 97.2,53.7 97.2,53.6 97.2,53.5 97.3,53.4 97.3,53.3 97.3,53.3 97.4,53.2 97.4,53.1 97.5,53.0 97.5,52.9 97.5,52.8 97.6,52.7 97.7,52.6 97.7,52.6 97.8,52.5 97.8,52.4 97.9,52.3 98.0,52.2 98.1,52.2 98.1,52.1 98.2,52.0 98.3,51.9 98.4,51.8 98.5,51.8 98.6,51.7 98.7,51.6 98.8,51.6 98.9,51.5 99.0,51.4 99.1,51.4 99.2,51.3 99.3,51.3 99.4,51.2 99.6,51.2 99.7,51.1 99.8,51.1 100.0,51.1 100.1,51.0 100.2,51.0 100.4,51.0 100.5,50.9 100.6,50.9 100.8,50.9 100.9,50.9 101.1,50.9 101.2,50.9 101.4,50.9 101.5,50.9 101.7,50.9 101.8,50.9 102.0,50.9 102.1,50.9 102.3,50.9 102.5,50.9 102.6,51.0 102.8,51.0 102.9,51.1 103.1,51.1 103.2,51.2 103.4,51.2 103.6,51.3 103.7,51.3 103.9,51.4 104.0,51.5 104.2,51.6 104.3,51.6 104.5,51.7 104.6,51.8 104.8,51.9 104.9,52.0 105.1,52.1 105.2,52.2 105.4,52.4 105.5,52.5 105.6,52.6 105.8,52.7 105.9,52.9 106.0,53.0 106.1,53.2 106.2,53.3 106.3,53.5 106.5,53.6 106.6,53.8 106.7,54.0 106.7,54.1 106.8,54.3 106.9,54.5 107.0,54.7 107.1,54.9 107.1,55.1 107.2,55.2 107.3,55.4 107.3,55.6 107.3,55.9 107.4,56.1 107.4,56.3 107.4,56.5 107.4,56.7 107.5,56.9 107.5,57.1 107.4,57.4 107.4,57.6 107.4,57.8 107.4,58.0 107.3,58.3 107.3,58.5 107.2,58.7 107.2,58.9 107.1,59.2 107.0,59.4 107.0,59.6 106.9,59.9 106.8,60.1 106.6,60.3 106.5,60.6 106.4,60.8 106.3,61.0 106.1,61.2 106.0,61.5 105.8,61.7 105.6,61.9 105.4,62.1 105.2,62.3 105.0,62.5 104.8,62.7 104.6,62.9 104.4,63.1 104.2,63.3 103.9,63.5 103.7,63.7 103.4,63.8 103.1,64.0 102.9,64.2 102.6,64.3 102.3,64.5 102.0,64.6 101.7,64.8 101.4,64.9 101.0,65.0 100.7,65.1 100.4,65.3 100.0,65.4 99.7,65.5 99.3,65.5 99.0,65.6 98.6,65.7 98.2,65.7 97.9,65.8 97.5,65.8 97.1,65.8 96.7,65.9 96.3,65.9 95.9,65.9 95.5,65.8 95.1,65.8 94.7,65.8 94.3,65.7 93.9,65.7 93.5,65.6 93.0,65.5 92.6,65.4 92.2,65.3 91.8,65.2 91.4,65.0 91.0,64.9 90.6,64.7 90.2,64.6 89.7,64.4 89.3,64.2 88.9,64.0 88.5,63.7 88.1,63.5 87.8,63.3 87.4,63.0 87.0,62.7 86.6,62.4 86.3,62.1 85.9,61.8 85.5,61.5 85.2,61.2 84.9,60.8 84.5,60.5 84.2,60.1 83.9,59.7 83.6,59.3 83.3,58.9 83.0,58.5 82.8,58.0 82.5,57.6 82.3,57.1 82.0,56.7 81.8,56.2 81.6,55.7 81.4,55.2 81.3,54.7 81.1,54.2 81.0,53.7 80.9,53.2 80.7,52.6 80.7,52.1 80.6,51.5 80.5,51.0 80.5,50.4 80.5,49.8 80.5,49.2 80.5,48.7 80.5,48.1 80.6,47.5 80.7,46.9 80.8,46.3 80.9,45.7 81.1,45.1 81.2,44.5 81.4,43.9 81.6,43.3 81.9,42.7 82.1,42.1 82.4,41.5 82.7,40.9 83.0,40.3 83.4,39.7 83.7,39.1 84.1,38.5 84.5,37.9 85.0,37.4 85.4,36.8 85.9,36.3 86.4,35.7 87.0,35.2 87.5,34.6 88.1,34.1 88.7,33.6 89.3,33.1 89.9,32.6 90.6,32.2 91.3,31.7 92.0,31.3 92.7,30.8 93.5,30.4 94.3,30.0 95.0,29.7 95.8,29.3 96.7,29.0 97.5,28.6 98.4,28.3 99.3,28.1 100.2,27.8 101.1,27.6 102.0,27.4 103.0,27.2 103.9,27.0 104.9,26.9 105.9,26.8 106.9,26.7 107.9,26.6 108.9,26.6 110.0,26.6 111.0,26.6 112.1,26.6 113.1,26.7 114.2,26.8 115.3,27.0 116.3,27.1 117.4,27.3 118.5,27.6 119.6,27.8 120.7,28.1 121.8,28.5 122.8,28.8 123.9,29.2 125.0,29.6 126.1,30.1 127.1,30.6 128.2,31.1 129.2,31.7 130.3,32.3 131.3,32.9 132.3,33.6 133.3,34.2 134.3,35.0 135.3,35.7 136.3,36.5 137.2,37.3 138.1,38.2 139.0,39.1 139.9,40.0 140.8,41.0 141.6,42.0 142.4,43.0 143.2,44.0 143.9,45.1 144.6,46.2 145.3,47.4 146.0,48.5 146.6,49.7\"/><circle class=\"o\" cx=\"100\" cy=\"55\" r=\"2.2\"/>", "lead": "<line x1=\"0\" y1=\"80\" x2=\"83\" y2=\"41\"/><line x1=\"118\" y1=\"90\" x2=\"84\" y2=\"41\"/><line x1=\"160\" y1=\"72\" x2=\"85\" y2=\"41\"/><line x1=\"36\" y1=\"25\" x2=\"83\" y2=\"39\"/><circle class=\"o\" cx=\"83.5\" cy=\"31\" r=\"2.2\"/>", "vp": "<line x1=\"52\" y1=\"90\" x2=\"79.5\" y2=\"42\"/><line x1=\"109\" y1=\"90\" x2=\"79.5\" y2=\"42\"/><line x1=\"56\" y1=\"0\" x2=\"79.5\" y2=\"42\"/><line x1=\"102\" y1=\"0\" x2=\"79.5\" y2=\"42\"/><line x1=\"0\" y1=\"90\" x2=\"79.5\" y2=\"42\" class=\"d\"/><line x1=\"160\" y1=\"90\" x2=\"79.5\" y2=\"42\" class=\"d\"/><line x1=\"0\" y1=\"0\" x2=\"79.5\" y2=\"42\" class=\"d\"/><line x1=\"160\" y1=\"0\" x2=\"79.5\" y2=\"42\" class=\"d\"/><circle class=\"o\" cx=\"79.5\" cy=\"42\" r=\"2.2\"/>", "frame": "<rect x=\"66.5\" y=\"11.6\" width=\"34\" height=\"71.8\" rx=\"0\"/><circle class=\"o\" cx=\"86.5\" cy=\"58\" r=\"2.2\"/>", "headroom": "<line x1=\"0\" y1=\"30\" x2=\"160\" y2=\"30\" class=\"d\"/><line x1=\"61\" y1=\"0.6\" x2=\"61\" y2=\"4.4\"/><line x1=\"57\" y1=\"4.4\" x2=\"65\" y2=\"4.4\"/><text x=\"67\" y=\"4.6\">헤드룸</text><text x=\"118\" y=\"28\">눈높이 · 위 3분의 1</text>", "leadroom": "<line x1=\"53.3\" y1=\"0\" x2=\"53.3\" y2=\"90\" class=\"d\"/><line class=\"a\" x1=\"52\" y1=\"19\" x2=\"118\" y2=\"19\"/><path class=\"hd\" d=\"M118 15.5 L124 19 L118 22.5Z\"/><text x=\"72\" y=\"15\">리드룸</text>", "diag": "<line x1=\"22\" y1=\"90\" x2=\"146\" y2=\"0\"/><circle class=\"o\" cx=\"84\" cy=\"45\" r=\"2.2\"/>", "layers": "<text x=\"6\" y=\"74\">전경</text><text x=\"58\" y=\"34\">중경</text><text x=\"108\" y=\"13\">배경</text>"};
+
+const KINDS=[['c','구도'],['m','무빙'],['l','조명'],['ref','숫자'],['terms','용어']];
+const CATS={c:['샷 크기','샷 종류','앵글','구도 규칙','렌즈'],m:['회전','이동','렌즈','연출','속도'],l:['기본 배치','인물 패턴','분위기','빛의 질·색']};
+
+/* [id, 분류, 한글, 영문, 콘티 표기, 설명, 언제, 찍는 법(|), 팁, 배치(조명)] */
+const C=[
+['els','샷 크기','익스트림 롱 샷','Extreme Long Shot','ELS','인물이 풍경 속 점처럼 작게 보이도록 아주 멀리서 넓게 찍어요. 장소의 규모와 고립감을 한 번에 보여 줘요.','영화의 첫 장면, 여정의 시작이나 끝, 인물이 얼마나 작은지 보여 주고 싶을 때.','광각 렌즈(16~24mm)로 멀리 떨어져서 찍어요.|인물은 삼분할 지점에 작게 둬요.|수평선을 반듯하게 맞춰요.','인물이 너무 작아 안 보이면 밝은 옷이나 역광 실루엣으로 눈에 띄게 해요.'],
+['ls','샷 크기','롱 샷','Long Shot (Wide Shot)','LS','인물의 전신과 주변 공간이 넉넉하게 함께 들어와요. 누가 어디에 있는지 관객이 바로 알 수 있어요.','장면이 바뀐 직후 공간과 인물의 위치 관계를 알려 줄 때.','인물 머리 위와 발아래로 여유 공간을 크게 남겨요.|배경 소품이 인물을 가리지 않게 동선을 정해요.|35mm 안팎 렌즈로 원근 왜곡을 줄여요.',''],
+['fs','샷 크기','풀 샷','Full Shot','FS','머리끝부터 발끝까지 인물 전체가 프레임에 꽉 차게 들어와요. 옷차림과 몸짓이 잘 보여요.','춤, 패션, 걷는 동작처럼 몸 전체의 움직임이 중요할 때.','발끝이 잘리지 않게 아래쪽에 조금 여유를 둬요.|카메라 높이는 인물 허리 높이 정도로 맞춰요.|움직임이 크면 한 단계 넓게 잡아요.','발목이나 무릎 같은 관절에서 자르지 않는 게 기본이에요.'],
+['cowboy','샷 크기','카우보이 샷','Cowboy Shot','CS','머리부터 허벅지 중간까지 담아요. 서부극에서 허리에 찬 총이 보이게 찍던 데서 이름이 붙었어요.','인물이 서서 대치하거나, 몸짓과 표정을 함께 보여 줄 때.','프레임 아래를 허벅지 중간에서 잘라요.|무릎이나 손목 같은 관절에서 자르지 않게 해요.|손을 쓰는 동작이면 손이 화면 안에 들어오는지 확인해요.','관절에서 자르면 몸이 잘려 나간 것처럼 어색해 보여요.'],
+['mls','샷 크기','니 샷 (미디엄 롱 샷)','Medium Long Shot','MLS','무릎 위부터 머리까지 담아요. 서부 영화에서 허리춤의 총이 보이게 찍던 데서 아메리칸 샷이라고도 불러요.','인물의 자세와 표정을 함께 보여 주거나 두세 명이 서서 대화할 때.','무릎 바로 위에서 프레임 아래를 잘라요.|헤드룸을 조금만 남겨요.',''],
+['ms','샷 크기','미디엄 샷 (웨이스트 샷)','Medium Shot','MS','허리 위부터 머리까지 담는, 가장 자주 쓰는 기본 크기예요. 표정과 손동작이 함께 보여요.','인터뷰, 대화, 유튜브 진행처럼 사람이 말하는 장면 대부분.','허리 높이에서 프레임 아래를 잘라요.|눈높이를 화면 위쪽 3분의 1 선에 맞춰요.|50mm 안팎 렌즈로 1.5~2m 거리에서 찍어요.','손이 자주 움직이는 사람이면 한 단계 넓게 잡아 손이 잘리지 않게 해요.'],
+['mcu','샷 크기','바스트 샷 (미디엄 클로즈업)','Medium Close-Up','MCU','가슴 위부터 머리까지 담아요. 배경보다 인물의 표정과 말투에 눈이 가요.','감정이 실린 대화, 인터뷰의 핵심 답변, 뉴스 앵커.','가슴 중간에서 아래를 잘라요.|헤드룸은 손가락 한두 마디만 남겨요.|85mm 안팎으로 배경을 조금 흐려요.',''],
+['cu','샷 크기','클로즈업','Close-Up','CU','얼굴이 화면을 거의 다 채워요. 작은 눈빛 변화까지 크게 전달돼요.','감정이 터지는 순간, 결심, 놀람처럼 관객이 인물과 같은 마음이 되어야 할 때.','턱 아래 목이나 어깨선에서 자르고, 정수리는 살짝 잘라도 돼요.|초점은 카메라 쪽 눈에 정확히 맞춰요.|눈에 캐치라이트가 생기는지 확인해요.','너무 자주 쓰면 힘이 빠져요. 가장 중요한 순간에 아껴 써요.'],
+['ecu','샷 크기','익스트림 클로즈업','Extreme Close-Up','ECU','눈, 입술, 손가락처럼 몸의 한 부분만 아주 크게 찍어요. 긴장감과 디테일을 극단적으로 키워요.','긴장이 최고조인 순간, 디테일이 이야기의 단서일 때.','매크로 렌즈나 망원 렌즈로 가까이 다가가요.|심도가 아주 얕아지니 조리개를 조금 조이고 초점을 수동으로 맞춰요.|삼각대로 흔들림을 막아요.',''],
+['est','샷 종류','설정 샷 (에스태블리싱 샷)','Establishing Shot','EST','장면이 어디서 벌어지는지 알려 주는 첫 화면이에요. 건물 외관이나 동네 풍경을 넓게 보여 줘요.','새로운 장소나 시간대로 넘어갈 때 시퀀스 맨 앞.','장소의 특징이 한눈에 보이는 위치를 골라요.|낮인지 밤인지 시간대가 드러나게 찍어요.|3~5초 정도 길게 보여 줘요.',''],
+['master','샷 종류','마스터 샷','Master Shot','MASTER','장면 전체를 처음부터 끝까지 한 번에 넓게 찍어 둔 샷이에요. 편집의 기준이 되고, 다른 컷이 비면 메꿔 줘요.','대화 장면, 여러 인물이 움직이는 장면을 찍기 시작할 때.','모든 인물과 동선이 들어가게 넓게 잡아요.|장면을 끝까지 한 번에 연기하게 해요.|같은 연기를 반복하며 가까운 샷들을 따로 찍어요.','마스터를 먼저 찍어 두면 연기 흐름과 연결을 맞추기 쉬워요.'],
+['two','샷 종류','투 샷','Two Shot','2S','두 사람을 한 프레임에 함께 담아요. 두 사람의 거리와 자세로 관계가 드러나요.','대화 장면의 기본 화면, 두 인물의 관계를 보여 줄 때.','두 사람의 눈높이를 위쪽 3분의 1 선 근처에 맞춰요.|한 사람이 다른 사람을 가리지 않게 서는 위치를 조정해요.',''],
+['group','샷 종류','그룹 샷 (쓰리 샷)','Group Shot','GROUP','세 명 이상을 한 화면에 함께 담아요. 인물들의 거리와 높이로 관계와 서열을 보여 줄 수 있어요.','가족, 팀, 회의, 단체가 함께 있는 장면.','인물마다 높이와 앞뒤 거리를 조금씩 다르게 둬요.|가운데 인물을 중심으로 삼각형 모양으로 배치해요.|모든 얼굴이 가려지지 않는지 확인해요.','일렬로 세우면 밋밋해요. 앞뒤로 겹치게 두면 깊이가 생겨요.'],
+['ots','샷 종류','오버 더 숄더 샷','Over-the-Shoulder Shot','OTS','앞사람의 어깨와 뒤통수 너머로 마주 선 사람을 찍어요. 두 사람이 마주 보고 있다는 공간감이 생겨요.','대화 장면에서 말하는 사람과 듣는 사람을 번갈아 보여 줄 때.','앞사람 어깨가 화면 한쪽 3분의 1 정도를 덮게 해요.|초점은 얼굴이 보이는 사람에게 맞춰요.|반대편 샷도 같은 렌즈와 크기로 찍어요.','두 카메라를 이매지너리 라인 한쪽에 둬야 시선 방향이 헷갈리지 않아요.'],
+['pov','샷 종류','시점 샷','Point of View Shot','POV','인물의 눈으로 보는 장면을 그대로 보여 줘요. 관객이 그 사람이 된 것처럼 느껴요.','무언가를 발견하는 순간, 1인칭 브이로그, 공포 장면.','카메라를 인물 눈높이에 두고 손이나 물건을 앞에 걸쳐요.|인물이 보는 샷 바로 다음에 붙여 편집해요.|살짝 흔들면 더 실감 나요.',''],
+['mirror','샷 종류','미러 샷 (반사 샷)','Mirror Shot','MIRROR','거울, 유리, 물웅덩이에 비친 인물을 찍어요. 한 화면에 실제와 반사가 함께 보여 내면, 이중성, 자기 성찰을 드러내요.','혼자 고민하는 장면, 정체성의 변화, 거울 앞 독백.','카메라가 거울에 비치지 않는 각도를 찾아요.|초점을 거울 면이 아니라 비친 인물에 맞춰요.|실제 인물과 반사를 화면 양쪽에 나눠 두면 대비가 살아요.',''],
+['ins','샷 종류','인서트 샷','Insert Shot','INS','장면 속 물건이나 손동작을 따로 크게 보여 줘요. 이야기에 필요한 정보를 짚어 줘요.','휴대폰 화면, 편지, 시계, 커피를 내리는 손처럼 관객이 꼭 봐야 할 디테일.','본 장면을 다 찍은 뒤 같은 조명으로 따로 찍어요.|물건의 방향과 위치를 본 장면과 똑같이 맞춰요.|배경을 흐려 물건만 눈에 띄게 해요.',''],
+['reaction','샷 종류','리액션 샷','Reaction Shot','REACT','말하는 사람이 아니라 듣는 사람의 표정을 보여 줘요. 대사가 상대에게 어떻게 닿았는지 관객이 느끼게 해요.','고백, 충격적인 소식, 웃음 포인트 뒤.','상대 배우가 화면 밖에서 대사를 해 주게 해요.|대사가 끝난 뒤에도 몇 초 더 녹화해 표정 변화를 담아요.','편집에서 리액션을 먼저 붙이면 대사의 무게가 커져요.'],
+['cutaway','샷 종류','컷어웨이','Cutaway','CA','장면 중간에 잠깐 다른 대상을 보여 주는 샷이에요. 창밖, 시계, 주변 사람처럼 같은 공간의 다른 것을 짧게 넣어요.','긴 대화의 호흡 조절, 튀는 컷 가리기, 시간 흐름 암시.','장면을 찍는 김에 공간 안의 소품과 풍경을 따로 찍어 둬요.|한 컷에 3~5초 이상 여유 있게 녹화해요.','인서트는 주인공이 다루는 물건, 컷어웨이는 주변의 다른 대상이에요.'],
+['srs','샷 종류','숏 리버스 숏','Shot Reverse Shot','S/RS','마주 보는 두 사람을 반대 방향에서 번갈아 찍어 이어 붙여요. 대화 장면 편집의 기본 문법이에요.','거의 모든 대화 장면.','두 카메라 모두 이매지너리 라인 한쪽에 둬요.|A가 오른쪽을 보면 B는 왼쪽을 보게 시선 방향을 맞춰요.|두 샷의 크기와 렌즈를 똑같이 맞춰요.',''],
+['eye','앵글','아이 레벨','Eye Level','EL','카메라를 인물의 눈높이에 두고 수평으로 찍어요. 가장 중립적이고 편안하게 느껴져요.','인터뷰, 대화, 관객이 인물과 대등하게 느껴야 할 때.','삼각대 높이를 인물 눈높이에 맞춰요.|카메라를 위아래로 기울이지 않고 수평계로 확인해요.',''],
+['high','앵글','하이 앵글 (부감)','High Angle','HA','인물보다 높은 곳에서 내려다보며 찍어요. 인물이 작고 약하거나 외로워 보여요.','패배, 고립, 바닥의 상황을 보여 줄 때.','카메라를 눈높이보다 높이 올리고 아래로 기울여요.|기울기가 클수록 효과가 강해져요.|바닥이 많이 보이니 바닥을 정리해요.',''],
+['low','앵글','로우 앵글 (앙각)','Low Angle','LA','인물보다 낮은 곳에서 올려다보며 찍어요. 인물이 크고 힘 있게, 때로는 위협적으로 보여요.','영웅의 등장, 권력자, 위압감을 주는 악역.','카메라를 허리 아래로 내리고 위로 기울여요.|천장이나 하늘이 배경에 들어오니 깔끔한지 확인해요.|광각 렌즈를 쓰면 효과가 더 커져요.',''],
+['bird','앵글','버즈 아이 뷰 (탑 뷰)','Bird\'s-Eye View','BEV','바로 위에서 수직으로 내려다봐요. 사람과 공간이 지도나 패턴처럼 보여요.','요리·책상 위 작업, 군중, 공간 배치를 한눈에 보여 줄 때.','드론이나 붐 암으로 카메라를 피사체 바로 위에 둬요.|렌즈가 바닥과 평행한지 수평계로 맞춰요.',''],
+['worm','앵글','웜즈 아이 뷰','Worm\'s-Eye View','WEV','바닥에 붙어 거의 수직으로 올려다봐요. 로우 앵글을 극단까지 밀어 인물이 거인처럼 보여요.','압도적인 존재감, 높은 건물, 아이나 동물의 시점.','카메라를 바닥에 내려놓거나 로우 모드 삼각대를 써요.|초광각 렌즈로 위를 크게 올려다봐요.',''],
+['dutch','앵글','더치 앵글','Dutch Angle','DA','카메라를 옆으로 기울여 수평선이 비스듬하게 보여요. 불안하고 뭔가 어긋난 느낌을 줘요.','혼란, 광기, 긴장감이 도는 장면.','카메라를 10~30도 옆으로 기울여요.|장면 안에서 기울기 방향을 일관되게 유지해요.','남용하면 촌스러워지니 정말 불안해야 하는 순간에만 써요.'],
+['thirds','구도 규칙','삼분할 구도','Rule of Thirds','','화면을 가로세로 3등분하는 선 위나 교차점에 피사체를 둬요. 가운데보다 자연스럽고 리듬감이 생겨요.','거의 모든 인물·풍경 샷의 기본.','카메라 화면에 그리드 표시를 켜요.|인물의 눈을 위쪽 가로선에, 몸을 세로선에 맞춰요.|수평선은 가운데가 아닌 위나 아래 선에 둬요.',''],
+['center','구도 규칙','중앙 대칭 구도','Symmetry','','피사체를 정가운데 두고 좌우를 거울처럼 맞춰요. 단정하고 강렬하며 약간 비현실적인 느낌을 줘요.','정면 인터뷰, 복도·건물처럼 대칭인 공간.','카메라를 공간의 중심선 위에 정확히 두고 수평을 맞춰요.|좌우 소품을 대칭으로 정리해요.',''],
+['spiral','구도 규칙','황금 나선 구도','Golden Spiral','','황금비(1 : 1.618)로 화면을 계속 나눠 그린 나선의 중심에 피사체를 둬요. 시선이 나선을 따라 흘러가요.','풍경, 정적인 인물처럼 시선의 흐름을 설계하고 싶을 때.','나선의 가장 안쪽에 주인공을 둬요.|나선의 바깥 곡선을 따라 길이나 산 같은 선을 배치해요.','삼분할 교차점과 위치가 비슷해서 현장에서는 삼분할로 대신하기도 해요.'],
+['lead','구도 규칙','리딩 라인','Leading Lines','','길, 철로, 난간 같은 선이 관객의 시선을 피사체 쪽으로 끌고 가요.','길 끝의 인물, 공간의 깊이를 강조할 때.','선이 시작되는 화면 아래 모서리부터 담아요.|선이 모이는 끝에 인물을 세워요.|광각 렌즈로 선의 원근을 키워요.',''],
+['vp','구도 규칙','1점 투시 (소실점)','One-Point Perspective','','바닥·천장·벽의 선이 화면 한가운데 한 점으로 모여요. 깊은 공간감과 함께 시선이 소실점에 고정돼요.','복도, 터널, 기차 안 같은 긴 공간.','카메라를 공간 중심선 위에 두고 정면을 봐요.|카메라를 위아래로 기울이지 않아야 세로선이 곧게 서요.|소실점 위치에 인물을 둬요.',''],
+['frame','구도 규칙','프레임 인 프레임','Frame within a Frame','','문, 창문, 아치 같은 앞쪽의 틀 안에 피사체를 넣어요. 시선이 안쪽으로 모이고 엿보는 듯한 깊이가 생겨요.','관찰자 시점, 갇힌 느낌, 인물을 강조할 때.','문틀이나 창틀 뒤로 물러나서 찍어요.|앞쪽 틀은 어둡게, 안쪽 인물은 밝게 해 대비를 줘요.',''],
+['headroom','구도 규칙','헤드룸','Headroom','','인물 머리 위와 화면 위쪽 끝 사이의 여백이에요. 너무 많으면 인물이 가라앉아 보이고, 너무 적으면 답답해 보여요.','모든 인물 샷. 클로즈업에 가까울수록 헤드룸을 줄여요.','눈높이를 화면 위쪽 3분의 1 선에 맞추면 헤드룸이 자연스럽게 정해져요.|화면 위 끝과 정수리 사이를 확인해요.',''],
+['leadroom','구도 규칙','리드룸 (룩 룸)','Lead Room','','인물이 바라보거나 움직이는 방향에 남기는 여백이에요. 시선 앞에 공간이 있어야 답답하지 않아요.','옆을 보며 말하는 인터뷰, 걷거나 달리는 인물.','인물은 한쪽 3분의 1 선에 두고, 바라보는 쪽을 비워요.|시선 뒤쪽을 비우면 불안하거나 쫓기는 느낌을 줄 수 있어요.',''],
+['neg','구도 규칙','네거티브 스페이스','Negative Space','','피사체를 작게 두고 화면 대부분을 하늘이나 벽 같은 빈 공간으로 채워요. 고요함, 외로움, 여운이 생겨요.','감정적인 엔딩, 미니멀한 광고, 자막을 넣을 자리가 필요할 때.','단순한 배경(하늘·벽·바다)을 골라요.|피사체를 화면 가장자리 쪽에 작게 둬요.',''],
+['layers','구도 규칙','전경·중경·배경','Foreground · Midground · Background','','카메라 가까이(전경), 인물(중경), 뒤쪽 공간(배경)에 각각 무언가를 두어 화면에 깊이를 쌓아요.','평평해 보이는 화면에 입체감을 주고 싶을 때.','화분이나 문틀처럼 전경에 걸칠 물건을 카메라 가까이 둬요.|전경은 흐리게, 인물은 선명하게 초점을 맞춰요.|배경에는 조명이나 소품으로 포인트를 줘요.',''],
+['diag','구도 규칙','대각선 구도','Diagonal Composition','','길이나 건물 선이 화면을 비스듬히 가로질러요. 수평 구도보다 역동적이고 속도감이 생겨요.','이동, 스포츠, 긴장감 있는 장면.','카메라를 높이 두고 길을 비스듬한 방향에서 내려다봐요.|선이 화면 모서리에서 모서리로 이어지게 잡아요.',''],
+['rule180','구도 규칙','180도 법칙','180-Degree Rule','','마주 보는 두 사람 사이에 가상의 선을 긋고 카메라는 항상 한쪽에만 둬요. 선을 넘으면 두 사람이 같은 쪽을 보는 것처럼 헷갈려요.','대화, 추격, 스포츠처럼 방향이 중요한 모든 장면.','촬영 전에 두 인물 사이의 이매지너리 라인을 정해요.|모든 카메라를 선의 한쪽에 둬요.|선을 넘어야 하면 카메라가 넘어가는 움직임을 보여 주거나 정면 샷을 사이에 넣어요.',''],
+['rule30','구도 규칙','30도 법칙','30-Degree Rule','','같은 인물을 두 컷으로 이어 붙일 때 카메라 각도를 30도 이상 바꿔요. 각도 차이가 작으면 화면이 툭 튀는 점프 컷처럼 보여요.','같은 인물의 샷과 샷을 이어 붙일 때, 특히 인터뷰와 대화.','다음 컷은 카메라를 30도 이상 돌아가서 찍어요.|각도를 못 바꾸면 샷 크기를 두 단계 이상 바꿔요. (예: MS → CU)','180도 법칙과 함께 지키면 컷이 자연스럽게 이어져요.'],
+['wide','렌즈','광각 렌즈','Wide-Angle Lens','24mm↓','화각이 넓어 가까이에서도 공간이 많이 담겨요. 앞뒤 거리가 실제보다 멀어 보이고 가장자리가 늘어나요.','좁은 실내, 공간 소개, 브이로그, 역동적인 액션.','피사체에 가까이 다가가 찍어요.|얼굴을 화면 가장자리에 두면 늘어나 보이니 가운데에 둬요.','인물 클로즈업에 광각을 쓰면 코가 커 보이고 얼굴이 왜곡돼요.'],
+['normal','렌즈','표준 렌즈','Normal Lens','50mm','사람의 눈으로 볼 때와 원근감이 비슷해요. 과장 없이 자연스러운 화면이 나와요.','일상적인 대화, 다큐멘터리, 첫 렌즈로 하나만 고른다면.','미디엄 샷 기준 1.5~2m 거리에서 찍어요.',''],
+['tele','렌즈','망원 렌즈','Telephoto Lens','85mm↑','멀리서 좁게 찍어요. 배경이 크게 당겨져 인물 바로 뒤에 붙은 것처럼 보여요.','인물 클로즈업, 거리 촬영, 배경을 크게 보여 주고 싶을 때.','피사체에게서 멀리 물러나 찍어요.|흔들림이 커지니 삼각대를 쓰거나 셔터 속도를 확인해요.','배경이 당겨지는 현상을 망원 압축이라고 해요.'],
+['shallow','렌즈','얕은 심도','Shallow Depth of Field','f/1.4','초점이 맞는 범위가 아주 좁아 인물만 선명하고 배경이 부드럽게 녹아요. 배경의 점 광원은 동그란 보케가 돼요.','인물 강조, 감성 브이로그, 산만한 배경을 지우고 싶을 때.','조리개를 최대로 열어요(f/1.4~2.8).|망원 렌즈로 인물에게 가까이, 배경은 멀리 둬요.|초점은 눈에 정확히 맞춰요.','밝은 낮에는 노출이 넘치니 ND 필터로 빛을 줄여요.'],
+['deep','렌즈','딥 포커스','Deep Focus','f/11','가까운 물건부터 먼 배경까지 모두 선명하게 찍어요. 화면 곳곳의 정보를 관객이 스스로 찾아보게 해요.','공간 속 여러 인물의 관계, 연출 정보가 많은 장면.','조리개를 조여요(f/8~11).|광각 렌즈를 쓰고 초점을 중간 거리에 맞춰요.|어두워지니 조명을 더 밝히거나 ISO를 올려요.',''],
+['fisheye','렌즈','어안 렌즈','Fisheye Lens','8–15mm','180도 가까이 아주 넓게 담아요. 화면 가장자리의 직선이 둥글게 휘어 공처럼 부푼 화면이 돼요.','뮤직비디오, 스케이트보드 영상, 문 구멍으로 엿보는 시점, 몽환적인 장면.','피사체에 아주 가까이 다가가요.|가장자리에 직선이 많을수록 휘어짐이 강하게 드러나요.|수평선을 화면 가운데에 두면 덜 휘어 보여요.','얼굴을 가까이 찍으면 코가 커 보여 코믹하거나 불안한 느낌이 나요.'],
+['anamorph','렌즈','아나모픽 렌즈','Anamorphic Lens','ANA','화면을 가로로 눌러 담았다가 펴서 아주 넓은 시네마스코프 비율을 만들어요. 가로로 길게 번지는 플레어와 타원형 보케가 특징이에요.','영화 같은 느낌, 야경, 조명이 많은 장면.','2.39:1 비율로 프레이밍해요.|가로등이나 헤드라이트 같은 광원을 화면 안에 두면 가로 플레어가 생겨요.|아나모픽 렌즈나 어댑터를 써요.',''],
+['tiltshift','렌즈','틸트시프트 렌즈','Tilt-Shift Lens','T/S','렌즈를 기울여 초점이 맞는 면을 비스듬하게 만들어요. 위아래가 크게 흐려져 실제 풍경이 장난감 모형처럼 보여요.','도시 풍경, 시간 흐름 영상, 미니어처 효과.','높은 곳에서 내려다보며 찍어요.|초점이 맞는 띠를 피사체 높이에 맞춰요.|채도를 조금 올리면 모형 느낌이 더 살아요.',''],
+['macro','렌즈','매크로 렌즈','Macro Lens','MACRO','아주 가까이 다가가 작은 대상을 실제 크기 이상으로 크게 담아요. 눈동자, 물방울, 피부결처럼 평소에 못 보던 세계가 보여요.','디테일 인서트, 제품 촬영, 감정이 담긴 눈의 초근접.','피사체에 몇 센티미터까지 다가가요.|심도가 아주 얕으니 조리개를 조이고 초점을 천천히 맞춰요.|흔들림이 크게 보이니 삼각대나 레일을 써요.','익스트림 클로즈업은 크기, 매크로는 그걸 찍는 렌즈예요.'],
+['diopter','렌즈','스플릿 디옵터','Split Diopter','SPLIT','렌즈 앞 절반에만 돋보기 필터를 대서 가까운 인물과 먼 인물에 동시에 초점이 맞아요. 두 초점면 사이에 살짝 흐린 경계가 생겨요.','두 인물의 긴장 관계, 70~80년대 영화 느낌.','가까운 인물과 먼 인물을 화면 좌우로 나눠 둬요.|필터 경계선을 배경의 기둥이나 벽 모서리에 숨겨요.','딥 포커스로는 둘 다 선명하기 어려운 거리일 때 써요.']
+];
+const M=[
+['pan','회전','팬','Pan','PAN','카메라 자리는 그대로 두고 좌우로 고개를 돌려요. 앞뒤 물체가 함께 움직여서 시차가 생기지 않아요.','풍경 훑기, 걷는 인물 따라가기, 두 사람 사이 시선 옮기기.','삼각대에 유압 헤드를 달고 팬 잠금만 풀어요.|시작과 끝 화면을 정하고 일정한 속도로 돌려요.','너무 빠르면 화면이 끊겨 보여요. 화면을 가로지르는 데 5~7초 이상 걸리게 해요.'],
+['tilt','회전','틸트','Tilt','TILT','카메라 자리는 그대로 두고 위아래로 기울여요. 높이를 드러내거나 인물을 발끝부터 훑어요.','높은 건물, 인물의 첫 등장, 하늘로 마무리.','틸트 잠금만 풀고 위아래로 천천히 움직여요.|움직임 끝에 1~2초 멈춰 다음 컷과 이어지게 해요.',''],
+['roll','회전','롤','Roll','ROLL','렌즈 축을 중심으로 카메라를 빙글 돌려요. 화면 전체가 회전하며 어지럽고 초현실적인 느낌을 줘요.','꿈, 혼란, 뮤직비디오, 장면 전환.','짐벌의 롤 모드나 롤 축 리그를 써요.|회전 방향이 같은 컷끼리 이어 붙이면 자연스러운 전환이 돼요.',''],
+['whip','회전','휩 팬','Whip Pan','WHIP','아주 빠르게 팬을 돌려 화면이 모션 블러로 흐려져요. 속도감을 주거나 장면을 이어 붙이는 전환으로 써요.','대화 상대 바꾸기, 시간·장소 전환, 코믹한 반응.','출발과 도착 지점을 정하고 아주 빠르게 돌려요.|셔터 속도를 느리게 두면 블러가 더 길게 생겨요.|두 샷의 블러 구간을 편집에서 겹치면 끊김 없는 전환이 돼요.',''],
+['dolly','이동','달리 인 / 아웃','Dolly In / Out','DOLLY','카메라 자체가 앞뒤로 다가가거나 물러나요. 가까운 물건이 먼 배경보다 빨리 커져 공간감이 살아 있어요.','인물의 감정에 천천히 다가갈 때, 장면을 정리하며 물러날 때.','레일이나 슬라이더, 짐벌을 들고 걸어서 움직여요.|움직이는 동안 초점이 따라가게 조절해요.','줌과 달리 배경과 인물의 크기 비율이 바뀌어요. 줌 인 카드와 비교해 보세요.'],
+['truck','이동','트럭 (트래킹)','Truck (Tracking)','TRUCK','카메라가 옆으로 평행하게 이동해요. 가까운 물건이 먼 배경보다 빨리 지나가 패럴랙스가 생겨요.','걷는 인물과 나란히 가기, 진열된 물건 훑기.','슬라이더나 레일을 옆으로 깔아요.|전경에 화분이나 기둥을 두면 시차가 더 커져요.',''],
+['slider','이동','슬라이더','Slider','SLIDE','짧은 레일 위에서 카메라가 천천히 미끄러져요. 30cm~1m 정도의 작은 움직임으로 화면에 입체감을 더해요.','인터뷰, 제품 촬영, 정적인 장면에 생기를 줄 때.','슬라이더를 삼각대나 바닥에 단단히 고정해요.|출발과 멈춤을 아주 천천히 해요.|전경에 물건을 두면 움직임이 더 잘 보여요.','트럭보다 훨씬 짧고 느린 움직임이에요.'],
+['ped','이동','페데스탈 (붐)','Pedestal (Boom)','PED','카메라가 각도는 그대로 둔 채 위아래로 수직 이동해요. 틸트와는 다르게 카메라 높이 자체가 바뀌어요.','책상 위에서 얼굴로 올라가기, 계단·선반 따라 이동.','페데스탈 받침대나 짐벌을 위아래로 움직여요.|카메라가 기울지 않게 수평을 유지해요.',''],
+['crane','이동','크레인 (지브) 샷','Crane (Jib) Shot','CRANE','크레인 팔에 카메라를 달아 높이 올라가며 뒤로 빠져요. 장면이 웅장하게 열려요.','영화의 오프닝·엔딩, 군중, 공간 전체를 드러낼 때.','지브 암 끝에 카메라를 달고 무게 추로 균형을 맞춰요.|올라가는 동안 아래로 기울여 피사체를 계속 화면에 둬요.',''],
+['arc','이동','아크 (오빗)','Arc (Orbit)','ARC','인물을 중심으로 카메라가 원을 그리며 돌아요. 배경이 미끄러지듯 바뀌고 인물이 무대 중심처럼 보여요.','재회, 고백, 결정적인 순간의 인물 강조.','원형 레일이나 짐벌을 들고 인물 주위를 걸어요.|인물과의 거리를 일정하게 유지해요.',''],
+['follow','이동','팔로우 (짐벌)','Follow (Gimbal)','FOLLOW','움직이는 인물과 같은 속도로 따라가며 찍어요. 짐벌이나 스테디캠으로 흔들림 없이 부드럽게 움직여요.','걷는 장면, 공간을 안내하는 원 테이크, 추격.','짐벌을 두 손으로 잡고 무릎을 굽혀 걸어요.|인물과의 거리를 일정하게 지켜요.|인물 앞에서 뒷걸음질로 찍으면 표정을 담을 수 있어요.',''],
+['steadi','이동','스테디캠','Steadicam','STEADI','몸에 입는 조끼와 팔, 균형추로 카메라를 띄워서 걸어 다녀도 흔들림 없이 부드럽게 따라가요. 계단이나 좁은 복도도 갈 수 있어요.','복도를 걸어가는 인물, 공간을 한 번에 둘러보는 장면.','카메라 무게에 맞게 균형을 먼저 맞춰요.|무릎을 살짝 굽히고 발을 미끄러지듯 옮겨요.|가야 할 동선을 미리 걸어 보며 연습해요.','짐벌과 비슷하지만 더 무거운 카메라를 쓸 수 있고 움직임이 더 묵직해요.'],
+['snorri','이동','바디 마운트 (스노리캠)','Body Mount (SnorriCam)','BODY','카메라를 배우 몸에 고정해 얼굴을 정면으로 찍어요. 인물은 화면에 고정되고 주변 배경만 크게 흔들려 혼란이나 취한 느낌이 나요.','공황, 술 취함, 도주, 정신이 흔들리는 장면.','조끼나 하네스로 카메라를 배우 몸에 단단히 고정해요.|광각 렌즈로 얼굴과 배경이 함께 들어오게 해요.|배우가 걷거나 뛰는 동선을 안전하게 확보해요.',''],
+['drone','이동','드론 플라이오버','Drone Flyover','DRONE','드론이 하늘 높이 앞으로 날아가며 풍경을 넘어가요. 사람이 갈 수 없는 시점에서 규모를 보여 줘요.','오프닝, 여행 영상, 장소 소개.','카메라를 아래로 20~40도 내린 채 천천히 전진해요.|앞으로 가면서 고도를 조금씩 높이면 시야가 점점 열려요.','드론 비행은 지역에 따라 허가가 필요해요. 비행 전 비행 가능 구역을 확인해요.'],
+['carmount','이동','카 마운트','Car Mount','CAR','차의 보닛, 창문, 옆면에 카메라를 고정해 달리는 차와 함께 움직여요. 차 안의 대화나 주행의 속도감을 담아요.','차 안 대화, 추격, 로드무비.','흡착식 마운트를 단단히 붙이고 안전줄을 함께 묶어요.|차 안 대화는 앞 유리 쪽에서 인물을 향해 둬요.|창밖 노출과 실내 노출 차이를 조명이나 ND 필터로 맞춰요.',''],
+['zoom','렌즈','줌 인 / 아웃','Zoom In / Out','ZOOM','카메라는 가만히 두고 렌즈의 초점 거리만 바꿔요. 화면이 통째로 커져서 인물과 배경의 비율이 그대로예요.','다큐멘터리, 예능의 강조 줌, 70년대 영화 느낌.','줌 링이나 줌 레버를 일정한 속도로 돌려요.|확대할수록 흔들림이 커지니 삼각대를 써요.',''],
+['crash','렌즈','크래시 줌','Crash Zoom','CRASH','한순간에 확 당기는 아주 빠른 줌이에요. 인물이나 물건에 갑자기 시선을 꽂아 놀람과 강조를 줘요.','예능의 리액션, 코미디, 액션의 결정적 순간.','시작 화각과 끝 화각을 미리 정해요.|0.5초 안에 줌 링을 한 번에 돌려요.|끝 화면에서 초점이 맞는지 확인해요.','효과음과 함께 쓰면 코믹한 느낌이 더 커져요.'],
+['dzoom','렌즈','돌리 줌 (버티고 효과)','Dolly Zoom','D-ZOOM','카메라가 뒤로 물러나면서 동시에 줌 인 해요. 인물 크기는 그대로인데 배경만 늘어나거나 줄어 어지러운 느낌이 들어요.','충격적인 깨달음, 공포, 현기증.','줌 렌즈를 달고 레일 위에서 시작해요.|물러나는 속도에 맞춰 인물 크기가 변하지 않게 줌을 조절해요.|화면에 인물 머리 위치를 표시해 두고 연습해요.','히치콕의 「현기증」에서 처음 유명해져서 버티고 효과라고 불러요.'],
+['rack','렌즈','랙 포커스','Rack Focus','RACK','카메라는 그대로 두고 초점만 앞쪽 물체에서 뒤쪽 인물로(또는 반대로) 옮겨요. 관객의 시선을 원하는 곳으로 바꿔요.','앞의 단서에서 인물로, 두 인물 중 말하는 사람으로 시선 옮기기.','조리개를 열어 심도를 얕게 만들어요.|두 초점 위치를 포커스 링에 미리 표시해요.|대사나 동작 타이밍에 맞춰 초점을 넘겨요.',''],
+['handheld','연출','핸드헬드','Handheld','HH','카메라를 손에 들거나 어깨에 메고 찍어 자연스러운 흔들림이 생겨요. 현장에 함께 있는 듯한 생생함을 줘요.','다큐멘터리, 긴박한 액션, 불안한 감정.','카메라를 몸 가까이 붙이고 팔꿈치를 몸에 기대요.|광각 렌즈를 쓰면 흔들림이 덜 거슬려요.','흔들림의 양으로 감정을 조절해요. 차분한 장면은 살짝, 긴박한 장면은 크게.'],
+['reveal','연출','리빌 샷','Reveal Shot','REVEAL','앞을 가린 벽이나 기둥 뒤에서 카메라가 옆으로 빠지며 숨어 있던 인물이나 공간을 드러내요.','인물의 첫 등장, 반전, 장소 공개.','화면을 가릴 전경(벽·기둥·사람)을 카메라 가까이 둬요.|옆으로 이동하거나 팬하면서 전경을 벗어나 피사체를 보여 줘요.',''],
+['longtake','연출','롱테이크 (원테이크)','Long Take (Oner)','ONER','컷 없이 하나의 긴 샷으로 장면을 이어 가요. 관객이 그 공간에 실시간으로 함께 있는 듯한 몰입을 줘요.','긴장이 이어지는 액션, 공간을 소개하는 오프닝, 감정이 쌓이는 장면.','동선과 카메라 경로를 처음부터 끝까지 리허설해요.|스테디캠이나 짐벌로 공간을 따라가요.|조명과 장비가 화면에 걸리지 않게 숨겨요.','한 번 틀리면 처음부터 다시 찍어야 하니 리허설이 전부예요.'],
+['slowmo','속도','슬로모션','Slow Motion','SLO-MO','초당 프레임을 많이 찍은 뒤 느리게 재생해 움직임을 늘려요. 짧은 순간을 길게 늘여 감정이나 동작을 강조해요.','감정의 절정, 물이나 머리카락 같은 디테일, 스포츠 동작.','60·120fps 이상으로 촬영해요.|편집에서 24fps 타임라인에 맞춰 느리게 재생해요.|셔터 속도가 빨라지니 조명을 더 밝혀요.','120fps로 찍어 24fps로 재생하면 5배 느려져요.'],
+['timelapse','속도','타임랩스','Time-lapse','T/L','몇 초에 한 장씩 오래 찍어 빠르게 재생해요. 몇 시간이 몇 초로 줄어 구름, 사람, 빛의 흐름이 보여요.','시간 경과, 도시의 하루, 해가 지는 장면.','카메라를 삼각대에 단단히 고정해요.|2~10초 간격으로 수백 장을 찍어요.|노출을 수동으로 고정해 깜빡임을 막아요.',''],
+['ramp','속도','스피드 램프','Speed Ramp','RAMP','한 샷 안에서 속도를 바꿔요. 빠르게 가다가 결정적 순간에 느려지거나, 느리다가 확 빨라져요.','액션, 스포츠 하이라이트, 뮤직비디오, 화면 전환.','60fps 이상 고프레임으로 촬영해요.|편집에서 속도 곡선을 부드럽게 꺾어요.|느려지는 지점을 동작의 정점에 맞춰요.','']
+];
+const L=[
+['three','기본 배치','3점 조명','Three-Point Lighting','3PT','키 라이트, 필 라이트, 백 라이트 세 개로 인물을 비추는 가장 기본적인 배치예요. 얼굴이 입체적이고 배경에서 또렷하게 떨어져 보여요.','인터뷰, 유튜브, 제품 소개 등 거의 모든 인물 촬영의 출발점.','키 라이트를 인물 앞 30~45도, 눈보다 조금 높게 둬요.|반대편에 필 라이트를 두고 키보다 약하게 켜요.|인물 뒤 높은 곳에서 백 라이트로 머리와 어깨 윤곽을 비춰요.','','키 앞 45° · 위 30° / 필 반대편, 키의 1/4 / 백 뒤 위 45°'],
+['key','기본 배치','키 라이트','Key Light','KEY','장면에서 가장 밝은 주 조명이에요. 빛의 방향과 그림자 모양이 키 라이트로 정해져요.','모든 조명 설계는 키 라이트 위치를 정하는 것부터 시작해요.','인물 앞 30~60도, 눈보다 약간 높게 둬요.|빛이 오는 방향이 장면 속 창문이나 전등과 맞는지 확인해요.','','키 앞 45° · 위 30° 하나만'],
+['fill','기본 배치','필 라이트','Fill Light','FILL','키 라이트가 만든 그림자를 부드럽게 채워요. 필의 세기로 화면의 대비, 즉 조명비가 정해져요.','그림자가 너무 진해 표정이 안 보일 때.','키 라이트 반대편에 두고 키보다 약하게 켜요.|조명 대신 반사판을 대도 돼요.','','키 앞 45° / 필 반대편 45°, 키의 1/2~1/8'],
+['back','기본 배치','백 라이트 (림 라이트)','Back Light (Rim)','RIM','인물 뒤에서 비춰 머리카락과 어깨에 밝은 윤곽선을 만들어요. 인물이 배경에서 떨어져 입체적으로 보여요.','어두운 배경, 머리카락 색이 배경과 비슷할 때.','인물 뒤 위쪽에서 카메라를 향하도록 둬요.|빛이 렌즈에 직접 들어와 플레어가 생기면 플래그로 가려요.','','키 앞 45° / 백 뒤 위 45°, 키보다 밝게'],
+['bgl','기본 배치','배경 조명','Background Light','BG','인물 뒤 벽이나 배경에만 따로 빛을 줘요. 배경에 밝은 점을 만들어 깊이와 분위기를 더해요.','인터뷰 배경이 밋밋할 때, 인물과 배경을 분리하고 싶을 때.','인물에게 빛이 닿지 않게 배경 쪽만 향해 둬요.|벽에 동그란 빛 웅덩이를 만들거나 색 젤을 끼워요.','','키 앞 45° / 배경 조명 인물 뒤에서 벽 쪽으로'],
+['kicker','기본 배치','키커','Kicker','KICK','인물 옆 뒤쪽에서 낮게 비춰 얼굴 옆선과 턱선에 얇은 빛 줄을 만들어요. 백 라이트보다 옆에서 들어와 윤곽이 더 날카로워요.','어두운 장면에서 얼굴 윤곽을 살릴 때, 액션과 스릴러.','키 라이트 반대편 뒤쪽에 비스듬히 둬요.|얼굴 높이 정도로 낮게 둬요.|빛이 얼굴 앞쪽까지 넘어오지 않게 각도를 조절해요.','','키 앞 45° / 키커 반대편 뒤 135°'],
+['catch','기본 배치','캐치라이트','Catchlight','CATCH','눈동자에 맺히는 작은 빛 반사예요. 눈에 생기가 돌고 인물이 살아 있어 보여요.','인물 클로즈업, 인터뷰, 뷰티 촬영.','카메라 근처, 눈높이보다 조금 위에 조명을 둬요.|조명 모양이 그대로 비치니 둥근 링이나 네모난 소프트박스를 골라요.|어두운 장면에서는 작은 아이라이트를 따로 써요.','눈에 빛이 하나도 없으면 인물이 지쳐 보이거나 무섭게 보여요.','키 앞 30° / 아이라이트 카메라 바로 위'],
+['bounce','기본 배치','바운스','Bounce','BNC','조명을 인물에게 직접 비추지 않고 반사판이나 흰 벽에 튕겨 보내요. 빛이 넓게 퍼져 부드럽게 채워져요.','필 라이트가 필요할 때, 조명기가 부족한 현장, 자연스러운 실내.','흰 반사판을 키 라이트 반대편에 세워요.|반사판 거리로 밝기를 조절해요.|은색은 밝고 강하게, 금색은 따뜻하게 채워요.','','키 앞 45° / 반사판 반대편 45°'],
+['negfill','기본 배치','네거티브 필','Negative Fill','NEG','검은 천이나 판을 세워 빛을 빼요. 주변에서 튕겨 오는 빛을 막아 그림자 쪽을 더 어둡고 깊게 만들어요.','흰 벽이 많은 방에서 대비를 살릴 때, 극적인 인물.','키 라이트 반대편, 인물 가까이에 검은 판을 세워요.|가까이 둘수록 그림자가 더 어두워져요.','바운스와 정반대예요. 빛을 더하는 대신 빼서 대비를 만들어요.','키 앞 45° / 검은 판 반대편 가까이'],
+['cross','기본 배치','크로스 라이트','Cross Lighting','CROSS','조명 두 개를 인물 양옆 뒤쪽에서 서로 마주 보게 비춰요. 마주 앉은 두 사람에게 각각 키와 윤곽을 동시에 줘요.','마주 앉은 대화, 식탁 장면, 인터뷰 두 명.','두 인물 뒤쪽 대각선에 조명을 하나씩 둬요.|각 조명이 앞 사람에게는 키, 뒷사람에게는 윤곽이 되게 맞춰요.','','조명 A 뒤 135° · 조명 B 반대편 뒤 135°'],
+['rembrandt','인물 패턴','렘브란트 조명','Rembrandt Lighting','REM','키 라이트를 옆 위에서 비춰 어두운 쪽 뺨에 작은 역삼각형 빛이 생겨요. 화가 렘브란트의 초상화에서 이름을 땄어요.','진지하고 극적인 인물, 영화 같은 인터뷰.','키 라이트를 앞 45도, 눈보다 30~45도 높이 둬요.|코 그림자가 뺨 그림자와 이어지며 눈 아래 삼각형이 남게 조절해요.|필은 약하게 둬요.','','키 앞 45° · 위 45° / 필 아주 약하게'],
+['loop','인물 패턴','루프 조명','Loop Lighting','LOOP','코 그림자가 입꼬리 쪽으로 작은 고리 모양으로 떨어져요. 자연스럽고 무난해서 가장 많이 써요.','프로필 사진, 인터뷰, 대부분의 인물.','키 라이트를 앞 30~45도, 눈보다 조금 높게 둬요.|코 그림자가 뺨 그림자와 붙지 않게 해요.','','키 앞 30° · 위 30° / 필 약하게'],
+['butterfly','인물 패턴','버터플라이 조명 (파라마운트)','Butterfly Lighting','BFLY','키 라이트를 얼굴 정면 위에 둬서 코 밑에 나비 모양 그림자가 생겨요. 광대와 턱선이 살아나 화사해 보여요.','뷰티, 패션, 클래식 할리우드 인물 사진.','키 라이트를 카메라 바로 위에서 아래로 비추게 둬요.|턱 아래 그림자가 진하면 반사판을 받쳐요.','','키 정면 · 위 45~60°'],
+['split','인물 패턴','스플릿 조명','Split Lighting','SPLIT','키 라이트를 인물 바로 옆 90도에서 비춰 얼굴이 정확히 반은 밝고 반은 어두워요.','이중성, 갈등, 미스터리한 인물.','키 라이트를 인물 옆 90도, 눈높이에 둬요.|필 없이 찍거나 아주 약하게 줘요.','','키 옆 90° · 눈높이'],
+['broad','인물 패턴','브로드 조명','Broad Lighting','BROAD','얼굴을 살짝 돌렸을 때 카메라 쪽으로 보이는 넓은 면에 빛을 줘요. 얼굴이 넓고 밝게 보여요.','마른 얼굴을 풍성하게, 밝고 친근한 분위기.','인물이 고개를 한쪽으로 살짝 돌리게 해요.|카메라에 가까운 쪽 뺨에 키 라이트를 비춰요.','','고개를 돌린 반대편(카메라 쪽)에서 키'],
+['short','인물 패턴','숏 조명','Short Lighting','SHORT','얼굴을 살짝 돌렸을 때 카메라에서 먼 좁은 면에 빛을 줘요. 카메라 쪽 뺨이 그늘에 들어가 얼굴이 갸름하고 입체적으로 보여요.','인물 사진, 드라마틱한 인터뷰.','인물이 고개를 한쪽으로 살짝 돌리게 해요.|카메라에서 먼 쪽 뺨에 키 라이트를 비춰요.','','고개를 돌린 쪽(카메라 반대편)에서 키'],
+['clamshell','인물 패턴','클램쉘 조명','Clamshell Lighting','CLAM','위에서 비추는 키 라이트와 아래에서 받쳐 주는 반사판이 조개처럼 얼굴을 감싸요. 그림자가 거의 없이 매끈해요.','뷰티 광고, 화장품, 깨끗한 얼굴 클로즈업.','키 라이트를 정면 위 45도에 둬요.|턱 아래에 흰 반사판이나 약한 조명을 위로 향하게 둬요.','','키 정면 위 45° / 반사판 정면 아래'],
+['highkey','분위기','하이 키','High Key','HIGH','밝은 조명을 여러 개 써서 그림자가 거의 없고 화면 전체가 환해요. 가볍고 깨끗한 느낌이에요.','광고, 시트콤, 뷰티, 밝은 브이로그.','크고 부드러운 키와 필을 비슷한 세기로 켜요(조명비 1:1~2:1).|배경에도 조명을 비춰 하얗게 날려요.','','키·필 비슷하게 / 배경 밝게'],
+['lowkey','분위기','로우 키','Low Key','LOW','조명 하나로 일부만 밝히고 나머지는 어둠에 남겨요. 대비가 강해 긴장감과 비밀스러운 분위기가 나요.','스릴러, 누아르, 감정이 무거운 장면.','키 라이트 하나만 옆에서 비춰요.|필은 끄고 검은 천으로 네거티브 필을 줘요.|배경에 빛이 번지지 않게 플래그로 막아요.','','키 옆 70° 하나만 / 필 없음'],
+['silhouette','분위기','실루엣','Silhouette','SIL','배경만 밝히고 인물에는 빛을 주지 않아 윤곽만 검게 남아요. 얼굴을 감추며 형태와 몸짓을 강조해요.','익명 인터뷰, 노을 앞 인물, 신비로운 등장.','배경(벽·하늘·창)을 밝게 비춰요.|노출을 배경 밝기에 맞추면 인물이 검게 떨어져요.|옆모습이 드러나게 세워요.','','배경 조명만'],
+['under','분위기','언더 라이트','Under Lighting','UNDER','얼굴 아래에서 위로 비춰요. 평소와 반대 방향의 그림자가 생겨 낯설고 무서워 보여요.','공포, 손전등 괴담, 모닥불이나 모니터 불빛.','조명을 턱 아래에서 위로 향하게 둬요.|빛의 근거(손전등·휴대폰)를 화면에 함께 보여 주면 자연스러워요.','','키 정면 아래 60°'],
+['top','분위기','탑 라이트','Top Light','TOP','머리 바로 위에서 내려 비춰요. 눈이 그늘에 묻혀 표정이 숨겨지고 고독하거나 위압적인 느낌이 나요.','심문실, 어두운 서재, 무대 스포트라이트.','조명을 인물 바로 위에 매달아 아래로 비춰요.|눈을 살리고 싶으면 아래에서 아주 약한 필을 줘요.','','키 머리 바로 위'],
+['noir','분위기','블라인드 그림자 (누아르)','Venetian Blind Shadow','NOIR','블라인드를 통과한 단단한 빛이 얼굴과 벽에 줄무늬 그림자를 만들어요. 1940년대 필름 누아르를 대표하는 조명이에요.','탐정물, 범죄 드라마, 흑백 화면.','단단한 키 라이트 앞에 블라인드나 고보를 둬요.|조명을 멀리 둘수록 줄무늬 경계가 선명해져요.|필은 거의 쓰지 않아요.','','하드 키 옆 50° 앞에 블라인드'],
+['volume','분위기','빛줄기 (볼류메트릭)','Volumetric Light','HAZE','연기나 먼지 속으로 빛이 지나가면서 빛의 줄기가 눈에 보여요. 공간에 깊이와 신비로운 분위기가 생겨요.','성당이나 창고 같은 넓은 공간, 꿈, 인물의 등장.','헤이저나 포그 머신으로 공기 중에 연기를 깔아요.|강한 하드 라이트를 창문이나 틈으로 통과시켜요.|빛을 인물 뒤쪽에 두면 줄기가 더 잘 보여요.','','하드 라이트 뒤 위 · 연기'],
+['flicker','분위기','플리커','Flicker','FLICK','빛의 밝기나 색이 깜빡이며 흔들려요. TV 화면, 촛불, 모닥불, 번개처럼 살아 움직이는 광원을 흉내 내요.','밤에 TV를 보는 장면, 촛불 저녁, 폭풍, 공포.','조명 밝기를 불규칙하게 조절하거나 플리커 기능을 켜요.|TV는 파란빛, 불은 주황빛으로 색을 맞춰요.|광원의 실제 위치 쪽에서 비춰요.','일정한 박자로 깜빡이면 가짜 같아요. 불규칙해야 자연스러워요.','TV 쪽 앞 · 깜빡임'],
+['hard','빛의 질·색','하드 라이트','Hard Light','HARD','작은 광원이나 맨 조명, 한낮 햇빛처럼 그림자 경계가 칼처럼 선명한 빛이에요. 질감과 형태가 강하게 드러나요.','강렬한 패션, 한낮 야외, 거친 캐릭터.','디퓨저 없이 조명을 그대로 비추거나 프레넬 조명을 써요.|조명을 멀리 둘수록 그림자가 단단해져요.','','작은 광원 · 멀리'],
+['soft','빛의 질·색','소프트 라이트','Soft Light','SOFT','소프트박스나 흐린 하늘처럼 큰 광원에서 나온 빛이에요. 그림자 경계가 부드럽게 번져 피부가 매끈해 보여요.','인터뷰, 뷰티, 따뜻한 일상 장면.','소프트박스나 디퓨전 천으로 빛을 크게 퍼뜨려요.|광원을 인물에게 가까이 둘수록 더 부드러워요.','','큰 광원 · 가까이'],
+['window','빛의 질·색','창가 자연광','Window Light','WIN','창문으로 들어오는 옆빛을 키 라이트로 써요. 부드러운 그림자와 창틀 무늬가 벽에 떨어져 자연스러워요.','감성 브이로그, 카페, 아침 장면.','인물을 창문 옆 45~90도에 세워요.|반대편에 흰 반사판을 두어 그림자를 살짝 채워요.|햇빛이 강하면 얇은 커튼으로 퍼뜨려요.','','창 옆 80° / 반대편 반사판'],
+['practical','빛의 질·색','프랙티컬 조명','Practical Light','PRAC','스탠드, 전구, 모니터처럼 화면 안에 보이는 실제 조명이에요. 장면 속 빛의 근거가 돼서 조명이 자연스러워져요.','밤 실내, 카페, 따뜻한 인터뷰 배경.','화면에 보이는 스탠드에 밝기 조절 전구를 끼워요.|그 방향에서 오는 키 라이트를 더해 얼굴을 밝혀요.','이렇게 장면 속 근거에 맞춘 조명을 모티베이티드 라이트라고 해요.','화면 속 스탠드 + 같은 방향 키'],
+['motivated','빛의 질·색','모티베이티드 라이트','Motivated Light','MOTIV','화면 속 창문, 스탠드, TV 같은 광원에서 빛이 오는 것처럼 조명을 맞춰요. 관객은 빛이 어디서 오는지 자연스럽게 믿게 돼요.','사실적인 드라마, 실내 장면 대부분.','화면 속 광원의 위치와 색을 먼저 정해요.|같은 방향, 같은 색으로 실제 조명을 화면 밖에 숨겨 둬요.|광원보다 얼굴이 너무 밝지 않게 맞춰요.','프랙티컬은 화면에 보이는 조명 자체, 모티베이티드는 그 조명인 척하는 화면 밖 조명이에요.','창 쪽 옆 60° · 화면 밖에 숨김'],
+['teal','빛의 질·색','틸 앤 오렌지','Teal and Orange','T&O','피부는 따뜻한 주황빛, 그림자와 배경은 청록빛으로 색온도를 대비시켜요. 할리우드 블록버스터에서 흔히 보는 색이에요.','영화 같은 분위기, 밤 도시, 액션.','키 라이트는 3200K(또는 CTO 젤)로 따뜻하게 해요.|백 라이트와 배경은 청록색 젤로 차갑게 해요.|후반 색보정에서 대비를 더 밀어요.','','키 3200K / 림·배경 청록'],
+['goldhr','빛의 질·색','골든 아워','Golden Hour','GOLD','해 뜬 직후나 해 지기 직전, 낮게 깔린 햇빛이 따뜻한 주황색으로 길게 들어와요. 그림자가 길고 피부가 빛나 보여요.','로맨스, 추억 장면, 여행 영상.','일몰 30분~1시간 전에 촬영을 시작해요.|해를 인물 옆이나 뒤에 두고 머리카락에 빛이 걸리게 해요.|실내에서는 낮은 위치의 주황 조명으로 흉내 내요.','','해 옆 75° · 아주 낮게'],
+['bluehr','빛의 질·색','블루 아워','Blue Hour','BLUE','해가 진 직후나 뜨기 직전, 하늘 전체가 짙은 파란빛으로 물들어요. 그림자가 거의 없고 차분하고 쓸쓸한 분위기가 나요.','도시 야경의 시작, 이별, 새벽 장면.','일몰 뒤 20~40분 사이에 찍어요.|가로등이나 창문 불빛을 함께 넣어 따뜻한 색과 대비시켜요.|금방 어두워지니 미리 준비해 두고 빠르게 찍어요.','','해 진 뒤 · 하늘 전체'],
+['contre','빛의 질·색','역광','Backlight (Contre-jour)','CONTRE','해나 조명을 인물 뒤에 두고 카메라 쪽을 향해 찍어요. 머리카락이 빛나고 렌즈에 플레어가 생겨 따뜻하고 몽환적인 느낌이 나요.','청춘물, 추억 장면, 자연광 인물 사진.','해를 인물 머리 뒤에 숨기거나 살짝 걸쳐요.|얼굴이 어두워지면 반사판으로 앞을 채워요.|노출은 얼굴에 맞추고 배경은 밝게 날아가도 괜찮아요.','얼굴까지 까맣게 두면 실루엣, 얼굴을 채우면 역광 인물이에요.','해 뒤 160° / 반사판 앞'],
+['gel','빛의 질·색','컬러 젤 (네온)','Colored Gels','GEL','조명 앞에 색 필름을 끼우거나 RGB 조명으로 강한 색을 칠해요. 반대 색 두 가지를 섞으면 네온사인 같은 분위기가 나요.','뮤직비디오, 클럽, 사이버펑크, 게임 방송.','키와 림에 서로 반대 색(마젠타·시안 등)을 줘요.|색이 진할수록 노출이 떨어지니 조명 세기를 올려요.','','키 마젠타 / 림 시안 / 배경 보라'],
+['moon','빛의 질·색','문라이트 (야간 조명)','Moonlight','MOON','차갑고 푸른 빛을 약하게 비춰 밤처럼 보이게 해요. 실제 밤은 너무 어두워서 조명으로 달빛을 만들어요.','밤 실내외 장면, 꿈, 쓸쓸한 분위기.','높은 위치의 조명에 파란 젤(CTB)을 끼워요.|노출을 한두 스톱 어둡게 잡아요.|화이트 밸런스를 3200K로 두면 데이라이트 조명이 푸르게 보여요.','','키 옆 위 · 파란 젤 · 약하게']
+];
+const E=[...C.map(r=>mk('c',r)),...M.map(r=>mk('m',r)),...L.map(r=>mk('l',r))];
+function mk(kind,[id,cat,ko,en,ab,desc,use,how,tip,set]){return{kind,id,cat,ko,en,ab:ab||'',desc,use,how:how.split('|'),tip,set:set||''}}
+
+const G=[
+['프레이밍','Framing','화면 안에 무엇을 어떤 크기와 위치로 담을지 정하는 일이에요.'],
+['헤드룸','Headroom','인물 머리 위와 화면 위쪽 끝 사이의 여백이에요.'],
+['리드룸','Lead Room','인물이 바라보거나 움직이는 방향 앞쪽에 남기는 여백이에요. 룩 룸이라고도 해요.'],
+['이매지너리 라인','Imaginary Line','마주 보는 두 인물을 잇는 가상의 선이에요. 카메라는 이 선의 한쪽에서만 찍어요. 180도 선, 액션 라인이라고도 해요.'],
+['30도 법칙','30-Degree Rule','같은 인물을 이어 붙일 때 카메라 각도를 30도 이상 바꿔야 화면이 튀지 않아요.'],
+['시선 일치','Eyeline Match','인물이 바라보는 방향과 다음 컷에 보이는 대상의 위치가 맞아야 자연스럽게 이어져요.'],
+['마스터 샷','Master Shot','장면 전체를 처음부터 끝까지 넓게 한 번에 찍은 샷이에요. 편집의 기준이 돼요.'],
+['커버리지','Coverage','같은 장면을 여러 크기와 각도로 나눠 찍어 두는 일이에요. 편집할 때 고를 수 있는 재료가 돼요.'],
+['컷어웨이','Cutaway','본 장면에서 잠깐 벗어나 창밖, 손, 소품 같은 다른 대상을 보여 주는 샷이에요.'],
+['점프 컷','Jump Cut','같은 크기와 각도의 샷을 중간을 잘라 이어 붙여 화면이 툭 튀는 편집이에요.'],
+['매치 컷','Match Cut','모양이나 움직임이 비슷한 두 샷을 이어 붙여 자연스럽게 장면을 넘기는 편집이에요.'],
+['블로킹','Blocking','배우가 어디에 서고 언제 어떻게 움직일지 카메라와 함께 미리 정하는 일이에요.'],
+['미장센','Mise-en-scène','화면 안에 놓인 배우·소품·조명·색·구도를 연출하는 일을 통틀어 말해요.'],
+['콘티','Storyboard','촬영할 샷을 순서대로 그림과 설명으로 정리한 계획표예요. 샷 크기는 MS, CU처럼 줄여 적어요.'],
+['롱 테이크','Long Take','컷 없이 길게 이어 찍은 샷이에요. 원 테이크라고도 해요.'],
+['초점 거리','Focal Length','렌즈의 mm 숫자예요. 작을수록 넓게(광각), 클수록 좁고 크게(망원) 찍혀요.'],
+['화각','Angle of View','렌즈가 담는 범위의 각도예요. 초점 거리가 짧을수록 넓어요.'],
+['조리개','Aperture','렌즈 안에서 빛이 들어오는 구멍이에요. f값이 작을수록 크게 열려 밝고 심도가 얕아요.'],
+['심도','Depth of Field','초점이 맞아 보이는 앞뒤 범위예요. 조리개를 열수록, 망원일수록, 가까울수록 얕아져요.'],
+['보케','Bokeh','초점이 나간 배경의 빛 점이 동그랗게 번진 모양이에요.'],
+['망원 압축','Lens Compression','망원 렌즈로 멀리서 찍으면 배경이 크게 당겨져 인물과 붙어 보이는 현상이에요.'],
+['패럴랙스','Parallax','카메라가 움직일 때 가까운 물체가 먼 물체보다 빨리 지나가 보이는 시차예요.'],
+['셔터 앵글','Shutter Angle','셔터 속도를 프레임 레이트 기준 각도로 나타낸 말이에요. 180도가 가장 자연스러운 모션 블러를 만들어요.'],
+['프레임 레이트','Frame Rate','1초에 찍는 장면 수(fps)예요. 24fps는 영화 같고 60fps 이상은 부드럽거나 슬로 모션에 써요.'],
+['ISO','ISO','센서의 빛 감도예요. 높이면 밝아지지만 노이즈가 늘어요.'],
+['노출','Exposure','화면의 밝기예요. 조리개, 셔터 속도, ISO 세 가지로 정해져요.'],
+['다이내믹 레인지','Dynamic Range','한 화면에서 가장 어두운 곳부터 가장 밝은 곳까지 표현할 수 있는 범위예요.'],
+['ND 필터','ND Filter','렌즈 앞에 끼우는 회색 필터예요. 색은 그대로 두고 빛의 양만 줄여요.'],
+['모션 블러','Motion Blur','움직이는 피사체가 한 프레임 안에서 길게 흐려지는 현상이에요.'],
+['롤링 셔터','Rolling Shutter','센서가 위에서 아래로 차례로 읽혀서 빠르게 움직이면 화면이 젤리처럼 휘는 현상이에요.'],
+['색온도','Color Temperature','빛의 색을 켈빈(K)으로 나타내요. 숫자가 낮으면 주황빛, 높으면 푸른빛이에요.'],
+['화이트 밸런스','White Balance','흰색이 흰색으로 보이도록 카메라가 빛의 색을 맞추는 설정이에요.'],
+['조명비','Lighting Ratio','키 라이트로 밝은 쪽과 필 라이트만 닿는 어두운 쪽의 밝기 비율이에요. 2:1은 부드럽고 8:1은 극적이에요.'],
+['스톱','Stop','빛의 양을 두 배 또는 절반으로 바꾸는 단위예요.'],
+['디퓨전','Diffusion','조명 앞에 반투명 천이나 판을 대서 빛을 퍼뜨려 부드럽게 만드는 일이에요.'],
+['소프트박스','Softbox','조명을 감싸는 천 상자예요. 앞면의 확산 천이 빛을 크고 부드럽게 만들어요.'],
+['반사판','Reflector','빛을 반사해 그림자를 채우는 판이에요. 흰색, 은색, 금색이 있어요.'],
+['프레넬','Fresnel','앞에 홈이 파인 렌즈가 달린 조명이에요. 빛을 좁게 모으거나 넓게 퍼뜨릴 수 있어요.'],
+['플래그','Flag','검은 천을 댄 판으로 빛이 원하지 않는 곳에 닿지 않게 막아요.'],
+['네거티브 필','Negative Fill','검은 천이나 판으로 주변 반사광을 흡수해 그림자를 더 진하게 만드는 방법이에요.'],
+['젤','Gel','조명 앞에 끼우는 색 필름이에요. CTO는 따뜻하게, CTB는 차갑게 색온도를 바꿔요.'],
+['고보','Gobo','조명 앞에 두어 창문·나뭇잎 같은 무늬 그림자를 만드는 판이에요.'],
+['캐치라이트','Catchlight','눈동자에 비친 조명의 작은 반사광이에요. 눈이 살아 있어 보여요.'],
+['스필','Spill','조명이 원래 비추려던 곳 밖으로 새어 나간 빛이에요.'],
+['모티베이티드 라이트','Motivated Light','창문, 전등처럼 장면 안에 빛의 근거가 있는 것처럼 설계한 조명이에요.'],
+['앰비언트 라이트','Ambient Light','따로 설치하지 않은, 공간에 원래 있는 주변광이에요.'],
+['키커','Kicker','인물 뒤 옆쪽에서 뺨이나 턱선을 살짝 밝히는 보조 조명이에요.'],
+['짐벌','Gimbal','모터로 흔들림을 잡아 주는 카메라 손잡이예요. 걸으면서도 부드럽게 찍을 수 있어요.'],
+['슬라이더','Slider','짧은 레일 위에서 카메라를 좌우·앞뒤로 미끄러뜨리는 장비예요.'],
+['리그','Rig','카메라에 모니터, 손잡이, 마이크 등을 달기 위한 프레임이에요.']
+];
+
+/* 숫자 탭: [제목, 설명, 종류, 항목들] */
+const kel=K=>{const t=K/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255}return`rgb(${[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v)))).join(',')})`};
+const REF=[
+['렌즈 초점 거리와 화각','풀프레임(36 × 24mm) 기준 가로 화각이에요. APS-C 카메라는 표시된 mm에 약 1.5배(캐논은 1.6배)를 곱하면 같은 화각이 돼요.','lens',[[14,'초광각','좁은 실내, 웅장한 풍경'],[24,'광각','공간 소개, 브이로그'],[35,'준광각','환경이 함께 보이는 인물'],[50,'표준','사람 눈과 비슷한 원근'],[85,'인물','클로즈업, 배경 흐림'],[135,'망원','멀리서 인물, 배경 압축'],[200,'초망원','스포츠·야생, 강한 압축']]],
+['색온도','숫자가 낮을수록 주황빛, 높을수록 푸른빛이에요. 카메라 화이트 밸런스를 조명 색온도에 맞추면 흰색이 흰색으로 나와요.','kel',[[1900,'촛불',''],[2700,'가정용 전구','전구색 LED'],[3200,'텅스텐 조명','영상용 텅스텐'],[4000,'주백색','형광등·주백색 LED'],[5600,'한낮 햇빛','데이라이트 영상 조명'],[6500,'흐린 날','주광색 LED'],[7500,'그늘','맑은 날 그늘'],[10000,'푸른 하늘','맑은 날 하늘빛']]],
+['프레임 레이트와 셔터 속도','셔터 속도를 프레임 레이트의 두 배 분의 1로 맞추는 180도 법칙이에요. 움직임이 가장 자연스럽게 흐려져요.','fps',[['24fps','1/50','영화 (정확히는 1/48)'],['25fps','1/50','유럽식 방송'],['30fps','1/60','국내 방송·유튜브'],['60fps','1/120','부드러운 움직임 (1/125)'],['120fps','1/250','슬로 모션 (1/240)']]],
+['조리개 f값','한 단계 조일 때마다 들어오는 빛이 절반으로 줄어요. f값이 작을수록 배경이 흐려져요.','fno',[[1.4,'아주 얕은 심도','어두운 곳, 보케'],[2,'얕은 심도','인물 클로즈업'],[2.8,'얕은 편','인터뷰, 브이로그'],[4,'중간','두 사람 장면'],[5.6,'적당히 깊음','여럿이 나오는 장면'],[8,'깊은 심도','풍경, 딥 포커스'],[11,'아주 깊음','풍경, 밝은 낮'],[16,'가장 깊음','한낮 야외, 빛 갈라짐']]],
+['화면비','가로 : 세로 비율이에요. 넓을수록 영화 같은 느낌이 나요.','ar',[['4:3',4,3,'1.33 · 옛날 TV, 레트로'],['16:9',16,9,'1.78 · 유튜브, 방송 기본'],['1.85:1',1.85,1,'비스타 · 영화'],['2.39:1',2.39,1,'시네마스코프 · 와이드 영화'],['9:16',9,16,'세로 · 쇼츠, 릴스'],['1:1',1,1,'정사각형 · 피드']]],
+['조명비','키 라이트로 밝은 쪽과 필 라이트만 닿는 어두운 쪽의 밝기 차이예요. 비율이 클수록 극적이에요.','ratio',[['1:1','0스톱','평평함 · 하이 키'],['2:1','1스톱','부드러운 인물 · 인터뷰'],['4:1','2스톱','드라마 · 영화'],['8:1','3스톱','로우 키 · 누아르']]],
+['ND 필터','빛을 줄여 주는 회색 필터예요. 밝은 낮에도 조리개를 열고 180도 셔터를 지킬 수 있어요.','nd',[['ND2',1,'흐린 날 살짝'],['ND4',2,'실내 창가'],['ND8',3,'흐린 날 야외'],['ND16',4,'맑은 날 그늘'],['ND64',6,'맑은 날 f/2.8 영상'],['ND1000',10,'낮에 장노출']]]
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm={c:'구도',m:'무빙',l:'조명'};
+let view='c',cat='전체',q='',page=0;const mq=matchMedia('(max-width:600px)');let PER=mq.matches?8:9;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hv=location.hash.slice(1),HM={composition:'c',movement:'m',lighting:'l',numbers:'ref',terms:'terms'};if(HM[hv])view=HM[hv];
+
+function tc(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return`00:0${h%6}:${String(h%60).padStart(2,'0')}:${String(h%30).padStart(2,'0')}`}
+const lens={c:'35mm · F2.8',m:'35mm · F4',l:'85mm · F2.8'};
+function mon(e,gd){const has=HAS.has(e.id),src=`img/${e.id}.${e.kind==='m'?'mp4':'jpg'}`;
+ const media=has?(e.kind==='m'?`<video src="${src}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`:`<img src="${src}" alt="" loading="lazy">`):`<div class="ph"><b>${esc(e.ab||'·')}</b><span>이미지 준비 중</span></div>`;
+ const g=gd&&has&&GUIDE[e.id]?`<svg class="gd" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">${GUIDE[e.id]}</svg>`:'';return`<div class="scr">${media}${g}</div>`}
+
+$('#nums').innerHTML=[['c','구도'],['m','무빙'],['l','조명']].map(([k,n])=>`<div><b>${E.filter(e=>e.kind===k).length}</b><span>${n}</span></div>`).join('')+`<div><b>${G.length}</b><span>용어</span></div>`;
+const cnt=k=>k==='ref'?REF.reduce((n,s)=>n+s[3].length,0):k==='terms'?G.length:E.filter(e=>e.kind===k).length;
+$('#tabs').innerHTML=KINDS.map(([k,n])=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===view}">${n}<small>${cnt(k)}</small></button>`).join('');
+
+const grid=$('#grid');
+grid.innerHTML=E.map((e,i)=>`<button class="card" data-i="${i}">${mon(e)}<span class="cat">${esc(e.cat)}</span><b>${esc(e.ko)}</b><span class="en">${esc(e.en)}</span></button>`).join('');
+
+function setView(k,first){view=k;cat='전체';page=0;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k));
+ const isE=!!CATS[k];$('#mainv').hidden=!isE;$('#refv').hidden=k!=='ref';$('#termv').hidden=k!=='terms';$('#cats').hidden=!isE;
+ $('#q').placeholder=k==='ref'?'숫자 찾기 (예: 5600, 1/60)':k==='terms'?'용어 찾기 (예: 보케)':'용어로 찾기 (예: 클로즈업)';
+ if(isE){$('#cats').innerHTML=['전체',...CATS[k]].map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');filter();hi=0;hero(0)}
+ else if(k==='ref')renderRef();else renderTerms();
+ if(!first)try{history.replaceState(null,'','#'+Object.keys(HM).find(h=>HM[h]===k))}catch(e){}}
+$('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(b)setView(b.dataset.k)});
+$('#cats').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
+$('#q').addEventListener('input',ev=>{q=ev.target.value.trim().toLowerCase();view==='ref'?renderRef():view==='terms'?renderTerms():filter()});
+
+function filter(keep){if(!keep)page=0;const m=[];for(const cd of grid.children){const e=E[+cd.dataset.i],hay=(e.ko+e.en+e.ab+e.cat+e.desc+e.use).toLowerCase();if(e.kind===view&&(cat==='전체'||e.cat===cat)&&(!q||hay.includes(q)))m.push(cd)}
+ const pages=Math.max(1,Math.ceil(m.length/PER));if(page>=pages)page=pages-1;const vis=new Set(m.slice(page*PER,page*PER+PER));for(const cd of grid.children)cd.hidden=!vis.has(cd);$('#empty').hidden=m.length>0;
+ const pg=$('#pager');if(pages<2){pg.innerHTML='';$('#pinfo').textContent=m.length?`${m.length}개`:''}else{let h=`<button data-p="${page-1}" ${page?'':'disabled'} aria-label="이전 페이지">←</button>`;for(let i=0;i<pages;i++)h+=`<button data-p="${i}" ${i===page?'aria-current="page"':''}>${i+1}</button>`;h+=`<button data-p="${page+1}" ${page<pages-1?'':'disabled'} aria-label="다음 페이지">→</button>`;pg.innerHTML=h;$('#pinfo').textContent=`${m.length}개 중 ${page*PER+1}–${Math.min(m.length,page*PER+PER)}`}}
+$('#pager').addEventListener('click',ev=>{const b=ev.target.closest('[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;filter(true);$('.bar').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+mq.addEventListener('change',()=>{PER=mq.matches?8:9;if(CATS[view])filter()});
+
+grid.addEventListener('pointerover',ev=>{const v=ev.target.closest('.card')?.querySelector('video');if(v&&!reduce)v.play().catch(()=>{})});
+grid.addEventListener('pointerout',ev=>{const cd=ev.target.closest('.card');if(cd&&!cd.contains(ev.relatedTarget)){const v=cd.querySelector('video');if(v)v.pause()}});
+
+/* 헤더 모니터 */
+let hi=0;const hl=()=>{const k=CATS[view]?view:'c',w=E.filter(e=>HAS.has(e.id));const t=w.filter(e=>e.kind===k);return t.length?t:(w.length?w:E.filter(e=>e.kind===k))};
+function setBts(on){const e=E[cur],sg=$('#dbts');sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===on)));if(SETS.has(e.id)){const im=$('#dfig img');if(im)im.src=`img/${e.id}${on?'_set':''}.jpg`;return}const v=$('#dfig video');if(!v||!BTS.has(e.id))return;const src=`img/${e.id}${on?'_bts':''}.mp4`;if(!v.getAttribute('src').endsWith(src)){v.src=src;if(!reduce)v.play().catch(()=>{})}}
+$('#dbts').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setBts(+b.dataset.v)});
+let gdOn=true;$('#dgd').addEventListener('click',()=>{gdOn=!gdOn;const b=$('#dgd');b.setAttribute('aria-pressed',gdOn);b.querySelector('b').textContent=gdOn?'ON':'OFF';b.closest('.dfw').classList.toggle('nog',!gdOn)});
+let bag=[];function rnd(n){if(n<2)return 0;if(!bag.length||bag.some(i=>i>=n)){bag=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[bag.length-1]===hi)bag.unshift(bag.pop())}return bag.pop()}
+function hero(s){const Lh=hl();bag=s?bag:[];hi=rnd(Lh.length);const e=Lh[hi];const box=$('#hero'),tmp=document.createElement('div');tmp.innerHTML=mon(e);const nw=tmp.firstChild,im=nw.querySelector('img');if(im)im.loading='eager';const put=()=>{if(hl()[hi]!==e)return;box.replaceChildren(nw)};im&&im.decode?im.decode().then(put,put):put();$('#plate').setAttribute('aria-label',`${e.ko} 자세히 보기`);const v=$('#hero video');if(v&&!reduce)v.play().catch(()=>{})}
+$('#plate').addEventListener('click',()=>open(E.indexOf(hl()[hi])));
+
+/* 숫자 · 용어 */
+function pvRef(kind,r){if(kind==='lens'){const a=2*Math.atan(18/r[0]),x=Math.sin(a/2)*56,y=Math.cos(a/2)*56;return`<svg width="80" height="62" viewBox="0 0 80 62" aria-hidden="true"><path d="M40 60 L${40-x} ${60-y} A56 56 0 0 1 ${40+x} ${60-y} Z" fill="#ff8593" opacity=".6"/><circle cx="40" cy="60" r="3" fill="currentColor"/></svg>`}
+ if(kind==='kel')return`<span class="sw" style="background:${kel(r[0])}"></span>`;
+ if(kind==='fno'){const d=Math.round(44/r[0]*1.4)+6;return`<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" opacity=".25" stroke-width="2"/><circle cx="30" cy="30" r="${Math.min(26,d/2)}" fill="#ff8593"/></svg>`}
+ if(kind==='ar'){const s=56/Math.max(r[1],r[2]);return`<span style="display:block;width:${r[1]*s}px;height:${r[2]*s}px;background:var(--plate);border:1.5px solid var(--band);border-radius:3px"></span>`}
+ if(kind==='ratio'){const n=+r[0].split(':')[0],d=Math.round(235/Math.sqrt(n));return`<span class="sw" style="border-radius:50%;background:linear-gradient(90deg,#f2c3a0 50%,rgb(${d},${Math.round(d*.72)},${Math.round(d*.58)}) 50%)"></span>`}
+ if(kind==='nd'){const g=Math.round(235*Math.pow(.5,r[1]/2.2));return`<span class="sw" style="background:rgb(${g},${g},${g})"></span>`}
+ return'<span style="font-size:28px;font-weight:900;color:var(--band)">◷</span>'}
+function refCard(kind,r){let b,v,m;
+ if(kind==='lens'){b=r[0]+'mm';v=`화각 ${Math.round(2*Math.atan(18/r[0])*180/Math.PI)}°`;m=[r[1],r[2]]}
+ else if(kind==='kel'){b=r[0]+'K';v=r[1];m=[r[2]]}
+ else if(kind==='fno'){b='f/'+r[0];v=r[1];m=[r[2]]}
+ else if(kind==='fps'){b=r[0];v='셔터 '+r[1];m=[r[2]]}
+ else if(kind==='ar'){b=r[0];v=r[3].split(' · ')[0];m=[r[3].split(' · ')[1]]}
+ else if(kind==='ratio'){b=r[0];v=r[1]+' 차이';m=[r[2]]}
+ else{b=r[0];v=r[1]+'스톱 감소';m=[r[2]]}
+ const cp=kind==='fps'?`${b} · ${r[1]}`:b;
+ return{h:`<button class="sz" data-cp="${esc(cp)}"><span class="ok">복사됨</span><span class="pv">${pvRef(kind,r)}</span><b>${esc(b)}</b><span class="v">${esc(v)}</span>${m.filter(Boolean).map(x=>`<span class="m">${esc(x)}</span>`).join('')}</button>`,t:(b+v+m.join('')).toLowerCase()}}
+function renderRef(){let h='',n=0;for(const[t,d,kind,rows]of REF){const cs=rows.map(r=>refCard(kind,r)).filter(c=>!q||c.t.includes(q)||t.toLowerCase().includes(q));if(!cs.length)continue;n+=cs.length;h+=`<h3>${t}</h3><p class="sdesc">${d}</p><div class="sgrid">${cs.map(c=>c.h).join('')}</div>`;if(kind==='fps')h+='<p class="snote">💡 <b>국내 촬영 팁</b> · 우리나라는 전기가 60Hz라서 형광등·LED 아래에서 1/50로 찍으면 화면이 깜빡일 수 있어요(플리커). 실내에서는 30fps에 1/60, 60fps에 1/120을 많이 써요.</p>'}
+ $('#refs').innerHTML=h;$('#rempty').hidden=n>0}
+$('#refs').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const done=()=>{b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1200)};try{navigator.clipboard.writeText(b.dataset.cp).then(done,done)}catch(e){done()}});
+function renderTerms(){const Lt=G.filter(g=>!q||g.join(' ').toLowerCase().includes(q));$('#terms').innerHTML=Lt.map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><p>${c}</p></div>`).join('');$('#tempty').hidden=Lt.length>0}
+
+/* 상세 창 */
+const dlg=$('#dlg'),tp=$('#tpop'),sheet=$('.sheet');let cur=0,back=null;
+const NOL=new Set(['리그','젤','스톱']);
+const TK=G.map((g,i)=>[g[0],i]).filter(x=>!NOL.has(x[0])).sort((a,b)=>b[0].length-a[0].length);
+function link(t,seen){let o=esc(t);for(const[k,i]of TK){if(seen.has(i))continue;const p=o.indexOf(k);if(p<0)continue;o=o.slice(0,p)+'\u0001'+i+'\u0002'+o.slice(p+k.length);seen.add(i)}return o.replace(/\u0001(\d+)\u0002/g,(m,i)=>`<button class="term" data-t="${i}">${G[+i][0]}</button>`)}
+const list=()=>E.filter(e=>e.kind===E[cur].kind);
+function open(i){tp.hidden=true;cur=i;const e=E[i],seen=new Set();
+ $('#dfig').innerHTML=mon(e,1);const gb=$('#dgd');gb.hidden=!(HAS.has(e.id)&&GUIDE[e.id]);const sg=$('#dbts');sg.hidden=!(BTS.has(e.id)||SETS.has(e.id));const lb=SETS.has(e.id)?['결과 사진','조명 배치']:['결과 화면','촬영 현장'];sg.querySelectorAll('button').forEach((b,k)=>b.textContent=lb[k]);setBts(0);const v=$('#dfig video');if(v&&!reduce)v.play().catch(()=>{});
+ $('#dcat').textContent=nm[e.kind]+' · '+e.cat;$('#dT').textContent=e.ko;$('#dE').textContent=e.en;
+ $('#dAb').textContent=e.ab||'—';$('#dAb').hidden=!e.ab;$('#dcp').hidden=!e.ab;$('#dcp').textContent='콘티 표기 복사';
+ $('#dD').innerHTML=link(e.desc,seen);$('#dU').innerHTML=link(e.use,seen);$('#dH').innerHTML=e.how.map(h=>`<li>${link(h,seen)}</li>`).join('');
+ $('#dTip').hidden=!e.tip;$('#dTip').innerHTML=`<b>팁</b> ${link(e.tip,seen)}`;
+ $('#dset').hidden=!e.set;$('#dsett').textContent=e.set;
+ if(dlg.hidden){back=document.activeElement;dlg.hidden=false;$('#dx').focus()}sheet.scrollTop=0}
+function move(s){const Ls=list(),j=Ls.indexOf(E[cur]);open(E.indexOf(Ls[(j+s+Ls.length)%Ls.length]))}
+function close(){dlg.hidden=true;$('#dfig').innerHTML='';back&&back.focus()}
+grid.addEventListener('click',ev=>{const cd=ev.target.closest('.card');if(cd)open(+cd.dataset.i)});
+$('#dx').addEventListener('click',close);dlg.addEventListener('click',ev=>{if(ev.target===dlg)close()});
+$('#dprev').addEventListener('click',()=>move(-1));$('#dnext').addEventListener('click',()=>move(1));
+$('#dcp').addEventListener('click',async()=>{const e=E[cur];try{await navigator.clipboard.writeText(`${e.ab} · ${e.ko} (${e.en})`);$('#dcp').textContent='복사됨'}catch(err){$('#dcp').textContent='복사할 수 없어요'}});
+sheet.addEventListener('click',ev=>{const b=ev.target.closest('.term');if(!b){if(!ev.target.closest('.tpop'))tp.hidden=true;return}const g=G[+b.dataset.t];$('#tpn').textContent=g[0];$('#tpe').textContent=g[1];$('#tpd').textContent=g[2];tp.hidden=false;const sr=sheet.getBoundingClientRect(),br=b.getBoundingClientRect();tp.style.left=Math.max(12,Math.min(br.left-sr.left,sr.width-tp.offsetWidth-12))+'px';tp.style.top=(br.bottom-sr.top+sheet.scrollTop+6)+'px'});
+document.addEventListener('keydown',ev=>{if(dlg.hidden)return;if(ev.key==='Escape'){if(!tp.hidden){tp.hidden=true;return}close()}else if(ev.key==='ArrowRight')move(1);else if(ev.key==='ArrowLeft')move(-1)});
+const PAIR={group:'two',mirror:'pov',macro:'ecu',diopter:'deep',snorri:'handheld',carmount:'truck',cross:'three',flicker:'practical',cowboy:'mls',master:'est',reaction:'srs',cutaway:'ins',rule30:'rule180',fisheye:'wide',anamorph:'normal',tiltshift:'shallow',slider:'truck',steadi:'follow',crash:'zoom',longtake:'steadi',slowmo:'ramp',timelapse:'slowmo',ramp:'slowmo',kicker:'back',catch:'key',bounce:'negfill',negfill:'bounce',volume:'hard',motivated:'practical',bluehr:'goldhr',contre:'silhouette',els:'ls',ls:'fs',fs:'mls',mls:'ms',ms:'mcu',mcu:'cu',cu:'ecu',ecu:'cu',est:'ls',two:'ots',ots:'two',pov:'ots',ins:'cu',srs:'ots',eye:'high',high:'low',low:'high',bird:'worm',worm:'bird',dutch:'eye',thirds:'center',center:'thirds',spiral:'thirds',lead:'vp',vp:'lead',frame:'layers',headroom:'leadroom',leadroom:'headroom',neg:'thirds',layers:'frame',diag:'lead',rule180:'srs',wide:'tele',tele:'wide',normal:'wide',shallow:'deep',deep:'shallow',pan:'tilt',tilt:'pan',roll:'pan',whip:'pan',dolly:'zoom',zoom:'dolly',truck:'pan',ped:'tilt',crane:'ped',arc:'truck',follow:'truck',drone:'crane',dzoom:'dolly',rack:'zoom',handheld:'follow',reveal:'dolly',three:'key',key:'fill',fill:'key',back:'bgl',bgl:'back',rembrandt:'loop',loop:'rembrandt',butterfly:'clamshell',clamshell:'butterfly',split:'rembrandt',broad:'short',short:'broad',highkey:'lowkey',lowkey:'highkey',silhouette:'back',under:'top',top:'under',noir:'hard',hard:'soft',soft:'hard',window:'soft',practical:'motivated',teal:'gel',gel:'teal',goldhr:'bluehr',moon:'practical'};
+const cmpd=$('#cmpd');let CS=[0,0],cOn=0,cGd=true;
+function cOpts(k,sel){const g={};E.forEach((e,i)=>{if(e.kind===k)(g[e.cat]=g[e.cat]||[]).push(`<option value="${i}"${i===sel?' selected':''}>${esc(e.ko)}</option>`)});return Object.entries(g).map(([c,o])=>`<optgroup label="${esc(c)}">${o.join('')}</optgroup>`).join('')}
+function cSrc(e){if(cOn&&SETS.has(e.id))return`img/${e.id}_set.jpg`;if(cOn&&BTS.has(e.id))return`img/${e.id}_bts.mp4`;return null}
+function cSlot(n){const i=CS[n],e=E[i],box=$('#cc'+n);
+ box.innerHTML=`<select class="csel" aria-label="${n?'오른쪽':'왼쪽'} 카드 고르기">${cOpts(e.kind,i)}</select><div class="dfw">${mon(e,1)}</div><div class="lbl" style="margin:4px 0 0;color:var(--leaf)">${esc(e.cat)}</div><h3>${esc(e.ko)}</h3><div class="crow"><span class="en">${esc(e.en)}</span>${e.ab?`<span class="abg" style="font-size:13px;padding:2px 9px">${esc(e.ab)}</span>`:''}</div><p>${esc(e.desc)}</p><div class="lbl">언제 쓰나요</div><p>${esc(e.use)}</p>${e.set?`<div class="plot"><b>배치</b>${esc(e.set)}</div>`:''}`;
+ const s=cSrc(e);if(s){const m=box.querySelector('img,video');if(m)m.src=s}else if(cOn&&HAS.has(e.id)){const sc=box.querySelector('.scr');sc.insertAdjacentHTML('beforeend',`<span class="cnone">${e.kind==='l'?'배치도 없음':'촬영 현장 영상 없음'}</span>`)}
+ const v=box.querySelector('video');if(v&&!reduce)v.play().catch(()=>{});
+ box.querySelector('select').addEventListener('change',ev=>{CS[n]=+ev.target.value;cSlot(n);cTools()})}
+function cTools(){const es=CS.map(i=>E[i]),sg=$('#cseg'),set=es.some(e=>SETS.has(e.id)),bts=es.some(e=>BTS.has(e.id));sg.hidden=!(set||bts);
+ if(sg.hidden&&cOn){cOn=0;CS.forEach((_,n)=>cSlot(n))}
+ const lb=set?['결과 사진','조명 배치']:['결과 화면','촬영 현장'];sg.querySelectorAll('button').forEach((b,k)=>{b.textContent=lb[k];b.setAttribute('aria-pressed',String(k===cOn))});
+ $('#cgd').hidden=!es.some(e=>HAS.has(e.id)&&GUIDE[e.id])}
+function openCmp(a,b){CS=[a,b];cOn=0;cSlot(0);cSlot(1);cTools();$('#ccols').classList.toggle('nog',!cGd);cmpd.hidden=false;cmpd.querySelector('.sheet').scrollTop=0;$('#cx').focus()}
+function closeCmp(){cmpd.hidden=true;$('#cc0').innerHTML=$('#cc1').innerHTML='';back&&back.focus()}
+$('#dcmp').addEventListener('click',()=>{const e=E[cur];let b=E.findIndex(x=>x.id===PAIR[e.id]);if(b<0){const Ls=list();b=E.indexOf(Ls[(Ls.indexOf(e)+1)%Ls.length])}dlg.hidden=true;$('#dfig').innerHTML='';tp.hidden=true;openCmp(cur,b)});
+$('#cx').addEventListener('click',closeCmp);cmpd.addEventListener('click',ev=>{if(ev.target===cmpd)closeCmp()});
+$('#cback').addEventListener('click',()=>{const i=CS[0];cmpd.hidden=true;$('#cc0').innerHTML=$('#cc1').innerHTML='';const b0=back;open(i);back=b0;$('#dx').focus()});
+$('#cseg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const v=+b.dataset.v;if(v===cOn)return;cOn=v;CS.forEach((_,n)=>cSlot(n));cTools()});
+$('#cgd').addEventListener('click',()=>{cGd=!cGd;const b=$('#cgd');b.setAttribute('aria-pressed',cGd);b.querySelector('b').textContent=cGd?'ON':'OFF';$('#ccols').classList.toggle('nog',!cGd)});
+document.addEventListener('keydown',ev=>{if(!cmpd.hidden&&ev.key==='Escape')closeCmp()});
+addEventListener('hashchange',()=>{const k=HM[location.hash.slice(1)];if(k&&k!==view)setView(k,true)});
+
+const setTH=()=>document.documentElement.style.setProperty('--tabh',$('.tabs').offsetHeight+'px');setTH();addEventListener('resize',setTH);
+const sMQ=matchMedia('(min-width:721px)'),place=()=>{const se=$('.search');(sMQ.matches?$('#tabs'):$('.bar .wrap')).append(se)};place();sMQ.addEventListener('change',place);
+setView(view,true);if(!CATS[view])hero(0);
+if(!reduce)setInterval(()=>{if(!document.hidden&&dlg.hidden)hero(1)},2600);
+}
+document.addEventListener('click',ev=>{const d=document.querySelector('.fsd');if(d&&d.open&&!d.contains(ev.target))d.open=false});document.addEventListener('keydown',ev=>{const d=document.querySelector('.fsd');if(ev.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
+</script>
+</body>
+</html>
