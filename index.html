@@ -11,9 +11,9 @@
 /* VOICE: 친절한 촬영 수업 노트 — 보고, 이름을 알고, 현장에서 바로 쓴다
    IDEA: 같은 배우·같은 세트로 찍은 샷 표본 도감 (촬영 모니터 위의 스펙시먼 시트)
    PICTURE: 카드마다 REC 표시가 있는 카메라 모니터 — 지금은 자리만, 이미지는 Magnific으로 채운다
-   COLOUR and TYPE: 앵두 빨강 띠 + 흰 바탕 + 잎 초록 포인트, REC 빨강 한 점 / Pretendard·Noto Sans KR
+   COLOUR and TYPE: 따뜻한 미색 띠 + 흰 바탕 + 올리브 포인트, 앵두 빨강은 REC 점과 강조에만 / Pretendard·Noto Sans KR
    LAYOUT: 앵두 헤더 → 탭 → 필터 바 → 표본 그리드 → 숫자·용어 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16090b);--ink:light-dark(#2a1014,#fbeef0);--mut:light-dark(#8f5a61,#cfa3a9);--card:light-dark(#fff1f3,#28121a);--line:light-dark(#f8d2d8,#45202a);--band:light-dark(#ff8593,#7d1426);--bandink:light-dark(#3d0a14,#fff0f2);--leaf:light-dark(#4f8a26,#8fcf62);--plate:light-dark(#fff8f9,#30141c);--gray:light-dark(#f8f8f8,#191919);--rec:#ff2d3d;--mon:#170d10;--cherry:#d7193a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141312);--ink:light-dark(#1d1b18,#f2efea);--mut:light-dark(#7b736a,#b1a89d);--card:light-dark(#f4f1eb,#1f1d1b);--line:light-dark(#e7e2d9,#34302c);--band:light-dark(#efeae2,#221c17);--bandink:light-dark(#1d1b18,#f8f6f1);--leaf:light-dark(#5d6b45,#9aa87e);--plate:light-dark(#faf8f4,#26231f);--gray:light-dark(#f8f8f8,#191919);--rec:#e5323f;--mon:#161513;--cherry:#c2253f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -24,42 +24,43 @@ h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;m
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 header{background:var(--band);color:var(--bandink)}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);color:light-dark(#c2253f,#ef6b7c)}
 .hero .sub{font-size:18px;font-weight:700;opacity:.85;margin-top:10px}
 .hero p{font-size:17px;max-width:30em;margin:18px 0 0;opacity:.95}
 .nums{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
 .nums b{display:block;font-size:32px;font-weight:800}.nums span{font-size:14px;opacity:.85}
-.plate{all:unset;cursor:pointer;position:relative;justify-self:center;width:100%;max-width:480px;border-radius:22px;box-shadow:0 22px 48px -14px rgba(61,10,20,.42),0 6px 16px -6px rgba(61,10,20,.22)}
+.plate{all:unset;cursor:pointer;position:relative;justify-self:center;width:100%;max-width:480px;border-radius:22px;box-shadow:0 22px 48px -14px rgba(40,32,24,.42),0 6px 16px -6px rgba(40,32,24,.22)}
 .plate .scr{border-radius:22px}
-#hero{border-radius:22px;overflow:hidden;background:#1f0d12}
+#hero{border-radius:22px;overflow:hidden;background:#1a1917}
 .tag{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 18px;font-size:15px;font-weight:800;white-space:nowrap}
 .tag i{font-style:normal;font-weight:400;opacity:.7;margin-left:6px}
 
 /* 모니터 (이미지 자리) */
-.mon{background:var(--mon);border-radius:14px;padding:5.5% 4% 4%;display:flex;flex-direction:column;gap:4%;aspect-ratio:1;justify-content:center;color:#e9ddd2;container-type:inline-size}
+.mon{background:var(--mon);border-radius:14px;padding:5.5% 4% 4%;display:flex;flex-direction:column;gap:4%;aspect-ratio:1;justify-content:center;color:#e9e4db;container-type:inline-size}
 .mtop,.mbot{display:flex;align-items:center;justify-content:space-between;font-size:3.6cqw;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .mtop .r{display:flex;align-items:center;gap:1.4cqw}.mtop .r::before{content:"";width:2.8cqw;height:2.8cqw;border-radius:50%;background:var(--rec)}
 .mtop .ab{background:var(--cherry);color:#fff;border-radius:99px;padding:.4cqw 2.6cqw;font-weight:800}
-.mbot{color:#b08f96;font-weight:600;gap:2cqw}
-.scr{position:relative;aspect-ratio:16/9;border-radius:14px;container-type:inline-size;overflow:hidden;background:linear-gradient(160deg,#3d1820,#1f0d12 60%,#2e1219)}
+.mbot{color:#9b9288;font-weight:600;gap:2cqw}
+.scr{position:relative;aspect-ratio:16/9;border-radius:14px;container-type:inline-size;overflow:hidden;background:linear-gradient(160deg,#2b2926,#1a1917 60%,#24221f)}
 .scr .gd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.55))}
-.gd line,.gd polyline,.gd rect,.gd path{fill:none;stroke:#ff4458;stroke-width:2.2px;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.gd line,.gd polyline,.gd rect,.gd path{fill:none;stroke:#f0453a;stroke-width:2.2px;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .gd .d{stroke-dasharray:6 5;stroke-width:1.6px;stroke:#fff;opacity:.85}
-.gd .o{fill:#ff4458;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
-.gd .hd{fill:#ff4458;stroke:none}
-.gd text{fill:#fff;font-size:5px;font-weight:800;paint-order:stroke;stroke:#ff4458;stroke-width:1.6px;stroke-linejoin:round}
+.gd .o{fill:#f0453a;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.gd .hd{fill:#f0453a;stroke:none}
+.gd text{fill:#fff;font-size:5px;font-weight:800;paint-order:stroke;stroke:#f0453a;stroke-width:1.6px;stroke-linejoin:round}
 .dfw{position:relative}
-.gdbtn{position:absolute;top:10px;left:10px;border:0;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;background:rgba(23,13,16,.72);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
-.gdbtn b{color:#ff8593;margin-left:2px}
+.dgm{position:absolute;inset:0;z-index:1}.dfw .seg,.dfw .gdbtn{z-index:2}@media(max-width:600px){.dfw .seg{top:auto;bottom:10px}}.dgm svg{display:block;width:100%;height:100%}
+.gdbtn{position:absolute;top:10px;left:10px;border:0;border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;background:rgba(22,21,19,.72);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.gdbtn b{color:#f08a96;margin-left:2px}
 .gdbtn[aria-pressed=false] b{color:#bbb}
 .dfw.nog .gd{display:none}
-.seg{position:absolute;top:10px;left:10px;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(23,13,16,.72);backdrop-filter:blur(6px)}
-.seg button{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;background:transparent;color:#e8cfd3;cursor:pointer}
-.seg button[aria-pressed=true]{background:#ff8593;color:#2a1014}
+.seg{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(22,21,19,.72);backdrop-filter:blur(6px)}
+.seg button{border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;background:transparent;color:#dcd6cc;cursor:pointer}
+.seg button[aria-pressed=true]{background:#f2efea;color:#1d1b18}
 .scr img,.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .scr .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;align-content:center;gap:1cqw}
-.scr .ph b{font-size:15cqw;font-weight:900;letter-spacing:-.03em;color:#ff8593;line-height:1}
-.scr .ph span{font-size:4cqw;color:#b08f96;font-weight:600}
+.scr .ph b{font-size:15cqw;font-weight:900;letter-spacing:-.03em;color:#c2253f;line-height:1}
+.scr .ph span{font-size:4cqw;color:#9b9288;font-weight:600}
 
 
 .tabs{border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
@@ -119,7 +120,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .fchev{width:10px;height:6px;margin-left:2px;transition:transform .2s}
 .fsd[open] .fchev{transform:rotate(180deg)}
 .fsd[open] .fseries{border-color:var(--cherry)}
-.fmenu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:200px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(120,15,35,.16);display:flex;flex-direction:column;gap:2px;z-index:5}
+.fmenu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:200px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(40,32,24,.16);display:flex;flex-direction:column;gap:2px;z-index:5}
 .fmenu a,.fcur{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:11px;text-decoration:none;color:var(--ink)}
 .fmenu a:hover,.fmenu a:focus-visible{background:var(--card);outline:none}
 .fmenu b{font-size:14px;font-weight:700}
@@ -128,7 +129,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 @media(max-width:600px){.fcard{flex-direction:column;align-items:flex-start;padding:20px;border-radius:18px}.fmenu{right:auto;left:0}}
 
 
-.dlg{position:fixed;inset:0;background:rgba(20,8,6,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg{position:fixed;inset:0;background:rgba(20,18,16,.6);display:grid;place-items:center;padding:16px;z-index:20}
 .sheet{position:relative;background:var(--bg);border-radius:28px;width:min(1000px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px}
 .dfig{align-self:start;display:flex;flex-direction:column;gap:14px}
 .dfig .scr{border-radius:20px}
@@ -163,7 +164,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .ccol p{margin:0}
 .ccol .lbl{margin:8px 0 2px}
 .cmpb{border-color:var(--cherry);color:var(--cherry)}
-.cnone{position:absolute;left:10px;bottom:10px;background:rgba(23,13,16,.72);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:5px 10px;z-index:1}
+.cnone{position:absolute;left:10px;bottom:10px;background:rgba(22,21,19,.72);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:5px 10px;z-index:1}
 @media(max-width:600px){.ccols{gap:10px}.ccol{gap:6px}.csel{font-size:13px;padding:8px 26px 8px 10px;border-radius:10px;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px}.ccol .scr{border-radius:12px}.ccol h3{font-size:17px}.ccol .crow{flex-wrap:wrap;gap:4px}.ccol .en{font-size:12px}.ccol p,.ccol .plot{font-size:13.5px}.cnone{left:6px;bottom:6px;font-size:10.5px;padding:3px 7px}.chead h2{font-size:20px}}
 @media(max-width:1000px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.plate{max-width:360px;margin-bottom:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sheet{grid-template-columns:minmax(0,1fr);padding:20px}.search{max-width:none;margin-left:0}}
@@ -185,7 +186,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <div class="wrap hero">
     <div>
       <h1>킵 레코딩</h1><div class="sub">Keep Record-ing · 카메라 구도·조명 용어 도감</div>
-      <p>샷 크기부터 카메라 무빙, 인물 조명까지 촬영 현장에서 쓰는 말을 같은 배우, 같은 세트로 찍은 화면으로 비교해 보세요. 카드를 누르면 콘티 표기와 찍는 순서가 나와요.</p>
+      <p>샷 크기부터 카메라 무빙, 인물 조명, 편집까지 촬영 현장에서 쓰는 말을 같은 배우, 같은 세트로 찍은 화면으로 비교해 보세요. 카드를 누르면 콘티 표기와 찍는 순서가 나와요.</p>
       <div class="nums" id="nums"></div>
     </div>
     <button class="plate" id="plate" aria-label="지금 보이는 항목 자세히 보기"><div id="hero"></div></button>
@@ -216,7 +217,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   </div>
 </main>
 
-<footer class="band foot"><div class="wrap"><div class="fcard"><div class="fbrand"><svg class="fmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-2 6-6 11-9.5 15M20 6c1 6 3.5 11 8 14" fill="none" stroke="#4f8a26" stroke-width="2" stroke-linecap="round"/><path d="M20 6c3-3 8-3 11 0-3 3-8 3-11 0z" fill="#6fae3a"/><circle cx="11" cy="27" r="7.5" fill="#d7193a"/><circle cx="28" cy="26" r="7.5" fill="#e8304d"/><ellipse cx="8.6" cy="24.4" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 8.6 24.4)"/><ellipse cx="25.6" cy="23.4" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 25.6 23.4)"/></svg><div><b class="fname">킵 레코딩</b><span class="fsub">Keep Record-ing · 카메라 구도·조명 용어 도감</span></div></div><details class="fsd"><summary class="fseries"><i aria-hidden="true"></i>킵 고잉 시리즈<svg class="fchev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fmenu" role="menu"><a role="menuitem" href="https://yeonigo.github.io/keepdesigning/" target="_blank" rel="noopener"><b>킵 디자잉</b><span>새 창으로 열기 ↗</span></a><div class="fcur" aria-current="page"><b>킵 레코딩</b><span>지금 보고 있는 도감</span></div></div></details></div></div></footer>
+<footer class="band foot"><div class="wrap"><div class="fcard"><div class="fbrand"><svg class="fmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-2 6-6 11-9.5 15M20 6c1 6 3.5 11 8 14" fill="none" stroke="#5d6b45" stroke-width="2" stroke-linecap="round"/><path d="M20 6c3-3 8-3 11 0-3 3-8 3-11 0z" fill="#7d8a5f"/><circle cx="11" cy="27" r="7.5" fill="#c2253f"/><circle cx="28" cy="26" r="7.5" fill="#d0384f"/><ellipse cx="8.6" cy="24.4" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 8.6 24.4)"/><ellipse cx="25.6" cy="23.4" rx="2" ry="1.3" fill="#fff" opacity=".55" transform="rotate(-35 25.6 23.4)"/></svg><div><b class="fname">킵 레코딩</b><span class="fsub">Keep Record-ing · 카메라 구도·조명 용어 도감</span></div></div><details class="fsd"><summary class="fseries"><i aria-hidden="true"></i>킵 고잉 시리즈<svg class="fchev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="fmenu" role="menu"><a role="menuitem" href="https://yeonigo.github.io/keepdesigning/" target="_blank" rel="noopener"><b>킵 디자잉</b><span>새 창으로 열기 ↗</span></a><div class="fcur" aria-current="page"><b>킵 레코딩</b><span>지금 보고 있는 도감</span></div></div></details></div></div></footer>
 
 <div class="dlg" id="dlg" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dT">
@@ -249,21 +250,178 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <script>
 {
 /* 이미지가 준비된 항목 id를 여기에 넣으면 img/<id>.jpg (무빙은 img/<id>.mp4) 를 불러와요. */
-const HAS=new Set(['els','ls','fs','mls','ms','mcu','cu','ecu','est','two','ots','pov','ins','srs','eye','high','low','bird','worm','dutch','thirds','center','spiral','lead','vp','frame','headroom','leadroom','neg','layers','diag','rule180','wide','normal','tele','shallow','deep','pan','tilt','roll','whip','dolly','truck','ped','crane','arc','follow','drone','zoom','dzoom','rack','handheld','reveal','three','key','fill','back','bgl','rembrandt','loop','butterfly','split','broad','short','clamshell','highkey','lowkey','silhouette','under','top','noir','hard','soft','window','practical','teal','goldhr','gel','moon']);
-const BTS=new Set(['dolly','truck','ped','crane','arc','follow']);
+const HAS=new Set(['els','ls','fs','mls','ms','mcu','cu','ecu','est','two','ots','pov','ins','srs','eye','high','low','bird','worm','dutch','thirds','center','spiral','lead','vp','frame','headroom','leadroom','neg','layers','diag','rule180','wide','normal','tele','shallow','deep','pan','tilt','roll','whip','dolly','truck','ped','crane','arc','follow','drone','zoom','dzoom','rack','handheld','reveal','three','key','fill','back','bgl','rembrandt','loop','butterfly','split','broad','short','clamshell','highkey','lowkey','silhouette','under','top','noir','hard','soft','window','practical','teal','goldhr','gel','moon','cut','jump','smash','diss','fade','wipe','montage','xcut']);
+const BTS=new Set([]);
 const SETS=new Set(['three','key','fill','back','bgl','rembrandt','loop','butterfly','split','broad','short','clamshell','highkey','lowkey','silhouette','under','top','noir','hard','soft','window','practical','teal','goldhr','gel','moon']);
 const GUIDE={"thirds": "<line x1=\"53.3\" y1=\"0\" x2=\"53.3\" y2=\"90\" class=\"d\"/><line x1=\"106.7\" y1=\"0\" x2=\"106.7\" y2=\"90\" class=\"d\"/><line x1=\"0\" y1=\"30\" x2=\"160\" y2=\"30\" class=\"d\"/><line x1=\"0\" y1=\"60\" x2=\"160\" y2=\"60\" class=\"d\"/><circle class=\"o\" cx=\"106.7\" cy=\"30\" r=\"2.2\"/>", "center": "<line x1=\"80\" y1=\"0\" x2=\"80\" y2=\"90\" class=\"d\"/><line x1=\"0\" y1=\"45\" x2=\"160\" y2=\"45\" class=\"d\"/><circle class=\"o\" cx=\"80\" cy=\"45\" r=\"2.2\"/>", "spiral": "<polyline points=\"101.1,55.5 101.1,55.5 101.1,55.6 101.0,55.6 101.0,55.6 101.0,55.7 101.0,55.7 101.0,55.7 101.0,55.8 101.0,55.8 100.9,55.8 100.9,55.9 100.9,55.9 100.9,55.9 100.9,56.0 100.8,56.0 100.8,56.0 100.8,56.0 100.8,56.1 100.7,56.1 100.7,56.1 100.7,56.2 100.6,56.2 100.6,56.2 100.6,56.3 100.5,56.3 100.5,56.3 100.4,56.3 100.4,56.4 100.4,56.4 100.3,56.4 100.3,56.4 100.2,56.4 100.2,56.5 100.1,56.5 100.1,56.5 100.0,56.5 100.0,56.5 99.9,56.5 99.9,56.5 99.8,56.6 99.8,56.6 99.7,56.6 99.7,56.6 99.6,56.6 99.6,56.6 99.5,56.6 99.4,56.6 99.4,56.6 99.3,56.6 99.3,56.6 99.2,56.6 99.1,56.6 99.1,56.6 99.0,56.5 99.0,56.5 98.9,56.5 98.8,56.5 98.8,56.5 98.7,56.5 98.7,56.4 98.6,56.4 98.5,56.4 98.5,56.4 98.4,56.3 98.4,56.3 98.3,56.3 98.2,56.2 98.2,56.2 98.1,56.2 98.1,56.1 98.0,56.1 98.0,56.0 97.9,56.0 97.9,55.9 97.8,55.9 97.8,55.8 97.7,55.8 97.7,55.7 97.6,55.7 97.6,55.6 97.5,55.5 97.5,55.5 97.5,55.4 97.4,55.4 97.4,55.3 97.4,55.2 97.3,55.1 97.3,55.1 97.3,55.0 97.3,54.9 97.2,54.9 97.2,54.8 97.2,54.7 97.2,54.6 97.2,54.5 97.2,54.5 97.2,54.4 97.2,54.3 97.2,54.2 97.2,54.1 97.2,54.0 97.2,54.0 97.2,53.9 97.2,53.8 97.2,53.7 97.2,53.6 97.2,53.5 97.3,53.4 97.3,53.3 97.3,53.3 97.4,53.2 97.4,53.1 97.5,53.0 97.5,52.9 97.5,52.8 97.6,52.7 97.7,52.6 97.7,52.6 97.8,52.5 97.8,52.4 97.9,52.3 98.0,52.2 98.1,52.2 98.1,52.1 98.2,52.0 98.3,51.9 98.4,51.8 98.5,51.8 98.6,51.7 98.7,51.6 98.8,51.6 98.9,51.5 99.0,51.4 99.1,51.4 99.2,51.3 99.3,51.3 99.4,51.2 99.6,51.2 99.7,51.1 99.8,51.1 100.0,51.1 100.1,51.0 100.2,51.0 100.4,51.0 100.5,50.9 100.6,50.9 100.8,50.9 100.9,50.9 101.1,50.9 101.2,50.9 101.4,50.9 101.5,50.9 101.7,50.9 101.8,50.9 102.0,50.9 102.1,50.9 102.3,50.9 102.5,50.9 102.6,51.0 102.8,51.0 102.9,51.1 103.1,51.1 103.2,51.2 103.4,51.2 103.6,51.3 103.7,51.3 103.9,51.4 104.0,51.5 104.2,51.6 104.3,51.6 104.5,51.7 104.6,51.8 104.8,51.9 104.9,52.0 105.1,52.1 105.2,52.2 105.4,52.4 105.5,52.5 105.6,52.6 105.8,52.7 105.9,52.9 106.0,53.0 106.1,53.2 106.2,53.3 106.3,53.5 106.5,53.6 106.6,53.8 106.7,54.0 106.7,54.1 106.8,54.3 106.9,54.5 107.0,54.7 107.1,54.9 107.1,55.1 107.2,55.2 107.3,55.4 107.3,55.6 107.3,55.9 107.4,56.1 107.4,56.3 107.4,56.5 107.4,56.7 107.5,56.9 107.5,57.1 107.4,57.4 107.4,57.6 107.4,57.8 107.4,58.0 107.3,58.3 107.3,58.5 107.2,58.7 107.2,58.9 107.1,59.2 107.0,59.4 107.0,59.6 106.9,59.9 106.8,60.1 106.6,60.3 106.5,60.6 106.4,60.8 106.3,61.0 106.1,61.2 106.0,61.5 105.8,61.7 105.6,61.9 105.4,62.1 105.2,62.3 105.0,62.5 104.8,62.7 104.6,62.9 104.4,63.1 104.2,63.3 103.9,63.5 103.7,63.7 103.4,63.8 103.1,64.0 102.9,64.2 102.6,64.3 102.3,64.5 102.0,64.6 101.7,64.8 101.4,64.9 101.0,65.0 100.7,65.1 100.4,65.3 100.0,65.4 99.7,65.5 99.3,65.5 99.0,65.6 98.6,65.7 98.2,65.7 97.9,65.8 97.5,65.8 97.1,65.8 96.7,65.9 96.3,65.9 95.9,65.9 95.5,65.8 95.1,65.8 94.7,65.8 94.3,65.7 93.9,65.7 93.5,65.6 93.0,65.5 92.6,65.4 92.2,65.3 91.8,65.2 91.4,65.0 91.0,64.9 90.6,64.7 90.2,64.6 89.7,64.4 89.3,64.2 88.9,64.0 88.5,63.7 88.1,63.5 87.8,63.3 87.4,63.0 87.0,62.7 86.6,62.4 86.3,62.1 85.9,61.8 85.5,61.5 85.2,61.2 84.9,60.8 84.5,60.5 84.2,60.1 83.9,59.7 83.6,59.3 83.3,58.9 83.0,58.5 82.8,58.0 82.5,57.6 82.3,57.1 82.0,56.7 81.8,56.2 81.6,55.7 81.4,55.2 81.3,54.7 81.1,54.2 81.0,53.7 80.9,53.2 80.7,52.6 80.7,52.1 80.6,51.5 80.5,51.0 80.5,50.4 80.5,49.8 80.5,49.2 80.5,48.7 80.5,48.1 80.6,47.5 80.7,46.9 80.8,46.3 80.9,45.7 81.1,45.1 81.2,44.5 81.4,43.9 81.6,43.3 81.9,42.7 82.1,42.1 82.4,41.5 82.7,40.9 83.0,40.3 83.4,39.7 83.7,39.1 84.1,38.5 84.5,37.9 85.0,37.4 85.4,36.8 85.9,36.3 86.4,35.7 87.0,35.2 87.5,34.6 88.1,34.1 88.7,33.6 89.3,33.1 89.9,32.6 90.6,32.2 91.3,31.7 92.0,31.3 92.7,30.8 93.5,30.4 94.3,30.0 95.0,29.7 95.8,29.3 96.7,29.0 97.5,28.6 98.4,28.3 99.3,28.1 100.2,27.8 101.1,27.6 102.0,27.4 103.0,27.2 103.9,27.0 104.9,26.9 105.9,26.8 106.9,26.7 107.9,26.6 108.9,26.6 110.0,26.6 111.0,26.6 112.1,26.6 113.1,26.7 114.2,26.8 115.3,27.0 116.3,27.1 117.4,27.3 118.5,27.6 119.6,27.8 120.7,28.1 121.8,28.5 122.8,28.8 123.9,29.2 125.0,29.6 126.1,30.1 127.1,30.6 128.2,31.1 129.2,31.7 130.3,32.3 131.3,32.9 132.3,33.6 133.3,34.2 134.3,35.0 135.3,35.7 136.3,36.5 137.2,37.3 138.1,38.2 139.0,39.1 139.9,40.0 140.8,41.0 141.6,42.0 142.4,43.0 143.2,44.0 143.9,45.1 144.6,46.2 145.3,47.4 146.0,48.5 146.6,49.7\"/><circle class=\"o\" cx=\"100\" cy=\"55\" r=\"2.2\"/>", "lead": "<line x1=\"0\" y1=\"80\" x2=\"83\" y2=\"41\"/><line x1=\"118\" y1=\"90\" x2=\"84\" y2=\"41\"/><line x1=\"160\" y1=\"72\" x2=\"85\" y2=\"41\"/><line x1=\"36\" y1=\"25\" x2=\"83\" y2=\"39\"/><circle class=\"o\" cx=\"83.5\" cy=\"31\" r=\"2.2\"/>", "vp": "<line x1=\"52\" y1=\"90\" x2=\"79.5\" y2=\"42\"/><line x1=\"109\" y1=\"90\" x2=\"79.5\" y2=\"42\"/><line x1=\"56\" y1=\"0\" x2=\"79.5\" y2=\"42\"/><line x1=\"102\" y1=\"0\" x2=\"79.5\" y2=\"42\"/><line x1=\"0\" y1=\"90\" x2=\"79.5\" y2=\"42\" class=\"d\"/><line x1=\"160\" y1=\"90\" x2=\"79.5\" y2=\"42\" class=\"d\"/><line x1=\"0\" y1=\"0\" x2=\"79.5\" y2=\"42\" class=\"d\"/><line x1=\"160\" y1=\"0\" x2=\"79.5\" y2=\"42\" class=\"d\"/><circle class=\"o\" cx=\"79.5\" cy=\"42\" r=\"2.2\"/>", "frame": "<rect x=\"66.5\" y=\"11.6\" width=\"34\" height=\"71.8\" rx=\"0\"/><circle class=\"o\" cx=\"86.5\" cy=\"58\" r=\"2.2\"/>", "headroom": "<line x1=\"0\" y1=\"30\" x2=\"160\" y2=\"30\" class=\"d\"/><line x1=\"61\" y1=\"0.6\" x2=\"61\" y2=\"4.4\"/><line x1=\"57\" y1=\"4.4\" x2=\"65\" y2=\"4.4\"/><text x=\"67\" y=\"4.6\">헤드룸</text><text x=\"118\" y=\"28\">눈높이 · 위 3분의 1</text>", "leadroom": "<line x1=\"53.3\" y1=\"0\" x2=\"53.3\" y2=\"90\" class=\"d\"/><line class=\"a\" x1=\"52\" y1=\"19\" x2=\"118\" y2=\"19\"/><path class=\"hd\" d=\"M118 15.5 L124 19 L118 22.5Z\"/><text x=\"72\" y=\"15\">리드룸</text>", "diag": "<line x1=\"22\" y1=\"90\" x2=\"146\" y2=\"0\"/><circle class=\"o\" cx=\"84\" cy=\"45\" r=\"2.2\"/>", "layers": "<text x=\"6\" y=\"74\">전경</text><text x=\"58\" y=\"34\">중경</text><text x=\"108\" y=\"13\">배경</text>"};
+/* 무빙 · 움직임 표시(화살표) + 카메라 동선 그림 */
+const ARW=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=6,w=3.4,bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a);return`<line${c?` class="${c}"`:''} x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}"/><polygon class="hd" points="${x2},${y2} ${bx-w*Math.sin(a)},${by+w*Math.cos(a)} ${bx+w*Math.sin(a)},${by-w*Math.cos(a)}"/>`};
+const HEAD=(x,y,a)=>{const h=6,w=3.4,bx=x-h*Math.cos(a),by=y-h*Math.sin(a);return`<polygon class="hd" points="${x},${y} ${bx-w*Math.sin(a)},${by+w*Math.cos(a)} ${bx+w*Math.sin(a)},${by-w*Math.cos(a)}"/>`};
+const IN4=(k)=>ARW(18,12,18+30*k,12+17*k)+ARW(142,12,142-30*k,12+17*k)+ARW(18,78,18+30*k,78-17*k)+ARW(142,78,142-30*k,78-17*k);
+const OUT4=()=>ARW(56,33,24,15)+ARW(104,33,136,15)+ARW(56,57,24,75)+ARW(104,57,136,75);
+Object.assign(GUIDE,{
+ pan:ARW(48,45,112,45),
+ tilt:ARW(80,72,80,18),
+ roll:`<path d="M80 21 A24 24 0 1 1 57.2 52.4"/>`+HEAD(56.4,50,1.95),
+ whip:ARW(36,45,124,45)+`<line class="d" x1="44" y1="36" x2="100" y2="36"/><line class="d" x1="44" y1="54" x2="100" y2="54"/>`,
+ dolly:IN4(1),
+ truck:ARW(40,80,120,80),
+ ped:ARW(146,74,146,16),
+ crane:`<path d="M34 78 Q40 22 118 16"/>`+HEAD(122,15.6,-0.05),
+ arc:`<path d="M124 70 Q80 92 36 70"/>`+HEAD(32,67.5,-2.6),
+ follow:OUT4()+`<line class="d" x1="80" y1="30" x2="80" y2="62"/>`,
+ drone:`<line class="d" x1="40" y1="84" x2="70" y2="36"/><line class="d" x1="120" y1="84" x2="90" y2="36"/>`+ARW(80,82,80,30),
+ zoom:`<rect class="d" x="44" y="22" width="72" height="46"/>`+ARW(14,10,42,20)+ARW(146,10,118,20)+ARW(14,80,42,70)+ARW(146,80,118,70),
+ dzoom:`<rect class="d" x="58" y="22" width="44" height="50"/>`+ARW(56,24,22,10)+ARW(104,24,138,10)+ARW(56,70,22,82)+ARW(104,70,138,82),
+ rack:`<circle class="o" cx="44" cy="58" r="3"/>`+`<path d="M50 55 Q78 30 104 38"/>`+HEAD(108,39.5,0.35)+`<circle class="o" cx="112" cy="40" r="3"/>`,
+ handheld:`<path d="M80 82 L74 74 L86 66 L74 58 L86 50 L74 42 L82 34"/>`+HEAD(82,26,-1.5),
+ reveal:`<line class="d" x1="26" y1="8" x2="26" y2="82"/>`+ARW(36,45,118,45)
+});
+const MOVEG=new Set(['pan','tilt','roll','whip','dolly','truck','ped','crane','arc','follow','drone','zoom','dzoom','rack','handheld','reveal']);
+const st=(p,a,b)=>{const t=Math.min(1,Math.max(0,(p-a)/(b-a)));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const DC={bg:'#f6f3ee',ln:'#e9e4db',tx:'#7b736a',pp:'#c2253f',cam:'#1d1b18',path:'#a69d92'};
+function camG(x,y,a,f,L){const r=Math.PI/180,p1=[x+L*Math.cos((a-f/2)*r),y+L*Math.sin((a-f/2)*r)],p2=[x+L*Math.cos((a+f/2)*r),y+L*Math.sin((a+f/2)*r)];
+ return`<polygon points="${x},${y} ${p1} ${p2}" fill="rgba(194,37,63,.16)" stroke="rgba(194,37,63,.55)" stroke-width="1.2"/><g transform="translate(${x} ${y}) rotate(${a})"><rect x="-10" y="-7" width="15" height="14" rx="3" fill="${DC.cam}"/><rect x="4" y="-4.5" width="7" height="9" rx="1.5" fill="${DC.cam}"/></g>`}
+function manT(x,y,a=90,c=DC.pp,o=1){const r=Math.PI/180;return`<g opacity="${o}"><circle cx="${x}" cy="${y}" r="10" fill="${c}"/><circle cx="${x+7*Math.cos(a*r)}" cy="${y+7*Math.sin(a*r)}" r="2.6" fill="#fff"/></g>`}
+function manS(x,g=150,c=DC.pp){return`<rect x="${x-8}" y="${g-62}" width="16" height="62" rx="7" fill="${c}"/><circle cx="${x}" cy="${g-73}" r="9" fill="${c}"/>`}
+const dash=d=>`<path d="${d}" fill="none" stroke="${DC.path}" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+const gnd=(y=150)=>`<line x1="0" y1="${y}" x2="320" y2="${y}" stroke="${DC.ln}" stroke-width="2"/>`;
+const DG={
+ pan:p=>{const t=st(p,.05,.95);return dash('M110 60 L210 60')+manT(lerp(110,210,t),60,0)+camG(160,150,lerp(-118,-62,t),46,110)},
+ tilt:p=>{const t=st(p,.05,.85);return['side',gnd()+manS(225)+camG(80,105,lerp(24,-14,t),28,150)]},
+ roll:p=>{const t=st(p,.02,.98),ang=lerp(-35,55,t);return['front',`<g transform="translate(160 90) rotate(${ang})"><rect x="-80" y="-45" width="160" height="90" rx="6" fill="none" stroke="${DC.pp}" stroke-width="2.4"/><line x1="-80" y1="0" x2="80" y2="0" stroke="${DC.ln}" stroke-width="1.5" stroke-dasharray="4 5"/></g><circle cx="160" cy="90" r="16" fill="${DC.cam}"/><circle cx="160" cy="90" r="8" fill="#4a4038"/>`]},
+ whip:p=>{const t=st(p,.36,.5);return manT(105,55,90,'#6b7a5e')+manT(215,55,90)+camG(160,150,lerp(-118,-62,t),40,115)},
+ dolly:p=>{const t=st(p,.03,.97);return dash('M160 160 L160 98')+manT(160,45)+camG(160,lerp(160,98,t),-90,40,lerp(115,55,t))},
+ truck:p=>{const t=st(p,.03,.97);return dash('M95 145 L225 145')+manT(150,55,0)+camG(lerp(95,225,t),145,-90,48,90)},
+ ped:p=>{const t=st(p,.05,.9);return['side',gnd()+dash('M80 138 L80 84')+`<rect x="150" y="122" width="40" height="6" rx="2" fill="${DC.ln}"/>`+manS(225)+camG(80,lerp(138,84,t),0,26,150)]},
+ crane:p=>{const t=st(p,.05,.95),ax=lerp(150,110,t),ay=lerp(100,30,t);return['side',gnd()+dash('M150 100 Q140 40 110 30')+`<line x1="40" y1="150" x2="40" y2="110" stroke="${DC.cam}" stroke-width="5"/><line x1="40" y1="110" x2="${ax}" y2="${ay}" stroke="${DC.cam}" stroke-width="4" stroke-linecap="round"/>`+manS(250)+camG(ax,ay,lerp(4,30,t),30,150)]},
+ arc:p=>{const t=st(p,.03,.97),th=lerp(90,160,t)*Math.PI/180,x=160+75*Math.cos(th),y=75+75*Math.sin(th);return dash('M160 150 A75 75 0 0 1 89.5 100.7')+manT(160,75)+camG(x,y,th*180/Math.PI+180,40,60)},
+ follow:p=>{const t=st(p,.02,.98);return dash('M160 50 L160 165')+manT(160,lerp(55,100,t),90)+camG(160,lerp(115,168,t),-90,48,90)},
+ drone:p=>{const t=st(p,.02,.98),x=lerp(60,230,t);return['side',gnd(160)+[30,80,130,180,230,280].map(a=>`<circle cx="${a}" cy="150" r="9" fill="#c9d8b5"/><rect x="${a-1.5}" y="150" width="3" height="10" fill="#a8b893"/>`).join('')+dash('M60 40 L230 40')+camG(x,40,32,40,110)+`<line x1="${x-14}" y1="31" x2="${x+10}" y2="31" stroke="${DC.cam}" stroke-width="2"/>`]},
+ zoom:p=>{const t=st(p,.25,.95);return manT(160,55)+camG(160,150,-90,lerp(62,22,t),110)},
+ dzoom:p=>{const t=st(p,.1,.95);return dash('M160 160 L160 110')+manT(160,50)+camG(160,lerp(160,110,t),-90,lerp(22,64,t),lerp(120,70,t))},
+ rack:p=>{const t=st(p,.3,.6),fy=lerp(118,60,t);return`<line x1="80" y1="${fy}" x2="240" y2="${fy}" stroke="${DC.pp}" stroke-width="1.6" stroke-dasharray="3 4"/>`+`<rect x="122" y="110" width="16" height="16" rx="4" fill="#fff" stroke="${DC.cam}" stroke-width="2" opacity="${lerp(1,.45,t)}"/>`+manT(195,55,90,DC.pp,lerp(.45,1,t))+camG(160,160,-90,44,120)},
+ handheld:p=>{const t=st(p,.02,.98),j=Math.sin(p*60)*4+Math.sin(p*23)*3;return manT(160+Math.sin(p*9)*6,lerp(95,30,t),-90)+camG(160+j,lerp(160,100,t),-90+Math.sin(p*37)*5,44,80)},
+ reveal:p=>{const t=st(p,.03,.9);return`<rect x="40" y="100" width="130" height="12" rx="2" fill="#d8d1c6"/>`+dash('M95 150 L230 150')+manT(150,55)+camG(lerp(95,230,t),150,lerp(-60,-110,t),44,110)}
+};
+const LBL=(t)=>`<text x="308" y="168" text-anchor="end" font-size="11" font-weight="700" fill="${DC.pp}">${t}</text>`;
+Object.assign(DG,{
+ slider:p=>{const t=st((p*2)%2<1?p*2%1:1-(p*2%1),.05,.95);return`<rect x="110" y="141" width="100" height="8" rx="4" fill="#d8d1c6"/>`+manT(160,55)+camG(lerp(122,198,t),145,-90,44,95)},
+ steadi:p=>{const t=st(p,.02,.98)*.72,P=u=>[160+55*Math.sin(u*Math.PI*1.5),176-146*u],pl=k=>Array.from({length:21},(_,i)=>{const[x,y]=P(i/20);return`${x+k},${y}`}).join(' ');const[sx,sy]=P(Math.min(1,t+.3)),[cx,cy]=P(t),[nx,ny]=P(Math.min(1,t+.06));const a=Math.atan2(ny-cy,nx-cx)*180/Math.PI;return`<polyline points="${pl(-58)}" fill="none" stroke="#d8d1c6" stroke-width="8"/><polyline points="${pl(58)}" fill="none" stroke="#d8d1c6" stroke-width="8"/><polyline points="${pl(0)}" fill="none" stroke="${DC.path}" stroke-width="1.6" stroke-dasharray="5 5"/>`+manT(sx,sy,a)+camG(cx,cy,a,44,55)},
+ snorri:p=>{const t=st(p,.02,.98),y=lerp(140,60,t);return[40,90,230,280].map((x,i)=>`<circle cx="${x}" cy="${((i*47+t*240)%220)-20}" r="9" fill="#e2dcd2"/>`).join('')+manT(160,y,-90)+`<line x1="160" y1="${y-10}" x2="160" y2="${y-30}" stroke="${DC.cam}" stroke-width="3"/>`+camG(160,y-36,90,50,26)},
+ carmount:p=>{const t=st(p,.0,1),x=lerp(-20,250,t);return`<rect x="0" y="62" width="320" height="76" fill="#ebe6de"/><line x1="0" y1="100" x2="320" y2="100" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/><g><rect x="${x-40}" y="76" width="96" height="44" rx="12" fill="#5b6b7d"/><rect x="${x+6}" y="80" width="18" height="36" rx="4" fill="#a9bfd3"/>`+manT(x-6,90,0,DC.pp)+`</g>`+camG(x+46,90,180,46,38)},
+ crash:p=>{const t=st(p,.4,.47);return manT(160,55)+camG(160,150,-90,lerp(64,14,t),110)+LBL(t>.5?'한순간에 확!':'')},
+ longtake:p=>{const t=st(p,.02,.98),pts=[[40,160],[40,60],[140,60],[140,130],[270,130],[270,40]],seg=pts.length-1,f=t*seg,i=Math.min(seg-1,Math.floor(f)),u=f-i,[x0,y0]=pts[i],[x1,y1]=pts[i+1],cx=lerp(x0,x1,u),cy=lerp(y0,y1,u),a=Math.atan2(y1-y0,x1-x0)*180/Math.PI;const g2=Math.min(seg,f+.55),j=Math.min(seg-1,Math.floor(g2)),v=g2-j,sx=lerp(pts[j][0],pts[j+1][0],v),sy=lerp(pts[j][1],pts[j+1][1],v);return`<path d="M0 100 H95 M190 0 V95 M190 165 V180 M95 180 V100 M215 180 V95 H320" fill="none" stroke="#d8d1c6" stroke-width="6"/>`+dash('M40 160 V60 H140 V130 H270 V40')+manT(sx,sy,a)+camG(cx,cy,a,40,40)+LBL('컷 없이 한 번에')},
+ slowmo:p=>{const x=lerp(70,250,(p*.25+.4)%1);return dash('M60 60 H260')+manT(x,60,0)+camG(160,150,-90,56,105)+LBL('5배 느리게 재생')},
+ timelapse:p=>{const t=p,th=Math.PI*(1-t),sx=160+120*Math.cos(th),sy=150-110*Math.sin(th);return['side',gnd()+`<path d="M40 150 A120 110 0 0 1 280 150" fill="none" stroke="${DC.path}" stroke-width="1.4" stroke-dasharray="4 5"/><circle cx="${sx}" cy="${sy}" r="11" fill="#f2a14a"/>`+manS(200)+`<line x1="70" y1="150" x2="70" y2="118" stroke="${DC.cam}" stroke-width="3"/>`+camG(70,112,-8,34,120)+LBL('몇 시간을 몇 초로')]},
+ ramp:p=>{const u=p<.35?p/.35*.55:p<.7?.55+(p-.35)/.35*.1:.65+(p-.7)/.3*.35;return dash('M60 60 H260')+manT(lerp(60,260,u),60,0)+camG(160,150,-90,56,105)+LBL(p<.35?'빠르게':p<.7?'느리게':'다시 빠르게')}
+});
+/* 조명 배치도 (코드로 그림) */
+const LC={w:'#ffc65c',o:'#ffb35c',t:'#3fd0c9',b:'#6d9dff',m:'#ff4fa3',c:'#41e0ff',p:'#a46bff',s:'#ffcf6b'};
+const SUB=[160,76];
+const lpos=(a,r,o=SUB)=>{const q=a*Math.PI/180;return[o[0]-r*Math.sin(q)*1.15,o[1]+r*Math.cos(q)*.78]};
+function beam(x,y,tx,ty,spread,col,op,len){const a=Math.atan2(ty-y,tx-x),d=len||Math.hypot(tx-x,ty-y)+26,s=spread*Math.PI/360;return`<polygon points="${x},${y} ${x+d*Math.cos(a-s)},${y+d*Math.sin(a-s)} ${x+d*Math.cos(a+s)},${y+d*Math.sin(a+s)}" fill="${col}" opacity="${op}"/>`}
+function dev(t,x,y,tx,ty,col){const a=Math.atan2(ty-y,tx-x)*180/Math.PI,g=b=>`<g transform="translate(${x} ${y}) rotate(${a})">${b}</g>`;
+ if(t==='soft')return g(`<rect x="-6" y="-15" width="9" height="30" rx="2" fill="#1d1b18"/><rect x="2" y="-13" width="3" height="26" fill="${col}"/>`);
+ if(t==='spot')return g(`<rect x="-9" y="-6" width="13" height="12" rx="3" fill="#1d1b18"/><polygon points="4,-6 10,-9 10,9 4,6" fill="#1d1b18"/><circle cx="6" cy="0" r="3.2" fill="${col}"/>`);
+ if(t==='led')return g(`<rect x="-4" y="-7" width="7" height="14" rx="2" fill="#1d1b18"/><rect x="2" y="-5" width="2.5" height="10" fill="${col}"/>`);
+ if(t==='refl')return g(`<rect x="-2" y="-16" width="5" height="32" rx="2" fill="#fff" stroke="#a69d92" stroke-width="1.2"/>`);
+ if(t==='neg')return g(`<rect x="-2" y="-16" width="5" height="32" rx="1" fill="#1b1a18"/>`);
+ if(t==='sun')return`<circle cx="${x}" cy="${y}" r="13" fill="${col}"/>`+[0,45,90,135,180,225,270,315].map(k=>{const q=k*Math.PI/180;return`<line x1="${x+17*Math.cos(q)}" y1="${y+17*Math.sin(q)}" x2="${x+22*Math.cos(q)}" y2="${y+22*Math.sin(q)}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`}).join('');
+ if(t==='tv')return g(`<rect x="-3" y="-15" width="6" height="30" rx="1.5" fill="#1d1b18"/><rect x="2" y="-13" width="2" height="26" fill="${col}"/>`);
+ if(t==='lamp')return`<circle cx="${x}" cy="${y}" r="10" fill="${col}" stroke="#c99a5b" stroke-width="2"/><circle cx="${x}" cy="${y}" r="3" fill="#c99a5b"/>`;
+ if(t==='top')return`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#1d1b18" stroke-width="3" stroke-dasharray="5 4"/>`;
+ return''}
+let LDK=0;const lab=(x,y,t,anc='middle')=>`<text x="${x}" y="${Math.min(158,Math.max(14,y))}" text-anchor="${anc}" font-size="10.5" font-weight="800" fill="${LDK?'#f2efea':'#4a4038'}" paint-order="stroke" stroke="${LDK?'#22201d':'#f6f3ee'}" stroke-width="3" stroke-linejoin="round">${t}</text>`;
+/* spec: L:[{t,a,r,c,w,l,sp,tg}], wall, bg, face, key(a for shading), sh(hard|soft|none), dark, extra(p) */
+const LD={
+ three:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키 · 위 30°'},{t:'soft',a:-45,r:72,c:LC.w,w:.3,l:'필 · 1/4'},{t:'spot',a:-150,r:62,c:LC.w,w:.8,l:'백 · 위 45°'}],key:45},
+ key:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키 · 위 30°'}],key:45,sh:'soft'},
+ fill:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키'},{t:'soft',a:-45,r:72,c:LC.w,w:.45,l:'필 · 1/2~1/8'}],key:45,shd:.25},
+ back:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키'},{t:'spot',a:-150,r:62,c:LC.w,w:1,l:'백 · 키보다 밝게'}],key:45,rim:1},
+ bgl:{wall:1,L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키'},{t:'spot',a:178,r:38,c:LC.w,w:.9,l:'배경 조명',tg:[160,22],sp:60}],key:45,glow:[160,22,LC.w]},
+ kicker:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키'},{t:'spot',a:-135,r:66,c:LC.w,w:.9,l:'키커 · 뒤 135°'}],key:45,rim:1},
+ catch:{L:[{t:'soft',a:30,r:74,c:LC.w,w:1,l:'키'},{t:'led',a:0,r:56,c:LC.w,w:.5,l:'아이라이트',sp:20}],key:30,eye:1},
+ bounce:{L:[{t:'spot',a:45,r:76,c:LC.w,w:1,l:'키'},{t:'refl',a:-50,r:52,c:LC.w,w:.4,l:'반사판'}],key:45,shd:.25,bnc:1},
+ negfill:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키'},{t:'neg',a:-55,r:36,c:'#000',w:0,l:'검은 판'}],key:45,shd:.75},
+ cross:{two:1,L:[{t:'spot',a:0,r:0,c:LC.w,w:.9,l:'조명 A',at:[70,36],tg:[205,76]},{t:'spot',a:0,r:0,c:LC.w,w:.9,l:'조명 B',at:[250,36],tg:[115,76]}]},
+ rembrandt:{L:[{t:'soft',a:45,r:72,c:LC.w,w:1,l:'키 · 위 45°'},{t:'soft',a:-45,r:72,c:LC.w,w:.12,l:'필 아주 약하게'}],key:45,shd:.6},
+ loop:{L:[{t:'soft',a:30,r:74,c:LC.w,w:1,l:'키 · 위 30°'},{t:'soft',a:-40,r:72,c:LC.w,w:.25,l:'필 약하게'}],key:30,shd:.45},
+ butterfly:{L:[{t:'soft',a:0,r:60,c:LC.w,w:1,l:'키 정면 · 위 45~60°'}],key:0,shd:.2},
+ split:{L:[{t:'spot',a:-90,r:66,c:LC.w,w:1,l:'키 · 옆 90°'}],key:-90,shd:.8},
+ broad:{face:55,L:[{t:'soft',a:62,r:72,c:LC.w,w:1,l:'키 · 카메라 쪽 뺨'}],key:62,shd:.55},
+ short:{face:-55,L:[{t:'soft',a:58,r:72,c:LC.w,w:1,l:'키 · 먼 쪽 뺨'}],key:58,shd:.55},
+ clamshell:{L:[{t:'soft',a:0,r:66,c:LC.w,w:1,l:'키 · 정면 위 45°'},{t:'refl',a:0,r:32,c:LC.w,w:.4,l:'반사판 · 아래',ly:13}],key:0,shd:.1,bnc:1},
+ highkey:{wall:1,bright:1,L:[{t:'soft',a:35,r:72,c:LC.w,w:1,l:'키'},{t:'soft',a:-35,r:72,c:LC.w,w:.9,l:'필'},{t:'spot',a:0,r:0,at:[60,40],tg:[95,22],c:LC.w,w:.8,l:'배경'},{t:'spot',a:0,r:0,at:[260,40],tg:[225,22],c:LC.w,w:.8,l:'배경'}],key:0,shd:.05,sh:'none'},
+ lowkey:{wall:1,dark:1,L:[{t:'spot',a:70,r:66,c:LC.w,w:1,l:'키 · 옆 70°'}],key:70,shd:.85},
+ silhouette:{wall:1,dark:1,L:[{t:'spot',a:0,r:0,at:[110,46],tg:[160,22],c:LC.w,w:1,l:'배경 조명'},{t:'spot',a:0,r:0,at:[210,46],tg:[160,22],c:LC.w,w:1,l:''}],glow:[160,22,LC.w],silh:1,sh:'none'},
+ under:{L:[{t:'spot',a:0,r:36,c:LC.w,w:1,l:'아래 60°에서 위로',sp:30,ly:18}],key:0,shd:.3,sh:'none'},
+ top:{L:[{t:'top',a:0,r:0,at:SUB,c:LC.w,w:0,l:'머리 바로 위',ly:-26}],topl:1,sh:'none',shd:.35},
+ noir:{wall:1,dark:1,L:[{t:'spot',a:50,r:92,c:LC.w,w:1,l:'하드 키 · 옆 50°',sp:26}],blind:1,key:50,shd:.6,sh:'hard'},
+ volume:{dark:1,L:[{t:'spot',a:160,r:78,c:LC.w,w:1,l:'하드 라이트 · 뒤 위',sp:22}],haze:1,rim:1,sh:'none'},
+ flicker:{dark:1,L:[{t:'tv',a:-15,r:62,c:LC.b,w:1,l:'TV · 깜빡임',sp:60,fl:1}],key:-15,shd:.5,sh:'none'},
+ hard:{L:[{t:'spot',a:45,r:100,c:LC.w,w:1,l:'작은 광원 · 멀리',sp:14}],key:45,shd:.6,sh:'hard'},
+ soft:{L:[{t:'soft',a:45,r:46,c:LC.w,w:1,l:'큰 광원 · 가까이',sp:70,big:1}],key:45,shd:.3,sh:'soft'},
+ window:{win:'left',L:[{t:'soft',a:0,r:0,at:[30,76],c:LC.w,w:.9,l:'창 · 옆 80°',sp:60,hide:1},{t:'refl',a:-80,r:52,c:LC.w,w:.35,l:'반사판'}],key:80,shd:.35,bnc:1},
+ practical:{dark:1,L:[{t:'lamp',a:0,r:0,at:[88,44],c:LC.o,w:.5,l:'화면 속 스탠드',sp:80},{t:'soft',a:50,r:70,c:LC.o,w:.9,l:'같은 방향 키'}],key:50,shd:.5},
+ motivated:{win:'left',L:[{t:'soft',a:62,r:76,c:LC.w,w:1,l:'키 · 화면 밖에 숨김',dash:1}],key:62,shd:.45},
+ teal:{wall:1,L:[{t:'soft',a:45,r:72,c:LC.o,w:1,l:'키 3200K'},{t:'spot',a:-150,r:62,c:LC.t,w:.9,l:'림 청록'},{t:'spot',a:0,r:0,at:[250,42],tg:[200,22],c:LC.t,w:.8,l:'배경 청록'}],key:45,glow:[190,22,LC.t],rim:1,rimc:LC.t},
+ goldhr:{out:1,L:[{t:'sun',a:-75,r:118,c:'#f4a340',w:.9,l:'해 · 아주 낮게',sp:40}],key:-75,shd:.5,sh:'long'},
+ bluehr:{out:1,sky:'#6f8fc7',L:[],l0:'해 진 뒤 · 하늘 전체가 광원',shd:.15,sh:'none'},
+ contre:{out:1,L:[{t:'sun',a:168,r:78,c:'#f6b14a',w:.9,l:'해 · 뒤 160°',sp:40},{t:'refl',a:0,r:44,c:LC.w,w:.35,l:'반사판',ly:16}],rim:1,rimc:'#f6b14a',bnc:1,shd:.2},
+ gel:{wall:1,dark:1,L:[{t:'spot',a:45,r:70,c:LC.m,w:1,l:'키 마젠타'},{t:'spot',a:-150,r:62,c:LC.c,w:.9,l:'림 시안'},{t:'spot',a:0,r:0,at:[255,42],tg:[200,22],c:LC.p,w:.9,l:'배경 보라'}],key:45,glow:[180,22,LC.p],rim:1,rimc:LC.c},
+ moon:{dark:1,win:'left',L:[{t:'spot',a:60,r:76,c:LC.b,w:.6,l:'키 · 파란 젤 · 약하게'}],key:60,shd:.55}
+};
+function ldSVG(id,p=.5){const S=LD[id];LDK=S.dark?1:0;let h='',bg=S.out?'#eef0e6':S.dark?'#22201d':'#f6f3ee',ink=S.dark?'#cfc8bd':'#7b736a';
+ if(S.sky)bg=S.sky;
+ h+=`<rect width="320" height="180" fill="${bg}"/>`;
+ if(!S.out&&!S.sky)h+=Array.from({length:7},(_,i)=>`<line x1="${i*50+10}" y1="0" x2="${i*50+10}" y2="180" stroke="${S.dark?'#34302c':'#e9e4db'}" stroke-width=".8"/>`).join('');
+ if(S.out&&!S.sky)h+=`<rect y="0" width="320" height="180" fill="#dfe8cf"/>`;
+ if(S.wall)h+=`<rect x="0" y="12" width="320" height="10" fill="${S.bright?'#fffaf0':S.dark?'#1a1917':'#e7e2d9'}"/>`;
+ if(S.glow)h+=`<ellipse cx="${S.glow[0]}" cy="${S.glow[1]+4}" rx="70" ry="12" fill="${S.glow[2]}" opacity=".8"/>`;
+ if(S.win)h+=`<rect x="8" y="34" width="10" height="84" fill="${S.dark?'#4d6b9e':'#dff1ff'}" stroke="${S.dark?'#6d8cc0':'#b8d4e8'}" stroke-width="1.5"/>`;
+ if(S.haze)h+=Array.from({length:40},(_,i)=>`<circle cx="${(i*73)%320}" cy="${(i*41)%180}" r="${1+(i%3)}" fill="#fff" opacity=".12"/>`).join('');
+ const two=S.two,subs=two?[[115,76,0],[205,76,180]]:[[SUB[0],SUB[1],90+(S.face||0)*-1]];
+ // beams
+ let devs='',labs='';
+ for(const l of S.L){const [x,y]=l.at||lpos(l.a,l.r),tg=l.tg||(l.t==='top'?null:SUB);let op=l.w*.42;if(l.fl)op*=.55+.45*Math.abs(Math.sin(p*31)*Math.sin(p*13));
+  if(tg&&l.w>0)h+=beam(x,y,tg[0],tg[1],l.sp||(l.t==='soft'?46:l.t==='refl'?40:24),l.c,op,l.big?120:null);
+  if(l.bnc||l.t==='refl'){} 
+  devs+=l.dash?`<g opacity=".55">${dev(l.t,x,y,tg?tg[0]:x,tg?tg[1]:y-1,l.c)}</g>`:dev(l.t,x,y,tg?tg[0]:x,tg?tg[1]:y-1,l.c);
+  if(l.l){const ly=y+(l.ly!=null?l.ly:(y<SUB[1]?-20:26)),lx=Math.min(300,Math.max(20,x));labs+=lab(lx,ly,l.l,lx<60?'start':lx>260?'end':'middle')}}
+ if(S.haze)h+=`<g opacity=".25">${S.L.map(l=>{const[x,y]=lpos(l.a,l.r);return beam(x,y,SUB[0],SUB[1],34,'#fff',.6,180)}).join('')}</g>`;
+ if(S.blind){const[x,y]=lpos(50,52);h+=`<g transform="translate(${x} ${y}) rotate(${-40})">${[-12,-6,0,6,12].map(k=>`<rect x="-3" y="${k-1.5}" width="6" height="3" fill="#1d1b18"/>`).join('')}</g>`;labs+=lab(x+4,y+22,'블라인드')}
+ // shadows
+ const sh=S.sh||'soft';if(sh!=='none'&&S.key!=null){const q=S.key*Math.PI/180,dx=Math.sin(q),dy=-Math.cos(q),L=sh==='long'?46:sh==='hard'?26:22;const cx=SUB[0]+dx*L,cy=SUB[1]+dy*L*.8,ang=Math.atan2(dy,dx)*180/Math.PI;h+=`<ellipse cx="${cx}" cy="${cy}" rx="${L}" ry="9" transform="rotate(${ang} ${cx} ${cy})" fill="#1b1a18" opacity="${sh==='soft'?.14:.3}" ${sh==='soft'?'filter="url(#lb)"':''}/>`}
+ // subjects
+ for(const[sx,sy,fa]of subs){const fq=fa*Math.PI/180;h+=`<circle cx="${sx}" cy="${sy}" r="12" fill="${S.silh?'#1b1a18':'#c2253f'}"/>`;
+  if(!S.silh&&!two&&S.shd!=null&&S.key!=null){const sa=S.key*Math.PI/180,ang=Math.atan2(-Math.cos(sa),Math.sin(sa))*180/Math.PI;h+=`<path d="M${sx} ${sy-12} A12 12 0 0 1 ${sx} ${sy+12} Z" fill="#1b1a18" opacity="${S.shd}" transform="rotate(${ang} ${sx} ${sy})"/>`}
+  if(S.topl)h+=`<circle cx="${sx}" cy="${sy}" r="6" fill="#fff" opacity=".55"/>`;
+  if(S.rim)h+=`<circle cx="${sx}" cy="${sy}" r="12.5" fill="none" stroke="${S.rimc||'#fff4d6'}" stroke-width="2" opacity=".9"/>`;
+  if(!S.silh)h+=`<circle cx="${sx+8*Math.cos(fq)}" cy="${sy+8*Math.sin(fq)}" r="2.6" fill="#fff"/>`;
+  if(S.eye)h+=`<circle cx="${sx}" cy="${sy+8}" r="1.2" fill="#4a4038"/>`}
+ h+=devs;
+ {const cc=S.dark?'#cfc8bd':'#1d1b18';h+=`<g transform="translate(160 168) rotate(-90)"><rect x="-8" y="-6" width="12" height="12" rx="2.5" fill="${cc}"/><rect x="3" y="-4" width="6" height="8" rx="1.5" fill="${cc}"/></g>`};
+ if(S.l0)labs+=lab(160,140,S.l0);
+ h+=labs+`<text x="12" y="172" font-size="11" font-weight="700" fill="${ink}" paint-order="stroke" stroke="${bg}" stroke-width="3">위에서 본 조명 배치</text>`;
+ return`<svg viewBox="0 0 320 180" aria-hidden="true"><defs><filter id="lb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>${h}</svg>`}
+function dgSVG(id,p){if(LD[id])return ldSVG(id,p);let r=DG[id](p),v='top';if(Array.isArray(r)){v=r[0];r=r[1]}const lb={top:'위에서 본 모습',side:'옆에서 본 모습',front:'카메라 정면'}[v];
+ const grid=v==='top'?Array.from({length:7},(_,i)=>`<line x1="${i*50+10}" y1="0" x2="${i*50+10}" y2="180" stroke="${DC.ln}" stroke-width=".8"/>`).join('')+Array.from({length:4},(_,i)=>`<line x1="0" y1="${i*50+15}" x2="320" y2="${i*50+15}" stroke="${DC.ln}" stroke-width=".8"/>`).join(''):'';
+ return`<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="${DC.bg}"/>${grid}${r}<text x="12" y="20" font-size="11" font-weight="700" fill="${DC.tx}">${lb}</text></svg>`}
+function dgOn(scr,id,on){let o=scr.querySelector('.dgm');if(!on){if(o)o.remove();return}if(!o){o=document.createElement('div');o.className='dgm';o.dataset.id=id;scr.appendChild(o)}dgTick()}
+let dgRun=0;function dgTick(){if(dgRun)return;const f=()=>{const os=document.querySelectorAll('.dgm:not(.dgs)');if(!os.length){dgRun=0;return}os.forEach(o=>{const v=o.parentElement.querySelector('video'),d=v&&v.duration||5,p=v?(v.currentTime%d)/d:(performance.now()/5000)%1;o.innerHTML=dgSVG(o.dataset.id,p)});dgRun=requestAnimationFrame(f)};dgRun=requestAnimationFrame(f)}
 
-const KINDS=[['c','구도'],['m','무빙'],['l','조명'],['ref','숫자'],['terms','용어']];
-const CATS={c:['샷 크기','샷 종류','앵글','구도 규칙','렌즈'],m:['회전','이동','렌즈','연출','속도'],l:['기본 배치','인물 패턴','분위기','빛의 질·색']};
+const KINDS=[['c','구도'],['m','무빙'],['l','조명'],['e','편집'],['ref','숫자'],['terms','용어']];
+const CATS={c:['샷 크기','샷 종류','앵글','구도 규칙','렌즈'],m:['회전','이동','렌즈','연출','속도'],l:['기본 배치','인물 패턴','분위기','빛의 질·색'],e:['기본 컷','전환 효과','이어 붙이기']};
 
 /* [id, 분류, 한글, 영문, 콘티 표기, 설명, 언제, 찍는 법(|), 팁, 배치(조명)] */
 const C=[
 ['els','샷 크기','익스트림 롱 샷','Extreme Long Shot','ELS','인물이 풍경 속 점처럼 작게 보이도록 아주 멀리서 넓게 찍어요. 장소의 규모와 고립감을 한 번에 보여 줘요.','영화의 첫 장면, 여정의 시작이나 끝, 인물이 얼마나 작은지 보여 주고 싶을 때.','광각 렌즈(16~24mm)로 멀리 떨어져서 찍어요.|인물은 삼분할 지점에 작게 둬요.|수평선을 반듯하게 맞춰요.','인물이 너무 작아 안 보이면 밝은 옷이나 역광 실루엣으로 눈에 띄게 해요.'],
 ['ls','샷 크기','롱 샷','Long Shot (Wide Shot)','LS','인물의 전신과 주변 공간이 넉넉하게 함께 들어와요. 누가 어디에 있는지 관객이 바로 알 수 있어요.','장면이 바뀐 직후 공간과 인물의 위치 관계를 알려 줄 때.','인물 머리 위와 발아래로 여유 공간을 크게 남겨요.|배경 소품이 인물을 가리지 않게 동선을 정해요.|35mm 안팎 렌즈로 원근 왜곡을 줄여요.',''],
 ['fs','샷 크기','풀 샷','Full Shot','FS','머리끝부터 발끝까지 인물 전체가 프레임에 꽉 차게 들어와요. 옷차림과 몸짓이 잘 보여요.','춤, 패션, 걷는 동작처럼 몸 전체의 움직임이 중요할 때.','발끝이 잘리지 않게 아래쪽에 조금 여유를 둬요.|카메라 높이는 인물 허리 높이 정도로 맞춰요.|움직임이 크면 한 단계 넓게 잡아요.','발목이나 무릎 같은 관절에서 자르지 않는 게 기본이에요.'],
-['cowboy','샷 크기','카우보이 샷','Cowboy Shot','CS','머리부터 허벅지 중간까지 담아요. 서부극에서 허리에 찬 총이 보이게 찍던 데서 이름이 붙었어요.','인물이 서서 대치하거나, 몸짓과 표정을 함께 보여 줄 때.','프레임 아래를 허벅지 중간에서 잘라요.|무릎이나 손목 같은 관절에서 자르지 않게 해요.|손을 쓰는 동작이면 손이 화면 안에 들어오는지 확인해요.','관절에서 자르면 몸이 잘려 나간 것처럼 어색해 보여요.'],
-['mls','샷 크기','니 샷 (미디엄 롱 샷)','Medium Long Shot','MLS','무릎 위부터 머리까지 담아요. 서부 영화에서 허리춤의 총이 보이게 찍던 데서 아메리칸 샷이라고도 불러요.','인물의 자세와 표정을 함께 보여 주거나 두세 명이 서서 대화할 때.','무릎 바로 위에서 프레임 아래를 잘라요.|헤드룸을 조금만 남겨요.',''],
+['cowboy','샷 크기','카우보이 샷','Cowboy Shot','CS','머리부터 허벅지 중간까지 담아요. 서부극에서 허리에 찬 총이 보이게 찍던 데서 이름이 붙었고, 아메리칸 샷이라고도 불러요.','인물이 서서 대치하거나, 몸짓과 표정을 함께 보여 줄 때.','프레임 아래를 허벅지 중간에서 잘라요.|무릎이나 손목 같은 관절에서 자르지 않게 해요.|손을 쓰는 동작이면 손이 화면 안에 들어오는지 확인해요.','관절에서 자르면 몸이 잘려 나간 것처럼 어색해 보여요.'],
+['mls','샷 크기','니 샷 (미디엄 롱 샷)','Medium Long Shot','MLS','무릎 위부터 머리까지 담아요. 허벅지 중간에서 자르는 카우보이 샷보다 조금 넓어서 서 있는 자세와 표정이 함께 보여요.','인물의 자세와 표정을 함께 보여 주거나 두세 명이 서서 대화할 때.','무릎 바로 위에서 프레임 아래를 잘라요.|헤드룸을 조금만 남겨요.',''],
 ['ms','샷 크기','미디엄 샷 (웨이스트 샷)','Medium Shot','MS','허리 위부터 머리까지 담는, 가장 자주 쓰는 기본 크기예요. 표정과 손동작이 함께 보여요.','인터뷰, 대화, 유튜브 진행처럼 사람이 말하는 장면 대부분.','허리 높이에서 프레임 아래를 잘라요.|눈높이를 화면 위쪽 3분의 1 선에 맞춰요.|50mm 안팎 렌즈로 1.5~2m 거리에서 찍어요.','손이 자주 움직이는 사람이면 한 단계 넓게 잡아 손이 잘리지 않게 해요.'],
 ['mcu','샷 크기','바스트 샷 (미디엄 클로즈업)','Medium Close-Up','MCU','가슴 위부터 머리까지 담아요. 배경보다 인물의 표정과 말투에 눈이 가요.','감정이 실린 대화, 인터뷰의 핵심 답변, 뉴스 앵커.','가슴 중간에서 아래를 잘라요.|헤드룸은 손가락 한두 마디만 남겨요.|85mm 안팎으로 배경을 조금 흐려요.',''],
 ['cu','샷 크기','클로즈업','Close-Up','CU','얼굴이 화면을 거의 다 채워요. 작은 눈빛 변화까지 크게 전달돼요.','감정이 터지는 순간, 결심, 놀람처럼 관객이 인물과 같은 마음이 되어야 할 때.','턱 아래 목이나 어깨선에서 자르고, 정수리는 살짝 잘라도 돼요.|초점은 카메라 쪽 눈에 정확히 맞춰요.|눈에 캐치라이트가 생기는지 확인해요.','너무 자주 쓰면 힘이 빠져요. 가장 중요한 순간에 아껴 써요.'],
@@ -374,7 +532,19 @@ const L=[
 ['gel','빛의 질·색','컬러 젤 (네온)','Colored Gels','GEL','조명 앞에 색 필름을 끼우거나 RGB 조명으로 강한 색을 칠해요. 반대 색 두 가지를 섞으면 네온사인 같은 분위기가 나요.','뮤직비디오, 클럽, 사이버펑크, 게임 방송.','키와 림에 서로 반대 색(마젠타·시안 등)을 줘요.|색이 진할수록 노출이 떨어지니 조명 세기를 올려요.','','키 마젠타 / 림 시안 / 배경 보라'],
 ['moon','빛의 질·색','문라이트 (야간 조명)','Moonlight','MOON','차갑고 푸른 빛을 약하게 비춰 밤처럼 보이게 해요. 실제 밤은 너무 어두워서 조명으로 달빛을 만들어요.','밤 실내외 장면, 꿈, 쓸쓸한 분위기.','높은 위치의 조명에 파란 젤(CTB)을 끼워요.|노출을 한두 스톱 어둡게 잡아요.|화이트 밸런스를 3200K로 두면 데이라이트 조명이 푸르게 보여요.','','키 옆 위 · 파란 젤 · 약하게']
 ];
-const E=[...C.map(r=>mk('c',r)),...M.map(r=>mk('m',r)),...L.map(r=>mk('l',r))];
+const ED=[
+['cut','기본 컷','컷','Cut (Straight Cut)','CUT','앞 샷이 끝나는 순간 다음 샷이 바로 붙어요. 가장 기본이고 가장 많이 쓰는 연결이라 관객은 거의 눈치채지 못해요.','대부분의 장면 연결, 대화 중 샷 바꾸기.','샷 크기나 각도를 확실히 바꿔서 붙여요.|동작이나 대사가 끝나는 지점보다 살짝 앞에서 잘라요.','비슷한 샷끼리 붙이면 점프 컷처럼 튀어 보여요. 30도 법칙을 지켜요.'],
+['jump','기본 컷','점프 컷','Jump Cut','JUMP','같은 각도, 같은 크기의 샷에서 중간 시간을 잘라 내고 붙여요. 인물이 툭툭 순간 이동하듯 튀어서 시간의 흐름이나 불안함을 보여요.','브이로그에서 말 줄이기, 시간 경과, 혼란스러운 감정.','카메라를 그대로 두고 길게 찍어요.|편집에서 중간중간을 잘라 내고 바로 붙여요.|일부러 튀게 쓰는지, 실수처럼 보이는지 구분해요.','실수로 생기면 어색하지만, 리듬을 맞춰 반복하면 스타일이 돼요.'],
+['match','기본 컷','매치 컷','Match Cut','MATCH','앞 샷과 뒤 샷의 모양, 움직임, 색을 맞춰서 이어 붙여요. 전혀 다른 장소나 시간이 자연스럽게 연결되며 의미가 겹쳐 보여요.','시간이나 장소를 훌쩍 건너뛸 때, 두 장면을 은유로 이을 때.','두 샷에서 겹칠 모양이나 동작을 미리 정해요.|화면 속 위치와 크기를 똑같이 맞춰 찍어요.|컷 지점을 동작의 같은 순간에 맞춰요.','둥근 시계에서 둥근 달로 넘어가듯 모양만 맞춰도 효과가 커요.'],
+['action','기본 컷','컷 온 액션','Cut on Action','ACTION','동작이 일어나는 도중에 다음 샷으로 넘어가요. 관객의 눈이 움직임을 따라가서 컷이 거의 보이지 않아요.','문 열기, 앉기, 돌아보기처럼 동작이 있는 모든 장면.','같은 동작을 넓은 샷과 가까운 샷에서 모두 찍어요.|동작이 시작된 직후에 잘라 다음 샷으로 이어요.|두 샷의 동작 속도와 방향을 맞춰요.',''],
+['smash','기본 컷','스매시 컷','Smash Cut','SMASH','조용한 장면에서 갑자기 강렬한 장면으로 확 넘어가요. 예고 없이 분위기를 뒤집어서 놀람이나 웃음을 줘요.','악몽에서 깨는 순간, 코미디의 반전, 공포.','앞 장면을 일부러 조용하고 느리게 끌어요.|다음 장면은 밝기, 색, 소리를 확 다르게 해요.|전환 효과 없이 딱 잘라 붙여요.','소리가 절반이에요. 정적 뒤에 큰 소리가 붙어야 효과가 살아요.'],
+['diss','전환 효과','디졸브','Dissolve','DISS','앞 화면이 서서히 사라지며 다음 화면이 겹쳐 나타나요. 부드럽게 시간이 흐르거나 장소가 바뀌었음을 알려요.','하루가 지남, 회상, 꿈, 감성적인 장면 연결.','두 샷을 1초 안팎으로 겹쳐요.|길게 겹칠수록 느리고 몽환적으로 보여요.|겹치는 동안 두 화면의 밝은 부분이 부딪치지 않게 골라요.',''],
+['fade','전환 효과','페이드 인 / 아웃','Fade In / Out','FADE','화면이 검게 어두워졌다가(페이드 아웃) 검은 화면에서 다음 장면이 밝아져요(페이드 인). 이야기의 큰 마디를 끊어 줘요.','영상의 시작과 끝, 챕터 나누기, 긴 시간 경과.','검은 화면을 0.5~1초 정도 둬요.|감정이 남는 장면 끝에 천천히 써요.','흰색으로 사라지면 화이트 아웃이에요. 환상이나 회상에 자주 써요.'],
+['wipe','전환 효과','와이프','Wipe','WIPE','다음 화면이 선을 따라 밀고 들어오며 앞 화면을 닦아 내듯 바꿔요. 눈에 띄는 전환이라 장난스럽거나 고전적인 느낌이 나요.','예능, 모험 영화, 장면이 크게 바뀔 때.','밀고 들어오는 방향을 정해요.|화면 앞을 사람이나 물건이 지나가는 순간에 맞추면 티 나지 않는 숨은 와이프가 돼요.',''],
+['montage','이어 붙이기','몽타주','Montage','MONT','짧은 샷을 여러 개 빠르게 이어 붙여 긴 시간이나 많은 일을 압축해요. 음악과 함께 쓰는 경우가 많아요.','훈련, 준비, 여행, 관계의 변화를 짧게 보여 줄 때.','샷마다 0.5~2초로 짧게 잘라요.|음악 박자에 맞춰 컷을 붙여요.|처음과 끝 샷으로 변화가 보이게 순서를 정해요.',''],
+['xcut','이어 붙이기','크로스커팅','Cross-cutting','X-CUT','다른 장소에서 동시에 벌어지는 두 사건을 번갈아 보여 줘요. 둘이 곧 만날 것 같은 긴장이 쌓여요.','추격, 구출, 시간 싸움, 두 인물의 평행한 하루.','두 장면을 같은 리듬으로 따로 찍어요.|번갈아 붙이면서 컷 길이를 점점 줄여요.|두 장면이 만나는 순간에 긴장을 풀어요.','컷이 짧아질수록 긴장감이 빠르게 올라가요.']
+];
+const E=[...C.map(r=>mk('c',r)),...M.map(r=>mk('m',r)),...L.map(r=>mk('l',r)),...ED.map(r=>mk('e',r))];
 function mk(kind,[id,cat,ko,en,ab,desc,use,how,tip,set]){return{kind,id,cat,ko,en,ab:ab||'',desc,use,how:how.split('|'),tip,set:set||''}}
 
 const G=[
@@ -382,17 +552,11 @@ const G=[
 ['헤드룸','Headroom','인물 머리 위와 화면 위쪽 끝 사이의 여백이에요.'],
 ['리드룸','Lead Room','인물이 바라보거나 움직이는 방향 앞쪽에 남기는 여백이에요. 룩 룸이라고도 해요.'],
 ['이매지너리 라인','Imaginary Line','마주 보는 두 인물을 잇는 가상의 선이에요. 카메라는 이 선의 한쪽에서만 찍어요. 180도 선, 액션 라인이라고도 해요.'],
-['30도 법칙','30-Degree Rule','같은 인물을 이어 붙일 때 카메라 각도를 30도 이상 바꿔야 화면이 튀지 않아요.'],
 ['시선 일치','Eyeline Match','인물이 바라보는 방향과 다음 컷에 보이는 대상의 위치가 맞아야 자연스럽게 이어져요.'],
-['마스터 샷','Master Shot','장면 전체를 처음부터 끝까지 넓게 한 번에 찍은 샷이에요. 편집의 기준이 돼요.'],
 ['커버리지','Coverage','같은 장면을 여러 크기와 각도로 나눠 찍어 두는 일이에요. 편집할 때 고를 수 있는 재료가 돼요.'],
-['컷어웨이','Cutaway','본 장면에서 잠깐 벗어나 창밖, 손, 소품 같은 다른 대상을 보여 주는 샷이에요.'],
-['점프 컷','Jump Cut','같은 크기와 각도의 샷을 중간을 잘라 이어 붙여 화면이 툭 튀는 편집이에요.'],
-['매치 컷','Match Cut','모양이나 움직임이 비슷한 두 샷을 이어 붙여 자연스럽게 장면을 넘기는 편집이에요.'],
 ['블로킹','Blocking','배우가 어디에 서고 언제 어떻게 움직일지 카메라와 함께 미리 정하는 일이에요.'],
 ['미장센','Mise-en-scène','화면 안에 놓인 배우·소품·조명·색·구도를 연출하는 일을 통틀어 말해요.'],
 ['콘티','Storyboard','촬영할 샷을 순서대로 그림과 설명으로 정리한 계획표예요. 샷 크기는 MS, CU처럼 줄여 적어요.'],
-['롱 테이크','Long Take','컷 없이 길게 이어 찍은 샷이에요. 원 테이크라고도 해요.'],
 ['초점 거리','Focal Length','렌즈의 mm 숫자예요. 작을수록 넓게(광각), 클수록 좁고 크게(망원) 찍혀요.'],
 ['화각','Angle of View','렌즈가 담는 범위의 각도예요. 초점 거리가 짧을수록 넓어요.'],
 ['조리개','Aperture','렌즈 안에서 빛이 들어오는 구멍이에요. f값이 작을수록 크게 열려 밝고 심도가 얕아요.'],
@@ -417,16 +581,27 @@ const G=[
 ['반사판','Reflector','빛을 반사해 그림자를 채우는 판이에요. 흰색, 은색, 금색이 있어요.'],
 ['프레넬','Fresnel','앞에 홈이 파인 렌즈가 달린 조명이에요. 빛을 좁게 모으거나 넓게 퍼뜨릴 수 있어요.'],
 ['플래그','Flag','검은 천을 댄 판으로 빛이 원하지 않는 곳에 닿지 않게 막아요.'],
-['네거티브 필','Negative Fill','검은 천이나 판으로 주변 반사광을 흡수해 그림자를 더 진하게 만드는 방법이에요.'],
 ['젤','Gel','조명 앞에 끼우는 색 필름이에요. CTO는 따뜻하게, CTB는 차갑게 색온도를 바꿔요.'],
 ['고보','Gobo','조명 앞에 두어 창문·나뭇잎 같은 무늬 그림자를 만드는 판이에요.'],
-['캐치라이트','Catchlight','눈동자에 비친 조명의 작은 반사광이에요. 눈이 살아 있어 보여요.'],
 ['스필','Spill','조명이 원래 비추려던 곳 밖으로 새어 나간 빛이에요.'],
-['모티베이티드 라이트','Motivated Light','창문, 전등처럼 장면 안에 빛의 근거가 있는 것처럼 설계한 조명이에요.'],
 ['앰비언트 라이트','Ambient Light','따로 설치하지 않은, 공간에 원래 있는 주변광이에요.'],
-['키커','Kicker','인물 뒤 옆쪽에서 뺨이나 턱선을 살짝 밝히는 보조 조명이에요.'],
 ['짐벌','Gimbal','모터로 흔들림을 잡아 주는 카메라 손잡이예요. 걸으면서도 부드럽게 찍을 수 있어요.'],
-['슬라이더','Slider','짧은 레일 위에서 카메라를 좌우·앞뒤로 미끄러뜨리는 장비예요.'],
+['슬레이트','Slate (Clapperboard)','장면·컷·테이크 번호를 적은 판이에요. 딱 치는 소리로 편집할 때 영상과 소리를 맞춰요.'],
+['테이크','Take','같은 컷을 한 번 찍을 때마다 붙는 번호예요. 잘 나온 테이크를 골라 편집에 써요.'],
+['롤 · 스피드','Roll · Speed','"롤"은 녹화를 시작하라는 신호, "스피드"는 카메라와 녹음이 준비됐다는 대답이에요.'],
+['액션 · 컷','Action · Cut','"액션"에 연기를 시작하고 "컷"에 녹화를 멈춰요. 감독만 외치는 게 원칙이에요.'],
+['픽업','Pick-up','장면 전체가 아니라 틀린 부분이나 빠진 부분만 이어서 다시 찍는 거예요.'],
+['리셋','Reset','다음 테이크를 위해 배우, 소품, 카메라를 처음 위치로 되돌리는 거예요.'],
+['B롤','B-roll','인터뷰나 대사 장면 사이에 끼워 넣는 보조 화면이에요. 공간, 손, 소품 등을 찍어 둬요.'],
+['J컷 · L컷','J-cut · L-cut','소리가 화면보다 먼저 넘어가면 J컷, 화면이 바뀐 뒤에도 앞 소리가 이어지면 L컷이에요. 대화가 자연스러워져요.'],
+['컬러 그레이딩','Color Grading','촬영 뒤 색과 밝기를 다듬어 영상의 분위기를 만드는 작업이에요. 색 보정을 맞춘 뒤에 해요.'],
+['LUT','Look-Up Table','색을 한 번에 바꿔 주는 색 변환표예요. 로그 영상을 보기 좋은 색으로 바꾸거나 정해 둔 룩을 입힐 때 써요.'],
+['로그 촬영','Log Profile','색과 밝기를 일부러 흐리게 기록해 밝은 곳과 어두운 곳의 정보를 최대한 남기는 촬영 방식이에요. 후반에 그레이딩해서 써요.'],
+['크로마키','Chroma Key','초록이나 파란 배경 앞에서 찍고, 그 색만 지워 다른 배경을 합성하는 기법이에요. 그린 스크린이라고도 해요.'],
+['촬영감독','Director of Photography (DP)','카메라와 조명을 책임지고 영상의 화면 스타일을 만드는 사람이에요. 시네마토그래퍼라고도 해요.'],
+['포커스 풀러','Focus Puller','촬영 중 초점 링을 돌려 초점을 맞추는 사람이에요. 1st AC라고도 해요.'],
+['개퍼','Gaffer','조명 팀장이에요. 촬영감독과 상의해 조명 배치와 전기를 책임져요.'],
+['그립','Grip','카메라 지지 장비와 조명 받침, 플래그 같은 장비를 설치하고 옮기는 팀이에요.'],
 ['리그','Rig','카메라에 모니터, 손잡이, 마이크 등을 달기 위한 프레임이에요.']
 ];
 
@@ -437,25 +612,31 @@ const REF=[
 ['색온도','숫자가 낮을수록 주황빛, 높을수록 푸른빛이에요. 카메라 화이트 밸런스를 조명 색온도에 맞추면 흰색이 흰색으로 나와요.','kel',[[1900,'촛불',''],[2700,'가정용 전구','전구색 LED'],[3200,'텅스텐 조명','영상용 텅스텐'],[4000,'주백색','형광등·주백색 LED'],[5600,'한낮 햇빛','데이라이트 영상 조명'],[6500,'흐린 날','주광색 LED'],[7500,'그늘','맑은 날 그늘'],[10000,'푸른 하늘','맑은 날 하늘빛']]],
 ['프레임 레이트와 셔터 속도','셔터 속도를 프레임 레이트의 두 배 분의 1로 맞추는 180도 법칙이에요. 움직임이 가장 자연스럽게 흐려져요.','fps',[['24fps','1/50','영화 (정확히는 1/48)'],['25fps','1/50','유럽식 방송'],['30fps','1/60','국내 방송·유튜브'],['60fps','1/120','부드러운 움직임 (1/125)'],['120fps','1/250','슬로 모션 (1/240)']]],
 ['조리개 f값','한 단계 조일 때마다 들어오는 빛이 절반으로 줄어요. f값이 작을수록 배경이 흐려져요.','fno',[[1.4,'아주 얕은 심도','어두운 곳, 보케'],[2,'얕은 심도','인물 클로즈업'],[2.8,'얕은 편','인터뷰, 브이로그'],[4,'중간','두 사람 장면'],[5.6,'적당히 깊음','여럿이 나오는 장면'],[8,'깊은 심도','풍경, 딥 포커스'],[11,'아주 깊음','풍경, 밝은 낮'],[16,'가장 깊음','한낮 야외, 빛 갈라짐']]],
+['셔터 속도와 움직임 번짐','셔터가 열려 있는 시간이에요. 느릴수록 움직이는 것이 길게 번지고, 빠를수록 딱 멈춰 보여요.','shut',[['1/25','많이 번짐','몽환적인 움직임, 어두운 곳',30],['1/50','자연스러움','24·25fps 기본',14],['1/125','조금 또렷','60fps, 빠른 움직임',7],['1/500','또렷함','물방울, 스포츠',3],['1/2000','딱 멈춤','긴박하게 끊기는 액션',1]]],
+['ISO 감도','카메라가 빛을 얼마나 키워서 받을지 정하는 값이에요. 높일수록 밝아지지만 화면이 자글자글해져요(노이즈).','iso',[[100,'아주 깨끗함','맑은 날 야외'],[400,'깨끗함','밝은 실내'],[800,'조금 보임','저녁 실내 · 많은 카메라의 기본'],[1600,'노이즈 보임','어두운 실내'],[3200,'노이즈 많음','밤거리'],[6400,'거칠어짐','아주 어두운 곳, 기록용']]],
+['노출 삼각형','아래 넷 중 하나만 바꿔도 화면이 똑같이 한 스톱(두 배) 밝아져요. 대신 함께 바뀌는 것이 달라요.','tri',[['조리개','f/4 → f/2.8','배경이 더 흐려져요','◐'],['셔터','1/100 → 1/50','움직임이 더 번져요','◔'],['ISO','400 → 800','노이즈가 조금 늘어요','▦'],['ND 필터','ND8 → ND4','다른 값은 그대로','▣']]],
 ['화면비','가로 : 세로 비율이에요. 넓을수록 영화 같은 느낌이 나요.','ar',[['4:3',4,3,'1.33 · 옛날 TV, 레트로'],['16:9',16,9,'1.78 · 유튜브, 방송 기본'],['1.85:1',1.85,1,'비스타 · 영화'],['2.39:1',2.39,1,'시네마스코프 · 와이드 영화'],['9:16',9,16,'세로 · 쇼츠, 릴스'],['1:1',1,1,'정사각형 · 피드']]],
+['해상도','화면의 가로 × 세로 픽셀 수예요. 높을수록 선명하고, 찍은 뒤 잘라 써도 화질이 버텨요.','res',[['HD',1280,720,'웹 미리보기'],['FHD',1920,1080,'방송 · 유튜브 기본'],['4K UHD',3840,2160,'유튜브 고화질, TV'],['4K DCI',4096,2160,'영화관 기준'],['6K',6144,3456,'잘라 쓰기 · 리프레이밍 여유']]],
 ['조명비','키 라이트로 밝은 쪽과 필 라이트만 닿는 어두운 쪽의 밝기 차이예요. 비율이 클수록 극적이에요.','ratio',[['1:1','0스톱','평평함 · 하이 키'],['2:1','1스톱','부드러운 인물 · 인터뷰'],['4:1','2스톱','드라마 · 영화'],['8:1','3스톱','로우 키 · 누아르']]],
-['ND 필터','빛을 줄여 주는 회색 필터예요. 밝은 낮에도 조리개를 열고 180도 셔터를 지킬 수 있어요.','nd',[['ND2',1,'흐린 날 살짝'],['ND4',2,'실내 창가'],['ND8',3,'흐린 날 야외'],['ND16',4,'맑은 날 그늘'],['ND64',6,'맑은 날 f/2.8 영상'],['ND1000',10,'낮에 장노출']]]
+['ND 필터','빛을 줄여 주는 회색 필터예요. 밝은 낮에도 조리개를 열고 180도 셔터를 지킬 수 있어요.','nd',[['ND2',1,'흐린 날 살짝'],['ND4',2,'실내 창가'],['ND8',3,'흐린 날 야외'],['ND16',4,'맑은 날 그늘'],['ND64',6,'맑은 날 f/2.8 영상'],['ND1000',10,'낮에 장노출']]],
+['하루의 빛 시간표','같은 장소도 시간에 따라 빛의 색과 방향이 완전히 달라요. 야외 촬영은 시간표부터 정해요.','day',[['블루 아워','해 뜨기 전 20~40분','푸르고 그림자 없음','#5b7fb8'],['골든 아워','해 뜬 뒤 1시간','낮고 따뜻한 옆빛, 긴 그림자','#f2a14a'],['한낮','오전 10시~오후 2시','머리 위 하드 라이트, 눈 밑 그림자','#f6efd9'],['골든 아워','해 지기 전 1시간','주황빛 역광, 머리카락이 빛남','#e8823a'],['블루 아워','해 진 뒤 20~40분','짙은 파랑, 도시 불빛과 대비','#33508a'],['밤','그 뒤','인공 조명만, 문라이트로 연출','#1d2238']]]
 ];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nm={c:'구도',m:'무빙',l:'조명'};
+const nm={c:'구도',m:'무빙',l:'조명',e:'편집'};
 let view='c',cat='전체',q='',page=0;const mq=matchMedia('(max-width:600px)');let PER=mq.matches?8:9;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hv=location.hash.slice(1),HM={composition:'c',movement:'m',lighting:'l',numbers:'ref',terms:'terms'};if(HM[hv])view=HM[hv];
+const hv=location.hash.slice(1),HM={composition:'c',movement:'m',lighting:'l',editing:'e',numbers:'ref',terms:'terms'};if(HM[hv])view=HM[hv];
 
 function tc(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return`00:0${h%6}:${String(h%60).padStart(2,'0')}:${String(h%30).padStart(2,'0')}`}
 const lens={c:'35mm · F2.8',m:'35mm · F4',l:'85mm · F2.8'};
-function mon(e,gd){const has=HAS.has(e.id),src=`img/${e.id}.${e.kind==='m'?'mp4':'jpg'}`;
- const media=has?(e.kind==='m'?`<video src="${src}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`:`<img src="${src}" alt="" loading="lazy">`):`<div class="ph"><b>${esc(e.ab||'·')}</b><span>이미지 준비 중</span></div>`;
+const VID=new Set(['m','e']);
+function mon(e,gd){const has=HAS.has(e.id),src=`img/${e.id}.${VID.has(e.kind)?'mp4':'jpg'}`;
+ const media=has?(VID.has(e.kind)?`<video src="${src}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`:`<img src="${src}" alt="" loading="lazy">`):((e.kind==='m'&&DG[e.id])||(e.kind==='l'&&LD[e.id])?`<div class="dgm${gd?'':' dgs'}" data-id="${e.id}">${dgSVG(e.id,.55)}</div>`:`<div class="ph"><b>${esc(e.ab||'·')}</b><span>이미지 준비 중</span></div>`);if(gd&&!has&&(DG[e.id]||LD[e.id]))setTimeout(dgTick,0);
  const g=gd&&has&&GUIDE[e.id]?`<svg class="gd" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">${GUIDE[e.id]}</svg>`:'';return`<div class="scr">${media}${g}</div>`}
 
-$('#nums').innerHTML=[['c','구도'],['m','무빙'],['l','조명']].map(([k,n])=>`<div><b>${E.filter(e=>e.kind===k).length}</b><span>${n}</span></div>`).join('')+`<div><b>${G.length}</b><span>용어</span></div>`;
+$('#nums').innerHTML=[['c','구도'],['m','무빙'],['l','조명'],['e','편집']].map(([k,n])=>`<div><b>${E.filter(e=>e.kind===k).length}</b><span>${n}</span></div>`).join('')+`<div><b>${G.length}</b><span>용어</span></div>`;
 const cnt=k=>k==='ref'?REF.reduce((n,s)=>n+s[3].length,0):k==='terms'?G.length:E.filter(e=>e.kind===k).length;
 $('#tabs').innerHTML=KINDS.map(([k,n])=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===view}">${n}<small>${cnt(k)}</small></button>`).join('');
 
@@ -483,7 +664,7 @@ grid.addEventListener('pointerout',ev=>{const cd=ev.target.closest('.card');if(c
 
 /* 헤더 모니터 */
 let hi=0;const hl=()=>{const k=CATS[view]?view:'c',w=E.filter(e=>HAS.has(e.id));const t=w.filter(e=>e.kind===k);return t.length?t:(w.length?w:E.filter(e=>e.kind===k))};
-function setBts(on){const e=E[cur],sg=$('#dbts');sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===on)));if(SETS.has(e.id)){const im=$('#dfig img');if(im)im.src=`img/${e.id}${on?'_set':''}.jpg`;return}const v=$('#dfig video');if(!v||!BTS.has(e.id))return;const src=`img/${e.id}${on?'_bts':''}.mp4`;if(!v.getAttribute('src').endsWith(src)){v.src=src;if(!reduce)v.play().catch(()=>{})}}
+function setBts(on){const e=E[cur],sg=$('#dbts');sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===on)));if(SETS.has(e.id)){const sc=$('#dfig .scr');if(sc)dgOn(sc,e.id,on===1);return}const sc=$('#dfig .scr');if(sc&&MOVEG.has(e.id))dgOn(sc,e.id,on===1)}
 $('#dbts').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setBts(+b.dataset.v)});
 let gdOn=true;$('#dgd').addEventListener('click',()=>{gdOn=!gdOn;const b=$('#dgd');b.setAttribute('aria-pressed',gdOn);b.querySelector('b').textContent=gdOn?'ON':'OFF';b.closest('.dfw').classList.toggle('nog',!gdOn)});
 let bag=[];function rnd(n){if(n<2)return 0;if(!bag.length||bag.some(i=>i>=n)){bag=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}if(bag[bag.length-1]===hi)bag.unshift(bag.pop())}return bag.pop()}
@@ -491,12 +672,17 @@ function hero(s){const Lh=hl();bag=s?bag:[];hi=rnd(Lh.length);const e=Lh[hi];con
 $('#plate').addEventListener('click',()=>open(E.indexOf(hl()[hi])));
 
 /* 숫자 · 용어 */
-function pvRef(kind,r){if(kind==='lens'){const a=2*Math.atan(18/r[0]),x=Math.sin(a/2)*56,y=Math.cos(a/2)*56;return`<svg width="80" height="62" viewBox="0 0 80 62" aria-hidden="true"><path d="M40 60 L${40-x} ${60-y} A56 56 0 0 1 ${40+x} ${60-y} Z" fill="#ff8593" opacity=".6"/><circle cx="40" cy="60" r="3" fill="currentColor"/></svg>`}
+function pvRef(kind,r){if(kind==='lens'){const a=2*Math.atan(18/r[0]),x=Math.sin(a/2)*56,y=Math.cos(a/2)*56;return`<svg width="80" height="62" viewBox="0 0 80 62" aria-hidden="true"><path d="M40 60 L${40-x} ${60-y} A56 56 0 0 1 ${40+x} ${60-y} Z" fill="#c2253f" opacity=".6"/><circle cx="40" cy="60" r="3" fill="currentColor"/></svg>`}
  if(kind==='kel')return`<span class="sw" style="background:${kel(r[0])}"></span>`;
- if(kind==='fno'){const d=Math.round(44/r[0]*1.4)+6;return`<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" opacity=".25" stroke-width="2"/><circle cx="30" cy="30" r="${Math.min(26,d/2)}" fill="#ff8593"/></svg>`}
+ if(kind==='fno'){const d=Math.round(44/r[0]*1.4)+6;return`<svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" opacity=".25" stroke-width="2"/><circle cx="30" cy="30" r="${Math.min(26,d/2)}" fill="#c2253f"/></svg>`}
  if(kind==='ar'){const s=56/Math.max(r[1],r[2]);return`<span style="display:block;width:${r[1]*s}px;height:${r[2]*s}px;background:var(--plate);border:1.5px solid var(--band);border-radius:3px"></span>`}
  if(kind==='ratio'){const n=+r[0].split(':')[0],d=Math.round(235/Math.sqrt(n));return`<span class="sw" style="border-radius:50%;background:linear-gradient(90deg,#f2c3a0 50%,rgb(${d},${Math.round(d*.72)},${Math.round(d*.58)}) 50%)"></span>`}
  if(kind==='nd'){const g=Math.round(235*Math.pow(.5,r[1]/2.2));return`<span class="sw" style="background:rgb(${g},${g},${g})"></span>`}
+ if(kind==='shut'){const w=Math.min(56,16+r[3]*1.35);return`<svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="sg${r[3]}" x1="0" x2="1"><stop offset="0" stop-color="#c2253f" stop-opacity="0"/><stop offset="1" stop-color="#c2253f"/></linearGradient></defs><rect x="${58-w}" y="12" width="${w}" height="16" rx="8" fill="url(#sg${r[3]})"/><circle cx="50" cy="20" r="8" fill="#c2253f"/></svg>`}
+ if(kind==='iso'){const o=Math.min(.95,Math.log2(r[0]/100)/6*0.9+.06).toFixed(2);return`<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><filter id="nz${r[0]}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="${r[0]}"/><feColorMatrix type="saturate" values="0"/></filter><rect width="56" height="56" rx="12" fill="#8a8178"/><rect width="56" height="56" rx="12" filter="url(#nz${r[0]})" opacity="${o}"/></svg>`}
+ if(kind==='tri')return`<span style="font-size:30px;line-height:1;color:var(--band)">${r[3]}</span>`;
+ if(kind==='res'){const sc=56/6144;return`<span style="display:block;width:${Math.max(10,r[1]*sc)}px;height:${Math.max(6,r[2]*sc)}px;background:var(--plate);border:1.5px solid var(--band);border-radius:3px"></span>`}
+ if(kind==='day')return`<span class="sw" style="background:${r[3]}"></span>`;
  return'<span style="font-size:28px;font-weight:900;color:var(--band)">◷</span>'}
 function refCard(kind,r){let b,v,m;
  if(kind==='lens'){b=r[0]+'mm';v=`화각 ${Math.round(2*Math.atan(18/r[0])*180/Math.PI)}°`;m=[r[1],r[2]]}
@@ -505,6 +691,10 @@ function refCard(kind,r){let b,v,m;
  else if(kind==='fps'){b=r[0];v='셔터 '+r[1];m=[r[2]]}
  else if(kind==='ar'){b=r[0];v=r[3].split(' · ')[0];m=[r[3].split(' · ')[1]]}
  else if(kind==='ratio'){b=r[0];v=r[1]+' 차이';m=[r[2]]}
+ else if(kind==='shut'||kind==='tri'){b=r[0];v=r[1];m=[r[2]]}
+ else if(kind==='iso'){b='ISO '+r[0];v=r[1];m=[r[2]]}
+ else if(kind==='res'){b=r[0];v=`${r[1]} × ${r[2]}`;m=[r[3]]}
+ else if(kind==='day'){b=r[0];v=r[1];m=[r[2]]}
  else{b=r[0];v=r[1]+'스톱 감소';m=[r[2]]}
  const cp=kind==='fps'?`${b} · ${r[1]}`:b;
  return{h:`<button class="sz" data-cp="${esc(cp)}"><span class="ok">복사됨</span><span class="pv">${pvRef(kind,r)}</span><b>${esc(b)}</b><span class="v">${esc(v)}</span>${m.filter(Boolean).map(x=>`<span class="m">${esc(x)}</span>`).join('')}</button>`,t:(b+v+m.join('')).toLowerCase()}}
@@ -520,7 +710,7 @@ const TK=G.map((g,i)=>[g[0],i]).filter(x=>!NOL.has(x[0])).sort((a,b)=>b[0].lengt
 function link(t,seen){let o=esc(t);for(const[k,i]of TK){if(seen.has(i))continue;const p=o.indexOf(k);if(p<0)continue;o=o.slice(0,p)+'\u0001'+i+'\u0002'+o.slice(p+k.length);seen.add(i)}return o.replace(/\u0001(\d+)\u0002/g,(m,i)=>`<button class="term" data-t="${i}">${G[+i][0]}</button>`)}
 const list=()=>E.filter(e=>e.kind===E[cur].kind);
 function open(i){tp.hidden=true;cur=i;const e=E[i],seen=new Set();
- $('#dfig').innerHTML=mon(e,1);const gb=$('#dgd');gb.hidden=!(HAS.has(e.id)&&GUIDE[e.id]);const sg=$('#dbts');sg.hidden=!(BTS.has(e.id)||SETS.has(e.id));const lb=SETS.has(e.id)?['결과 사진','조명 배치']:['결과 화면','촬영 현장'];sg.querySelectorAll('button').forEach((b,k)=>b.textContent=lb[k]);setBts(0);const v=$('#dfig video');if(v&&!reduce)v.play().catch(()=>{});
+ $('#dfig').innerHTML=mon(e,1);const gb=$('#dgd');gb.hidden=!(HAS.has(e.id)&&GUIDE[e.id]);const sg=$('#dbts');gb.firstChild.textContent=e.kind==='m'?'움직임 표시 ':'안내선 ';sg.hidden=!(MOVEG.has(e.id)&&HAS.has(e.id)||SETS.has(e.id));const lb=SETS.has(e.id)?['결과 사진','조명 배치']:['결과 화면','카메라 동선'];sg.querySelectorAll('button').forEach((b,k)=>b.textContent=lb[k]);setBts(0);const v=$('#dfig video');if(v&&!reduce)v.play().catch(()=>{});
  $('#dcat').textContent=nm[e.kind]+' · '+e.cat;$('#dT').textContent=e.ko;$('#dE').textContent=e.en;
  $('#dAb').textContent=e.ab||'—';$('#dAb').hidden=!e.ab;$('#dcp').hidden=!e.ab;$('#dcp').textContent='콘티 표기 복사';
  $('#dD').innerHTML=link(e.desc,seen);$('#dU').innerHTML=link(e.use,seen);$('#dH').innerHTML=e.how.map(h=>`<li>${link(h,seen)}</li>`).join('');
@@ -535,18 +725,18 @@ $('#dprev').addEventListener('click',()=>move(-1));$('#dnext').addEventListener(
 $('#dcp').addEventListener('click',async()=>{const e=E[cur];try{await navigator.clipboard.writeText(`${e.ab} · ${e.ko} (${e.en})`);$('#dcp').textContent='복사됨'}catch(err){$('#dcp').textContent='복사할 수 없어요'}});
 sheet.addEventListener('click',ev=>{const b=ev.target.closest('.term');if(!b){if(!ev.target.closest('.tpop'))tp.hidden=true;return}const g=G[+b.dataset.t];$('#tpn').textContent=g[0];$('#tpe').textContent=g[1];$('#tpd').textContent=g[2];tp.hidden=false;const sr=sheet.getBoundingClientRect(),br=b.getBoundingClientRect();tp.style.left=Math.max(12,Math.min(br.left-sr.left,sr.width-tp.offsetWidth-12))+'px';tp.style.top=(br.bottom-sr.top+sheet.scrollTop+6)+'px'});
 document.addEventListener('keydown',ev=>{if(dlg.hidden)return;if(ev.key==='Escape'){if(!tp.hidden){tp.hidden=true;return}close()}else if(ev.key==='ArrowRight')move(1);else if(ev.key==='ArrowLeft')move(-1)});
-const PAIR={group:'two',mirror:'pov',macro:'ecu',diopter:'deep',snorri:'handheld',carmount:'truck',cross:'three',flicker:'practical',cowboy:'mls',master:'est',reaction:'srs',cutaway:'ins',rule30:'rule180',fisheye:'wide',anamorph:'normal',tiltshift:'shallow',slider:'truck',steadi:'follow',crash:'zoom',longtake:'steadi',slowmo:'ramp',timelapse:'slowmo',ramp:'slowmo',kicker:'back',catch:'key',bounce:'negfill',negfill:'bounce',volume:'hard',motivated:'practical',bluehr:'goldhr',contre:'silhouette',els:'ls',ls:'fs',fs:'mls',mls:'ms',ms:'mcu',mcu:'cu',cu:'ecu',ecu:'cu',est:'ls',two:'ots',ots:'two',pov:'ots',ins:'cu',srs:'ots',eye:'high',high:'low',low:'high',bird:'worm',worm:'bird',dutch:'eye',thirds:'center',center:'thirds',spiral:'thirds',lead:'vp',vp:'lead',frame:'layers',headroom:'leadroom',leadroom:'headroom',neg:'thirds',layers:'frame',diag:'lead',rule180:'srs',wide:'tele',tele:'wide',normal:'wide',shallow:'deep',deep:'shallow',pan:'tilt',tilt:'pan',roll:'pan',whip:'pan',dolly:'zoom',zoom:'dolly',truck:'pan',ped:'tilt',crane:'ped',arc:'truck',follow:'truck',drone:'crane',dzoom:'dolly',rack:'zoom',handheld:'follow',reveal:'dolly',three:'key',key:'fill',fill:'key',back:'bgl',bgl:'back',rembrandt:'loop',loop:'rembrandt',butterfly:'clamshell',clamshell:'butterfly',split:'rembrandt',broad:'short',short:'broad',highkey:'lowkey',lowkey:'highkey',silhouette:'back',under:'top',top:'under',noir:'hard',hard:'soft',soft:'hard',window:'soft',practical:'motivated',teal:'gel',gel:'teal',goldhr:'bluehr',moon:'practical'};
+const PAIR={cut:'jump',jump:'cut',match:'action',action:'match',smash:'cut',diss:'fade',fade:'diss',wipe:'diss',montage:'xcut',xcut:'montage',group:'two',mirror:'pov',macro:'ecu',diopter:'deep',snorri:'handheld',carmount:'truck',cross:'three',flicker:'practical',cowboy:'mls',master:'est',reaction:'srs',cutaway:'ins',rule30:'rule180',fisheye:'wide',anamorph:'normal',tiltshift:'shallow',slider:'truck',steadi:'follow',crash:'zoom',longtake:'steadi',slowmo:'ramp',timelapse:'slowmo',ramp:'slowmo',kicker:'back',catch:'key',bounce:'negfill',negfill:'bounce',volume:'hard',motivated:'practical',bluehr:'goldhr',contre:'silhouette',els:'ls',ls:'fs',fs:'mls',mls:'ms',ms:'mcu',mcu:'cu',cu:'ecu',ecu:'cu',est:'ls',two:'ots',ots:'two',pov:'ots',ins:'cu',srs:'ots',eye:'high',high:'low',low:'high',bird:'worm',worm:'bird',dutch:'eye',thirds:'center',center:'thirds',spiral:'thirds',lead:'vp',vp:'lead',frame:'layers',headroom:'leadroom',leadroom:'headroom',neg:'thirds',layers:'frame',diag:'lead',rule180:'srs',wide:'tele',tele:'wide',normal:'wide',shallow:'deep',deep:'shallow',pan:'tilt',tilt:'pan',roll:'pan',whip:'pan',dolly:'zoom',zoom:'dolly',truck:'pan',ped:'tilt',crane:'ped',arc:'truck',follow:'truck',drone:'crane',dzoom:'dolly',rack:'zoom',handheld:'follow',reveal:'dolly',three:'key',key:'fill',fill:'key',back:'bgl',bgl:'back',rembrandt:'loop',loop:'rembrandt',butterfly:'clamshell',clamshell:'butterfly',split:'rembrandt',broad:'short',short:'broad',highkey:'lowkey',lowkey:'highkey',silhouette:'back',under:'top',top:'under',noir:'hard',hard:'soft',soft:'hard',window:'soft',practical:'motivated',teal:'gel',gel:'teal',goldhr:'bluehr',moon:'practical'};
 const cmpd=$('#cmpd');let CS=[0,0],cOn=0,cGd=true;
 function cOpts(k,sel){const g={};E.forEach((e,i)=>{if(e.kind===k)(g[e.cat]=g[e.cat]||[]).push(`<option value="${i}"${i===sel?' selected':''}>${esc(e.ko)}</option>`)});return Object.entries(g).map(([c,o])=>`<optgroup label="${esc(c)}">${o.join('')}</optgroup>`).join('')}
-function cSrc(e){if(cOn&&SETS.has(e.id))return`img/${e.id}_set.jpg`;if(cOn&&BTS.has(e.id))return`img/${e.id}_bts.mp4`;return null}
+function cSrc(e){return null}
 function cSlot(n){const i=CS[n],e=E[i],box=$('#cc'+n);
  box.innerHTML=`<select class="csel" aria-label="${n?'오른쪽':'왼쪽'} 카드 고르기">${cOpts(e.kind,i)}</select><div class="dfw">${mon(e,1)}</div><div class="lbl" style="margin:4px 0 0;color:var(--leaf)">${esc(e.cat)}</div><h3>${esc(e.ko)}</h3><div class="crow"><span class="en">${esc(e.en)}</span>${e.ab?`<span class="abg" style="font-size:13px;padding:2px 9px">${esc(e.ab)}</span>`:''}</div><p>${esc(e.desc)}</p><div class="lbl">언제 쓰나요</div><p>${esc(e.use)}</p>${e.set?`<div class="plot"><b>배치</b>${esc(e.set)}</div>`:''}`;
- const s=cSrc(e);if(s){const m=box.querySelector('img,video');if(m)m.src=s}else if(cOn&&HAS.has(e.id)){const sc=box.querySelector('.scr');sc.insertAdjacentHTML('beforeend',`<span class="cnone">${e.kind==='l'?'배치도 없음':'촬영 현장 영상 없음'}</span>`)}
+ const s=cSrc(e);if(s){const m=box.querySelector('img,video');if(m)m.src=s}else if(cOn&&(MOVEG.has(e.id)||SETS.has(e.id))&&HAS.has(e.id)){dgOn(box.querySelector('.scr'),e.id,true)}else if(cOn&&HAS.has(e.id)){const sc=box.querySelector('.scr');sc.insertAdjacentHTML('beforeend',`<span class="cnone">${e.kind==='l'?'배치도 없음':'동선 그림 없음'}</span>`)}
  const v=box.querySelector('video');if(v&&!reduce)v.play().catch(()=>{});
  box.querySelector('select').addEventListener('change',ev=>{CS[n]=+ev.target.value;cSlot(n);cTools()})}
-function cTools(){const es=CS.map(i=>E[i]),sg=$('#cseg'),set=es.some(e=>SETS.has(e.id)),bts=es.some(e=>BTS.has(e.id));sg.hidden=!(set||bts);
+function cTools(){const es=CS.map(i=>E[i]),sg=$('#cseg'),set=es.some(e=>SETS.has(e.id)),bts=es.some(e=>MOVEG.has(e.id)&&HAS.has(e.id));sg.hidden=!(set||bts);
  if(sg.hidden&&cOn){cOn=0;CS.forEach((_,n)=>cSlot(n))}
- const lb=set?['결과 사진','조명 배치']:['결과 화면','촬영 현장'];sg.querySelectorAll('button').forEach((b,k)=>{b.textContent=lb[k];b.setAttribute('aria-pressed',String(k===cOn))});
+ const lb=set?['결과 사진','조명 배치']:['결과 화면','카메라 동선'];$('#cgd').firstChild.textContent=es.some(e=>e.kind==='m')?'움직임 표시 ':'안내선 ';sg.querySelectorAll('button').forEach((b,k)=>{b.textContent=lb[k];b.setAttribute('aria-pressed',String(k===cOn))});
  $('#cgd').hidden=!es.some(e=>HAS.has(e.id)&&GUIDE[e.id])}
 function openCmp(a,b){CS=[a,b];cOn=0;cSlot(0);cSlot(1);cTools();$('#ccols').classList.toggle('nog',!cGd);cmpd.hidden=false;cmpd.querySelector('.sheet').scrollTop=0;$('#cx').focus()}
 function closeCmp(){cmpd.hidden=true;$('#cc0').innerHTML=$('#cc1').innerHTML='';back&&back.focus()}
